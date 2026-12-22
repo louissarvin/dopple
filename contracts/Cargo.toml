@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+members = ["doppel-match", "doppel-registry", "doppel-policy", "test-wasm"]
+# Off-chain CLI and cargo-fuzz crate, each with its own workspace and lockfile.
+exclude = ["tools/grind", "fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+soroban-sdk = "=30.0.0"
+doppel-match = { path = "doppel-match" }
+doppel-registry = { path = "doppel-registry" }
+doppel-test-wasm = { path = "test-wasm" }
+stellar-strkey = "=1.0.0"
+proptest = "1.12.0"
+ed25519-dalek = "2.2.0"
+serde_json = "1.0.157"
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true
