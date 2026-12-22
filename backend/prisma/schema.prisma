@@ -1,0 +1,246 @@
+generator client {
+  provider            = "prisma-client"
+  previewFeatures     = ["partialIndexes"]
+  output              = "./generated"
+  moduleFormat        = "esm"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Non-dust value transfer (payment, path payment, create_account, SAC transfer). Feeds the lookalike
+/// matcher and the recipient check. Pruned after EDGE_RETENTION_DAYS.
+model PaymentEdge {
+  id        String   @id /// txHash:opIndex:sub
+  kind      String
+  from      String /// base G or C
+  fromMuxed String?
+  to        String
+  toMuxed   String?
+  /// Last 4 chars of the base address (from/to): the matcher keys suffix lookups on these.
+  fromSuf   String   @db.Char(4)
+  toSuf     String   @db.Char(4)
+  amount    Decimal  @db.Decimal(40, 7)
+  asset     String
+  memoType  String?
+  memo      String?
+  ledger    Int
+  ts        DateTime
+  txHash    String
+  createdAt DateTime @default(now())
+
+  @@index([from, toSuf, ts])
+  @@index([to, fromSuf, ts])
+  @@index([to, ts])
+  @@index([createdAt])
+  /// Only high-value native inbound edges: the reporting gate's many-senders hold reads these.
+  @@index([to, from], map: "PaymentEdge_to_native_value_idx", where: raw("asset = 'native' AND amount >= 5"))
+  @@index([ts])
+}
+
+/// create_account ops: the funder of a lookalike is whoever created it for the lifecycle that dusted.
+model AccountOrigin {
+  id              String   @id
+  account         String
+  funder          String
+  startingBalance Decimal  @db.Decimal(40, 7)
+  ledger          Int
+  ts              DateTime
+  txHash          String
+  createdAt       DateTime @default(now())
+
+  @@index([account, ts])
+  @@index([funder, ts])
+  @@index([ts])
+}
+
+/// account_merge ops: lookalikes merge their reserve back to the operator after dusting.
+model AccountMerge {
+  id        String   @id
+  account   String
+  into      String
+  amount    Decimal? @db.Decimal(40, 7)
+  ledger    Int
+  ts        DateTime
+  txHash    String
+  createdAt DateTime @default(now())
+
+  @@index([account, ts])
+  @@index([into, ts])
+  @@index([ts])
+}
+
+model Poisoner {
+  address          String        @id
+  funder           String?
+  /// create_account | account_merge | horizon
+  funderSource     String?
+  mergedInto       String?
+  firstSeen        DateTime
+  lastSeen         DateTime
+  hits             Int           @default(0)
+  campaignId       String?
+  attributedAt     DateTime?
+  /// Testnet registry listing written by the attestor worker.
+  reportedAt       DateTime?
+  reportTxHash     String?
+  /// Last ledger (inclusive) the registry lists the address, as returned by the Reported event.
+  expiresLedger    Int?
+  /// Variant bit flags sent with the report (STRONG 1, SUFFIX 2, MUXED 4, MEMO_COPY 8).
+  reportVariant    Int?
+  /// Registry contract the report went to; a report only counts for the current REGISTRY_CONTRACT_ID.
+  reportRegistry   String?
+  /// Creation time of the lifecycle that first dusted (create_account), for the age gates.
+  accountCreatedAt DateTime?
+  /// Set once the vetting step (directory, home domain, issuer flags) has run.
+  vettedAt         DateTime?
+  /// Why vetting holds this address back from the registry (null when clear).
+  holdReason       String?
+  /// Set when a listing was found wrong: never reported, listed or blocked again.
+  suppressedAt     DateTime?
+  suppressedReason String?
+  events           PoisonEvent[]
+  losses           Loss[]
+  campaign         Campaign?     @relation(fields: [campaignId], references: [id])
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([funder])
+  @@index([campaignId, lastSeen])
+  @@index([lastSeen])
+  @@index([vettedAt])
+  @@index([suppressedAt])
+  @@index([reportedAt])
+  @@index([expiresLedger])
+  @@index([attributedAt])
+}
+
+/// A dust payment from a lookalike of a real counterparty of the target.
+model PoisonEvent {
+  id            String   @id /// dust transfer id
+  poisoner      String
+  poisonerMuxed String?
+  target        String
+  /// The real counterparty being imitated (displayed strkey).
+  imitates      String
+  /// LOOKALIKE | MEMO_COPY | MUXED
+  variant       String
+  /// STRONG | SUFFIX
+  tier          String
+  pre           Int
+  suf           Int
+  /// OUT: target paid the real counterparty. IN: the counterparty paid the target (refund trap).
+  direction     String
+  amount        Decimal  @db.Decimal(40, 7)
+  asset         String
+  memoType      String?
+  memo          String?
+  delaySec      Int
+  txHash        String
+  realTxHash    String
+  realEdgeId    String
+  ledger        Int
+  ts            DateTime
+  p             Poisoner @relation(fields: [poisoner], references: [address])
+  createdAt     DateTime @default(now())
+
+  @@index([ts])
+  @@index([variant, ts])
+  @@index([tier, ts])
+  @@index([target, ts])
+  @@index([poisoner, ts])
+  @@index([txHash])
+  @@index([realTxHash])
+}
+
+/// Funder cluster. The id is the funder address.
+model Campaign {
+  id         String     @id
+  poisoners  Int        @default(0)
+  events     Int        @default(0)
+  targets    Int        @default(0)
+  losses     Int        @default(0)
+  lossXlm    Decimal    @default(0) @db.Decimal(40, 7)
+  /// Account that created the funder, when seen; links funder families.
+  parent     String?
+  enrichedAt DateTime?
+  firstSeen  DateTime
+  lastSeen   DateTime
+  members    Poisoner[]
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  @@index([lastSeen])
+}
+
+/// Value sent to a detected poisoner by someone other than its operator.
+model Loss {
+  id        String   @id /// edge id
+  poisoner  String
+  victim    String
+  kind      String
+  amount    Decimal  @db.Decimal(40, 7)
+  asset     String
+  /// Poisoner dusted the victim before the loss.
+  dusted    Boolean
+  txHash    String
+  ledger    Int
+  ts        DateTime
+  p         Poisoner @relation(fields: [poisoner], references: [address])
+  createdAt DateTime @default(now())
+
+  @@index([ts])
+  @@index([poisoner])
+  @@index([victim])
+  @@index([txHash])
+}
+
+/// Addresses the attestor must never report: services seeded from Stellar Expert non-hostile tags, plus manual entries.
+model ReportExclusion {
+  address   String   @id
+  reason    String
+  /// stellar.expert or manual
+  source    String
+  createdAt DateTime @default(now())
+}
+
+/// Cached Stellar Expert directory lookups (404 = untagged).
+model DirectoryEntry {
+  address   String   @id
+  found     Boolean
+  name      String?
+  domain    String?
+  tags      String[]
+  fetchedAt DateTime
+  createdAt DateTime @default(now())
+}
+
+/// Worker progress and state. `live` tails the chain; `backfill` walks the RPC window backwards once;
+/// `loss-sweep` and `registry` hold the loss watermark and the last testnet ledger seen by the attestor.
+model IndexerCursor {
+  id        String   @id
+  ledger    Int
+  cursor    String?
+  /// Backfill only: lowest ledger it must reach, and whether it got there.
+  floor     Int?
+  done      Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+}
+
+model ErrorLog {
+  id         String   @id @default(cuid())
+  errorCode  String
+  message    String
+  statusCode Int
+  context    String?  @db.Text
+  method     String?
+  path       String?
+  userAgent  String?  @db.Text
+  ip         String?
+  createdAt  DateTime @default(now())
+
+  @@index([errorCode])
+  @@index([createdAt])
+}
