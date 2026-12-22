@@ -1,0 +1,5 @@
+target/
+test_snapshots/
+fuzz/corpus/
+fuzz/artifacts/
+fuzz/coverage/
