@@ -1,0 +1,28 @@
+[package]
+name = "doppel-policy"
+description = "OpenZeppelin smart-account policy that blocks address-poisoning payments"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[features]
+default = ["muxed"]
+# The M/W muxed lookalike rule (#3904). Build without it for the demo's "v1".
+muxed = []
+
+[dependencies]
+soroban-sdk = { workspace = true }
+doppel-match = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+doppel-registry = { workspace = true }
+doppel-test-wasm = { workspace = true }
+ed25519-dalek = { workspace = true }
+serde_json = { workspace = true }
+proptest = { workspace = true }
