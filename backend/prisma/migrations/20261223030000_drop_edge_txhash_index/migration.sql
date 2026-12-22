@@ -1,0 +1,1 @@
+DROP INDEX CONCURRENTLY IF EXISTS "PaymentEdge_txHash_idx";
