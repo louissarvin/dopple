@@ -1,0 +1,10 @@
+[package]
+name = "doppel-test-wasm"
+description = "Test-only: the policy and registry wasm built by `stellar contract build`"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+doctest = false
