@@ -1,0 +1,35 @@
+[package]
+name = "doppel-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+# Standalone (nightly + cargo-fuzz); excluded from the contracts workspace.
+[workspace]
+members = ["."]
+
+[dependencies]
+libfuzzer-sys = "0.4.9"
+arbitrary = { version = "~1.3.2", features = ["derive"] }
+soroban-sdk = { version = "=30.0.0", features = ["testutils"] }
+stellar-strkey = "=1.0.0"
+doppel-match = { path = "../doppel-match" }
+doppel-policy = { path = "../doppel-policy" }
+doppel-registry = { path = "../doppel-registry" }
+
+[[bin]]
+name = "match_strkey"
+path = "fuzz_targets/match_strkey.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "policy_recipient"
+path = "fuzz_targets/policy_recipient.rs"
+test = false
+doc = false
+bench = false
