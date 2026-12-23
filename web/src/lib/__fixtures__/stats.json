@@ -1,0 +1,49 @@
+{
+  "events": {
+    "total": 85778,
+    "last24h": 11145,
+    "byVariant24h": {
+      "LOOKALIKE": 6772,
+      "MEMO_COPY": 4373
+    },
+    "byTier24h": {
+      "STRONG": 11145
+    }
+  },
+  "poisoners": {
+    "total": 21359,
+    "active24h": 4101
+  },
+  "targets24h": 4844,
+  "campaigns": 4,
+  "losses": {
+    "count": 1,
+    "xlm": "100"
+  },
+  "latestEventAt": "2026-12-23T12:20:46.000Z",
+  "registry": {
+    "reported": 4809,
+    "listed": 4809,
+    "checkedLedger": 6404836
+  },
+  "indexer": {
+    "live": {
+      "ledger": 66147408,
+      "updatedAt": "2026-12-23T17:44:02.882Z"
+    },
+    "backfill": {
+      "ledger": 66066037,
+      "floor": 66013438,
+      "done": false
+    },
+    "edgesEstimate": 3584341,
+    "oldestEdgeAt": "2026-12-16T18:18:21.000Z"
+  },
+  "computedAt": "2026-12-23T17:45:51.356Z",
+  "live": {
+    "tip": 66151314,
+    "ledger": 66147493,
+    "lagLedgers": 3821,
+    "secondsSinceUpdate": 5
+  }
+}
