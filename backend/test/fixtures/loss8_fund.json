@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "txHash": "656ebe62e2dc357922673b6d61a8b5aded40cde5a623c7f789a4dc01f966ce13",
+  "applicationOrder": 0,
+  "feeBump": false,
+  "envelopeXdr": "AAAAAgAAAABF9rB/pkJCV05uIf3fafPC4RO/t3/C9MiJWfvfi/BqaAAAA+gDscnkAAJbsQAAAAEAAAAAAAAAAAAAAABqiV5KAAAAAAAAAAEAAAAAAAAAAAAAAABm6u9BCI+7cnCO0p+ViJrn/9w/3Bje0Lm5EVjsQKcRmwAAAAAAmh0gAAAAAAAAAAGL8GpoAAAAQL6MNglXTI+2XnBK9jAaaLqJ4VpxXQXnBR+eG3tXDivh1do7hMSLwj3TYYwd6q+H5m1G0jX7SxfHJxmHj9oW3ww=",
+  "resultXdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAA=",
+  "ledger": 64069468,
+  "createdAt": 1787387410,
+  "recordedFrom": "horizon",
+  "note": "Census loss #8: funder GBC7NM creates the lookalike with 1.01 XLM, +12 s"
+}
