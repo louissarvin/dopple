@@ -1,0 +1,32 @@
+{
+  "tx": "bd42f353709a1a830f96b562f0594073bbc9e56efed565fafe693a691b3a2fe4",
+  "events": [
+    {
+      "id": "bd42f353709a1a830f96b562f0594073bbc9e56efed565fafe693a691b3a2fe4:0:0",
+      "txHash": "bd42f353709a1a830f96b562f0594073bbc9e56efed565fafe693a691b3a2fe4",
+      "realTxHash": "b0a666e6ddecac5fd2e7c6e83ec58029255613378a056103f7efcb2c82efe7d4",
+      "poisoner": "GAUARSA42RVRSJFA5LXOV5CH73IAANJEQ3NJA2HQADEWNTGSOUZSPNJU",
+      "poisonerMuxed": null,
+      "target": "GCBLZRR6TJN4TPPJZTDDQMS5SDCQ4RMCVOVAKBIK5TEBIEQB44EOUWE2",
+      "imitates": "GAUA7XL5K54CC2DDGP77FJ2YBHRJLT36CPZDXWPM6MP7MANOGG77PNJU",
+      "variant": "LOOKALIKE",
+      "tier": "STRONG",
+      "pre": 4,
+      "suf": 4,
+      "direction": "OUT",
+      "amount": "0.0001",
+      "asset": "native",
+      "memoType": null,
+      "memo": null,
+      "delaySec": 10,
+      "ledger": 66147492,
+      "ts": "2026-12-23T12:27:51.000Z"
+    }
+  ],
+  "losses": [],
+  "transfers": [],
+  "explorer": {
+    "bd42f353709a1a830f96b562f0594073bbc9e56efed565fafe693a691b3a2fe4": "https://stellar.expert/explorer/public/tx/bd42f353709a1a830f96b562f0594073bbc9e56efed565fafe693a691b3a2fe4",
+    "b0a666e6ddecac5fd2e7c6e83ec58029255613378a056103f7efcb2c82efe7d4": "https://stellar.expert/explorer/public/tx/b0a666e6ddecac5fd2e7c6e83ec58029255613378a056103f7efcb2c82efe7d4"
+  }
+}
