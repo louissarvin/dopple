@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "txHash": "cb6939989329b9e48ca5ff2943ebe3f49f52db3f33adb8cbf8a1af91a6113cef",
+  "applicationOrder": 0,
+  "feeBump": false,
+  "envelopeXdr": "AAAAAgAAAABm6u9BCI+7cnCO0p+ViJrn/9w/3Bje0Lm5EVjsQKcRmwAAA+gD0Z9cAAAAAQAAAAEAAAAAAAAAAAAAAABqiV5TAAAAAQAAAAJUMQAAAAAAAQAAAAAAAAABAAAAACBflL9HnfVPn7pmhuJ3WVS3H4b7pVbS9cHbavccb00VAAAAAAAAAAAAACcQAAAAAAAAAAFApxGbAAAAQI9eRnDyFac1pJqC/ZRwXwnYGH9ANefaNhLtDQVU5tEwE2+oNvqUCytkuHeP0QN4jJfVcfi7w+e+ibjtnUQM/w8=",
+  "resultXdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAA=",
+  "ledger": 64069470,
+  "createdAt": 1787387421,
+  "recordedFrom": "horizon",
+  "note": "Census loss #8: lookalike dusts the victim 0.001 XLM, +23 s"
+}
