@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "txHash": "118791e9077267654afeb8b0eef9b07ff2ff26919522f329302ab04432ebf6c8",
+  "applicationOrder": 0,
+  "feeBump": false,
+  "envelopeXdr": "AAAAAgAAAABm6u9BCI+7cnCO0p+ViJrn/9w/3Bje0Lm5EVjsQKcRmwAAA+gD0Z9cAAAAAgAAAAEAAAAAAAAAAAAAAABqiV4/AAAAAAAAAAEAAAAAAAAACAAAAABF9rB/pkJCV05uIf3fafPC4RO/t3/C9MiJWfvfi/BqaAAAAAAAAAABQKcRmwAAAEAmrJ+5dJ5ge6a4zXfcci92TlBCUSx1LSsRi7zNMUbIYzQ9Zl48cYR933zaxZcCYP6ABe09T9KDaiZKn2jr0dEH",
+  "resultXdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAAIAAAAAAAAAAAAmfVIAAAAAA==",
+  "ledger": 64069471,
+  "createdAt": 1787387426,
+  "recordedFrom": "horizon",
+  "note": "Census loss #8: lookalike merges back to the funder, +28 s"
+}
