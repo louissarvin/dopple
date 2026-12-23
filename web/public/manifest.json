@@ -1,0 +1,9 @@
+{
+  "short_name": "Doppel",
+  "name": "Doppel",
+  "icons": [{ "src": "/brand/doppel-mark.svg", "type": "image/svg+xml", "sizes": "any" }],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#24103D",
+  "background_color": "#F9F4FF"
+}
