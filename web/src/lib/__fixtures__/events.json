@@ -1,0 +1,47 @@
+{
+  "items": [
+    {
+      "id": "bd42f353709a1a830f96b562f0594073bbc9e56efed565fafe693a691b3a2fe4:0:0",
+      "txHash": "bd42f353709a1a830f96b562f0594073bbc9e56efed565fafe693a691b3a2fe4",
+      "realTxHash": "b0a666e6ddecac5fd2e7c6e83ec58029255613378a056103f7efcb2c82efe7d4",
+      "poisoner": "GAUARSA42RVRSJFA5LXOV5CH73IAANJEQ3NJA2HQADEWNTGSOUZSPNJU",
+      "poisonerMuxed": null,
+      "target": "GCBLZRR6TJN4TPPJZTDDQMS5SDCQ4RMCVOVAKBIK5TEBIEQB44EOUWE2",
+      "imitates": "GAUA7XL5K54CC2DDGP77FJ2YBHRJLT36CPZDXWPM6MP7MANOGG77PNJU",
+      "variant": "LOOKALIKE",
+      "tier": "STRONG",
+      "pre": 4,
+      "suf": 4,
+      "direction": "OUT",
+      "amount": "0.0001",
+      "asset": "native",
+      "memoType": null,
+      "memo": null,
+      "delaySec": 10,
+      "ledger": 66147492,
+      "ts": "2026-12-23T12:27:51.000Z"
+    },
+    {
+      "id": "ffa57f9712b6c62ca5256fb2289d0ca1b9d557704938d012c362fccc258ef1e1:0:0",
+      "txHash": "ffa57f9712b6c62ca5256fb2289d0ca1b9d557704938d012c362fccc258ef1e1",
+      "realTxHash": "9509af7dda0a3cae882158af6c87e9970c74f55549e16738dd19caa351e6f8bb",
+      "poisoner": "GADJAS3F3GKCMA7Y6NUJGXCLC3VPXBDMFWESICYA5PUZFDJF26GMXWUE",
+      "poisonerMuxed": null,
+      "target": "GBXRPRHCEK5CUNGOA3BP23BRKMZAOUW4U6GHT4EXJNBDJ4AEAPZ4CAPI",
+      "imitates": "GADJOCBR64YPFV5NXGDSWPOLATX7VTZGMCEBPIADVB4P5P5PVFDKXWUE",
+      "variant": "LOOKALIKE",
+      "tier": "STRONG",
+      "pre": 4,
+      "suf": 4,
+      "direction": "OUT",
+      "amount": "0.0001",
+      "asset": "native",
+      "memoType": null,
+      "memo": null,
+      "delaySec": 10,
+      "ledger": 66147490,
+      "ts": "2026-12-23T12:27:41.000Z"
+    }
+  ],
+  "nextCursor": "ffa57f9712b6c62ca5256fb2289d0ca1b9d557704938d012c362fccc258ef1e1:0:0"
+}
