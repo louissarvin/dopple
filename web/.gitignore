@@ -1,0 +1,19 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+count.txt
+.env
+.env.production
+.nitro
+.tanstack
+.wrangler
+.output
+.vinxi
+todos.json
+temp
+# playwright
+/test-results
+/playwright-report
+/e2e/.cache
