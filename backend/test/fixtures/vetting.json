@@ -1,0 +1,68 @@
+{
+  "recordedFrom": "api.stellar.expert + mainnet rpc",
+  "directory": {
+    "hostileFunder": {
+      "address": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+      "status": 200,
+      "body": {
+        "address": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+        "name": "Address Poisoning Attacker",
+        "domain": null,
+        "tags": [
+          "malicious",
+          "unsafe"
+        ]
+      }
+    },
+    "exchange": {
+      "address": "GCVEON7LARMBNCCJCYLXO4FNFENL6R74NWCC2V6YZN5Z6L5W4GUZDMWC",
+      "status": 200,
+      "body": {
+        "address": "GCVEON7LARMBNCCJCYLXO4FNFENL6R74NWCC2V6YZN5Z6L5W4GUZDMWC",
+        "name": "Coinbase Deposits",
+        "domain": "coinbase.com",
+        "tags": [
+          "exchange",
+          "memo-required"
+        ]
+      }
+    },
+    "lookalike": {
+      "address": "GCHJOT7PXE3B2FMVTRDKP5Y2U2FQ4K3ZH22PK5K5XVYNG63TANE4MNUC",
+      "status": 404,
+      "body": null
+    },
+    "issuer": {
+      "address": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+      "status": 200,
+      "body": {
+        "address": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+        "name": "Centre",
+        "domain": "centre.io",
+        "tags": [
+          "anchor",
+          "issuer"
+        ]
+      }
+    },
+    "wallet": {
+      "address": "GDQE7YHNL7L7M664GJXU5VVEIBTYG44O3PHWVZCZJZQ2FDFO4S2XGAFE",
+      "status": 404,
+      "body": null
+    }
+  },
+  "accounts": {
+    "issuer": {
+      "address": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+      "entryXdr": "AAAAAAAAAAA7mRE4Dv6Yi6CokA6xz+RPNm99vpRr7QdyQPf2JN8VxQAAAErKa8/ZAgDqmAAAAA0AAAAGAAAAAAAAAAIAAAAKY2lyY2xlLmNvbQAAAAICAgAAAAQAAAAAKKK7TUYIV3/7UnKlvk/DYeZ9DXkAiCEiQf5CVfpUqwsAAAABAAAAAC5Yu4w/iyCljSCrlPo7zcDUfEUTKt59A2xgM6EbT083AAAAAQAAAAB/vD2X7Hvv7NvpzgvijYy5HkMkocUZ7dQDJH02jPKnxgAAAAEAAAAAvAafI2CeqnehpBCVI3V2CMJMv888e8Iia5sLvJeBxVQAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAA7bTkAAAAABp753d"
+    },
+    "wallet": {
+      "address": "GDQE7YHNL7L7M664GJXU5VVEIBTYG44O3PHWVZCZJZQ2FDFO4S2XGAFE",
+      "entryXdr": "AAAAAAAAAADgT+DtX9f2e9wyb07WpEBng3OO289q5FlOYaKMruS1cwAAKAflaABtA5a8iAAAE8UAAAAFAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAADAAAAAAPxQBIAAAAAaytXag=="
+    },
+    "lookalike": {
+      "address": "GCHJOT7PXE3B2FMVTRDKP5Y2U2FQ4K3ZH22PK5K5XVYNG63TANE4MNUC",
+      "entryXdr": null
+    }
+  }
+}
