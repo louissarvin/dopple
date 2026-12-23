@@ -1,0 +1,21 @@
+{
+  "verdict": "BLOCK",
+  "reasons": [
+    {
+      "code": "KNOWN_POISONER",
+      "severity": "BLOCK",
+      "message": "Destination is a confirmed address poisoner"
+    }
+  ],
+  "match": null,
+  "signals": {
+    "listed": true,
+    "detected": false,
+    "dustedSender": false,
+    "destinationExists": null,
+    "directory": null,
+    "copiedMemos": 0
+  },
+  "evidence": [],
+  "historySince": "2026-12-16T18:18:21.000Z"
+}
