@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "txHash": "390c25e97ee0f1be8b8248f7d3a8f8b57006accdc61b9e474a10f0df2fa9b93f",
+  "applicationOrder": 0,
+  "feeBump": false,
+  "envelopeXdr": "AAAAAgAAAAAgX5S/R531T5+6Zobid1lUtx+G+6VW0vXB22r3HG9NFQAAJxAB3KjGAAAAFwAAAAAAAAABAAAAAlQxAAAAAAABAAAAAAAAAAEAAAAARUPEqY4LVm3h65b7KjR+MfWy27/MNtbA3ERnMNdZwvsAAAAAAAAAADuaygAAAAAAAAAAARxvTRUAAABAvLMwcGdiPtNQd9cUayw07nTu5jxy8U4taX9FUX8I7bcxHhKm6Ufy6J8Nvh1PDzdT6anUzfXLq9Pq+zSmaKTcBw==",
+  "resultXdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAA=",
+  "ledger": 64069466,
+  "createdAt": 1787387398,
+  "recordedFrom": "horizon",
+  "note": "Census loss #8: victim pays the real twin 100 XLM"
+}
