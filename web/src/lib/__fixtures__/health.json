@@ -1,0 +1,10 @@
+{
+  "status": "degraded",
+  "database": "up",
+  "indexer": {
+    "tip": 66151316,
+    "ledger": 66147516,
+    "lagLedgers": 3800,
+    "secondsSinceUpdate": 5
+  }
+}
