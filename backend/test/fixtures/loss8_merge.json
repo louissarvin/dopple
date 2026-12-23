@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "txHash": "80f335c1460239a8a86571245a6fe8e761bcc8427b7fb0b27dcb1441db445f7e",
+  "applicationOrder": 0,
+  "feeBump": false,
+  "envelopeXdr": "AAAAAgAAAABm6u9BCI+7cnCO0p+ViJrn/9w/3Bje0Lm5EVjsQKcRmwAAAGQD0aJWAAAAAQAAAAEAAAAAAAAAAAAAAABqiW8aAAAAAAAAAAEAAAAAAAAACAAAAABF9rB/pkJCV05uIf3fafPC4RO/t3/C9MiJWfvfi/BqaAAAAAAAAAABQKcRmwAAAEAUskyw6MCEW5hd2Oqg2vGoheEGjrutmrtJ88LeVIeCVeXTbJfshFvTJW8PUd3t3mvRSR7O6ks6Wcfc4Fey9kMK",
+  "resultXdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAAIAAAAAAAAAAA7msmcAAAAAA==",
+  "ledger": 64070234,
+  "createdAt": 1787391715,
+  "recordedFrom": "horizon",
+  "note": "Census loss #8 merge-back to funder 22 s later"
+}
