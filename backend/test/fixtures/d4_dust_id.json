@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "txHash": "ed9691c57c8a07ba8979df606ebaa4162ca8c97deeae475e869093180b1dd4cb",
+  "applicationOrder": 0,
+  "feeBump": false,
+  "envelopeXdr": "AAAAAgAAAACqT07qc93RhGHVwpagNJhzSjqX5Snyr8uxMxTgM4jUkQAAA+gD67LPAAAAAQAAAAEAAAAAAAAAAAAAAABrD4GaAAAAAgAAAAAi/LixAAAAAQAAAAAAAAABAAAAAFYn6QL7Ubj+bm6Ngu/V3B8h3c5BVQfSupxKH/9MePJxAAAAAAAAAAAAAAPoAAAAAAAAAAEziNSRAAAAQLXMxFQDFdTYWN4UaOCuXOmbNu0gmKrgeG4fpOmpqDsPVvnO9CkWhBlMjevgu7tQhAtazAEcLo+5VGHNtAW74gQ=",
+  "resultXdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAA=",
+  "ledger": 65778384,
+  "createdAt": 1796178032,
+  "recordedFrom": "horizon",
+  "note": "D4 lookalike dust with memo id copy, +10 s"
+}
