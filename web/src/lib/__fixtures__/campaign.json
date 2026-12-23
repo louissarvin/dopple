@@ -1,0 +1,86 @@
+{
+  "id": "GBEUNVZPMNT4VI3KKIWE3IEFEJU2WRNBIW5VM3EHMQN7WC6QPVIWRPWV",
+  "poisoners": [
+    {
+      "address": "GBI3AJVJE4A7CAW54PAKOD5XBOS2A7LMH4LE6NG4G5EGRFKUH3ZIH5XX",
+      "hits": 3,
+      "firstSeen": "2026-12-21T17:32:45.000Z",
+      "lastSeen": "2026-12-23T12:29:01.000Z",
+      "mergedInto": "GBEUNVZPMNT4VI3KKIWE3IEFEJU2WRNBIW5VM3EHMQN7WC6QPVIWRPWV"
+    },
+    {
+      "address": "GAUARSA42RVRSJFA5LXOV5CH73IAANJEQ3NJA2HQADEWNTGSOUZSPNJU",
+      "hits": 7801,
+      "firstSeen": "2026-12-16T18:18:41.000Z",
+      "lastSeen": "2026-12-23T12:29:01.000Z",
+      "mergedInto": "GBEUNVZPMNT4VI3KKIWE3IEFEJU2WRNBIW5VM3EHMQN7WC6QPVIWRPWV"
+    }
+  ],
+  "events": [
+    {
+      "id": "68cbe3907222acb1ad95bcdcd224f79dda6d00ab42c14ddc19d6dd29d30b73f9:0:0",
+      "txHash": "68cbe3907222acb1ad95bcdcd224f79dda6d00ab42c14ddc19d6dd29d30b73f9",
+      "realTxHash": "20aba5946a8ffd3ac686a64f3d27269cc10de84524870115ee360f3f099e8bfc",
+      "poisoner": "GBI3AJVJE4A7CAW54PAKOD5XBOS2A7LMH4LE6NG4G5EGRFKUH3ZIH5XX",
+      "poisonerMuxed": null,
+      "target": "GBRHHZH4XCVMOJ4ZEZFDEIIWSSA2LE6VR5IQKCB36LAP4CBRIOKTLJ7F",
+      "imitates": "GBI3CE4RGMTPWX7BSJPRERFZXXRF24UJXLA2FBSLBIV4ZOMRYVRCH5XX",
+      "variant": "MEMO_COPY",
+      "tier": "STRONG",
+      "pre": 4,
+      "suf": 4,
+      "direction": "IN",
+      "amount": "0.0001",
+      "asset": "native",
+      "memoType": "id",
+      "memo": "799791240",
+      "delaySec": 10,
+      "ledger": 66147506,
+      "ts": "2026-12-23T12:29:01.000Z"
+    },
+    {
+      "id": "2b187df5a34a0b488f1eb0790060639d4139e29805750e46313a469a57f03c7b:0:0",
+      "txHash": "2b187df5a34a0b488f1eb0790060639d4139e29805750e46313a469a57f03c7b",
+      "realTxHash": "8e70f4128a9e8fb8286823c2521e903cddd0e150964fe226e4b99b7562256997",
+      "poisoner": "GAUARSA42RVRSJFA5LXOV5CH73IAANJEQ3NJA2HQADEWNTGSOUZSPNJU",
+      "poisonerMuxed": null,
+      "target": "GBT6NZCE5CXVAL5DHQSTUGCWZXVXUWBEP3FY4R7Y3WWB3UI7UW6H3FOO",
+      "imitates": "GAUA7XL5K54CC2DDGP77FJ2YBHRJLT36CPZDXWPM6MP7MANOGG77PNJU",
+      "variant": "LOOKALIKE",
+      "tier": "STRONG",
+      "pre": 4,
+      "suf": 4,
+      "direction": "OUT",
+      "amount": "0.0001",
+      "asset": "native",
+      "memoType": null,
+      "memo": null,
+      "delaySec": 10,
+      "ledger": 66147506,
+      "ts": "2026-12-23T12:29:01.000Z"
+    }
+  ],
+  "targets": 24400,
+  "losses": [
+    {
+      "id": "604fde3b26e1ac50336d1b0e90b75a39737bafd630c7e7b25890ad50080ae23b:0:0",
+      "poisoner": "GASZ3HJTJ6N32AUFFDMWJEEC6ZHT56BX4YGIIHMUPGDDYNMJWLMRXBBD",
+      "victim": "GAXHKGYRSFUQZWBACUEFK5FLJ75TTFXDR4BLEIYKOKBUCVKG7HOBXEQ6",
+      "kind": "create_account",
+      "amount": "100",
+      "asset": "native",
+      "dusted": true,
+      "txHash": "604fde3b26e1ac50336d1b0e90b75a39737bafd630c7e7b25890ad50080ae23b",
+      "ledger": 66057587,
+      "ts": "2026-12-18T07:34:40.000Z",
+      "createdAt": "2026-12-22T21:25:44.272Z"
+    }
+  ],
+  "lossXlm": "100",
+  "parent": "GDBIAH4OY5CPMJPONYEDYF4HWEMRYFWFGSLPCDPHH6L7EDWRCNEETLBO",
+  "firstSeen": "2026-12-16T18:18:41.000Z",
+  "lastSeen": "2026-12-23T11:11:20.000Z",
+  "explorer": "https://stellar.expert/explorer/public/account/GBEUNVZPMNT4VI3KKIWE3IEFEJU2WRNBIW5VM3EHMQN7WC6QPVIWRPWV",
+  "directory": null,
+  "children": []
+}
