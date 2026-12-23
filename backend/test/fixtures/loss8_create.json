@@ -1,0 +1,12 @@
+{
+  "status": "SUCCESS",
+  "txHash": "d5f3788bd02a0bd1e2071d1994d0d0c944a2b7378a131e8f288819dde4ee2b08",
+  "applicationOrder": 0,
+  "feeBump": false,
+  "envelopeXdr": "AAAAAgAAAAAgX5S/R531T5+6Zobid1lUtx+G+6VW0vXB22r3HG9NFQAAJxAB3KjGAAAAGQAAAAAAAAABAAAAAlQzAAAAAAABAAAAAAAAAAAAAAAAZurvQQiPu3JwjtKflYia5//cP9wY3tC5uRFY7ECnEZsAAAAAO5rKAAAAAAAAAAABHG9NFQAAAEDzxzFowouhUTqMTF9Avh0+Bpn2huACETyIAb7YNLzKNcMYHepL6lDIRbVgvqypShO6Zeg01Ed53qTWbsqqYUsE",
+  "resultXdr": "AAAAAAAAAGQAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAA=",
+  "ledger": 64070230,
+  "createdAt": 1787391693,
+  "recordedFrom": "horizon",
+  "note": "Census loss #8: victim creates lookalike with 100 XLM"
+}
