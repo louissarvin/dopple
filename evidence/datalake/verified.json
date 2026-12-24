@@ -1,0 +1,4311 @@
+{
+ "generatedAt": "2026-12-24T06:11:06.049Z",
+ "tool": {
+  "script": "scripts/verify-losses",
+  "stellarSdk": "17.5.0",
+  "runtime": "bun 1.4.4"
+ },
+ "dataLake": {
+  "base": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet",
+  "configUrl": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/.config.json",
+  "config": {
+   "networkPassphrase": "Public Global Stellar Network ; September 2015",
+   "version": "1.0",
+   "compression": "zstd",
+   "ledgersPerBatch": 1,
+   "batchesPerPartition": 64000
+  },
+  "configSha256": "9d702724e906490cf21369eef44f821e675a4ee04855dc53b331a6ad969040df"
+ },
+ "independence": "Reads only the data lake objects listed here. No Horizon, RPC or explorer call is made; ledger numbers and amounts in the inputs are claims, not trusted data.",
+ "method": [
+  "key: <0xFFFFFFFF-partitionStart hex>--<partitionStart>-<partitionEnd>/<0xFFFFFFFF-ledger hex>--<ledger>.xdr.zst from .config.json",
+  "decode: zstd (node:zlib) then xdr.LedgerCloseMetaBatch",
+  "ledgerHeaderHash: sha256(LedgerHeader XDR) equals the stored ledger hash",
+  "txSetHash: sha256(GeneralizedTransactionSet XDR) equals header.scpValue.txSetHash",
+  "resultSetHash: sha256(TransactionResultSet of txProcessing in apply order) equals header.txSetResultHash",
+  "envelopeHash: sha256(networkId || envelopeType || tx) computed from the envelope equals the claimed tx hash",
+  "txSuccess and opSuccess: result codes from the result pair committed in txSetResultHash",
+  "source, destination, asset, amount: from the operation body (create_account starting balance, payment amount; muxed accounts reduced to the base G)",
+  "events: CAP-67 transfer event of that operation, emitted by the asset SAC contract id, must carry the same from, to, asset and amount",
+  "closeTime and toid (when the claim has them): ledger close time and Horizon operation id position"
+ ],
+ "inputs": [
+  {
+   "kind": "claims",
+   "path": "evidence/datalake/claims.research05.json",
+   "sha256": "3a5c9a756968c378c91e3eafc9bd07705e43b9811db197b8daa00be9b0c0047e",
+   "claims": 12,
+   "note": "The 11 measured losses (12 operations) from the research/05 victim census table"
+  },
+  {
+   "kind": "census",
+   "path": "evidence/census/full/results.json",
+   "sha256": "59ba033d559decca759f3948696a2237570bb2a42d238605cf86e0af0ad9efaf",
+   "claims": 43,
+   "note": "census generatedAt 2026-12-23T21:22:03.490Z, complete=true"
+  }
+ ],
+ "summary": {
+  "all": {
+   "claims": 55,
+   "verified": 55,
+   "failed": 0,
+   "xlmVerified": "105823.0187328",
+   "amountFromCap67Event": 55
+  },
+  "byInput": {
+   "evidence/datalake/claims.research05.json": {
+    "claims": 12,
+    "verified": 12,
+    "failed": 0,
+    "xlmVerified": "9310.2820190",
+    "amountFromCap67Event": 12
+   },
+   "evidence/census/full/results.json": {
+    "claims": 43,
+    "verified": 43,
+    "failed": 0,
+    "xlmVerified": "96512.7367138",
+    "amountFromCap67Event": 43
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "r05-1",
+   "input": "evidence/datalake/claims.research05.json",
+   "label": "PROBABLE",
+   "tx": "bc9823d04b9f1453e5beda243a4883ec16ee1bda404a4f0f029752f44233c458",
+   "ledger": 63864243,
+   "claim": {
+    "from": "GANZM2JP5ZFHI2UZCFTK5OAPLJJVEWRKCLGJD5RTAI7WRTHX6OB6O6CC",
+    "to": "GC3AK2VMSNWEKY3KVG6G3ZYAUCDJOKB25KL7R6JKE4QCYD3SPLRAQVVJ",
+    "amount": "3313.9878043",
+    "asset": "native",
+    "at": "2026-08-09T00:18:37Z",
+    "opIndex": 0,
+    "opId": "274294835068825601",
+    "note": "create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC325DFF--63808000-63871999/FC31824C--63864243.xdr.zst",
+    "key": "FC325DFF--63808000-63871999/FC31824C--63864243.xdr.zst",
+    "sha256": "295ffab1578166a01c9dd841a2c34577bb2b95c9c726d3e8dcee60e32aa50209",
+    "bytes": 353762,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "06c3bc074f7db82c069838ed1ee49fe5feb3aebc23bb3188b466e0cdfe198991",
+    "previousHash": "8b936140ca355b6a34e701f144f3b51c0ef30377c48bce775c4d29e2475b0934",
+    "closeTime": "2026-08-09T00:18:37.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 7,
+    "feeBump": false,
+    "txSource": "GANZM2JP5ZFHI2UZCFTK5OAPLJJVEWRKCLGJD5RTAI7WRTHX6OB6O6CC",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GANZM2JP5ZFHI2UZCFTK5OAPLJJVEWRKCLGJD5RTAI7WRTHX6OB6O6CC",
+     "to": "GC3AK2VMSNWEKY3KVG6G3ZYAUCDJOKB25KL7R6JKE4QCYD3SPLRAQVVJ",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "3313.9878043",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GANZM2JP5ZFHI2UZCFTK5OAPLJJVEWRKCLGJD5RTAI7WRTHX6OB6O6CC",
+     "to": "GC3AK2VMSNWEKY3KVG6G3ZYAUCDJOKB25KL7R6JKE4QCYD3SPLRAQVVJ",
+     "asset": "native",
+     "amount": "3313.9878043",
+     "toMuxedId": "First Half"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "r05-2",
+   "input": "evidence/datalake/claims.research05.json",
+   "label": "PROBABLE",
+   "tx": "d0927ce0a6bf5d541c1319f7947e71705d202193612222b93490f3e100206814",
+   "ledger": 63864266,
+   "claim": {
+    "from": "GDUQXQAR4ECNAYCTGZAS4TH4KJJIZDLXPR5V2YYRFRGGQ3LTXBFTBVW6",
+    "to": "GC3AK2VMSNWEKY3KVG6G3ZYAUCDJOKB25KL7R6JKE4QCYD3SPLRAQVVJ",
+    "amount": "2798.0365083",
+    "asset": "native",
+    "at": "2026-08-09T00:20:46Z",
+    "opIndex": 0,
+    "opId": "274294933853655041",
+    "note": "payment"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC325DFF--63808000-63871999/FC318235--63864266.xdr.zst",
+    "key": "FC325DFF--63808000-63871999/FC318235--63864266.xdr.zst",
+    "sha256": "8de0d1e0fdcc4d88e5193cdca0b2fe96b8a8eabb2591b16c1929914b4c4c811c",
+    "bytes": 226361,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "dcaaec00c2a67d0fdd55b2d1ebccc5ee7199857378b0ed4e561b9a03215b6817",
+    "previousHash": "4dd738671bedbcd0fd38abb6f848530691e20ae4b4c1a132d852daf61cf57159",
+    "closeTime": "2026-08-09T00:20:46.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 149,
+    "feeBump": false,
+    "txSource": "GDUQXQAR4ECNAYCTGZAS4TH4KJJIZDLXPR5V2YYRFRGGQ3LTXBFTBVW6",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "payment",
+     "from": "GDUQXQAR4ECNAYCTGZAS4TH4KJJIZDLXPR5V2YYRFRGGQ3LTXBFTBVW6",
+     "to": "GC3AK2VMSNWEKY3KVG6G3ZYAUCDJOKB25KL7R6JKE4QCYD3SPLRAQVVJ",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "2798.0365083",
+     "resultOk": true,
+     "resultCode": "payment:paymentSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDUQXQAR4ECNAYCTGZAS4TH4KJJIZDLXPR5V2YYRFRGGQ3LTXBFTBVW6",
+     "to": "GC3AK2VMSNWEKY3KVG6G3ZYAUCDJOKB25KL7R6JKE4QCYD3SPLRAQVVJ",
+     "asset": "native",
+     "amount": "2798.0365083",
+     "toMuxedId": "Second Half"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "r05-3",
+   "input": "evidence/datalake/claims.research05.json",
+   "label": "CONFIRMED-like",
+   "tx": "47e2a5b4815cc0261ea6d48703bd2e076dc63b73fc179633f547992e2cc0276f",
+   "ledger": 63922009,
+   "claim": {
+    "from": "GCJYFZBG2CSNAVEP7YAENONORXIN66UY35PR7KNQD7KCE2Y7OJBUK22K",
+    "to": "GAAPNETRUSBZGHKYM77DRRZD4ODCC5FSMYVGT5OCE5IVTERW6CDZ2Q7F",
+    "amount": "1253.2192068",
+    "asset": "native",
+    "at": "2026-08-12T18:22:31Z",
+    "opIndex": 0,
+    "opId": "274542938149965825",
+    "note": "create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC3163FF--63872000-63935999/FC30A0A6--63922009.xdr.zst",
+    "key": "FC3163FF--63872000-63935999/FC30A0A6--63922009.xdr.zst",
+    "sha256": "db09f04a1a756c7c4ca3e64ac5841ace81cedbaea47cc34b6eeaac3bc0d7b134",
+    "bytes": 187021,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "e668a7345013096dc9981707438b83d0902be49a39dca13ca77a7049f57440f9",
+    "previousHash": "b834f61be5e7d6b1a25f496801e658a92eaffd2f34d8fc23e304f7a030b0b274",
+    "closeTime": "2026-08-12T18:22:31.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 85,
+    "feeBump": false,
+    "txSource": "GCJYFZBG2CSNAVEP7YAENONORXIN66UY35PR7KNQD7KCE2Y7OJBUK22K",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GCJYFZBG2CSNAVEP7YAENONORXIN66UY35PR7KNQD7KCE2Y7OJBUK22K",
+     "to": "GAAPNETRUSBZGHKYM77DRRZD4ODCC5FSMYVGT5OCE5IVTERW6CDZ2Q7F",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "1253.2192068",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GCJYFZBG2CSNAVEP7YAENONORXIN66UY35PR7KNQD7KCE2Y7OJBUK22K",
+     "to": "GAAPNETRUSBZGHKYM77DRRZD4ODCC5FSMYVGT5OCE5IVTERW6CDZ2Q7F",
+     "asset": "native",
+     "amount": "1253.2192068",
+     "toMuxedId": "3645774424"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "r05-4a",
+   "input": "evidence/datalake/claims.research05.json",
+   "label": "CONFIRMED-like",
+   "tx": "6e0fe42e1e8b7f1ce59a6013f6965537c2fcdfe77319314bc6eed4bcadf7b712",
+   "ledger": 61246552,
+   "claim": {
+    "from": "GABBUVF4KUAHIV52BG2JMRE3C6QFICMU37XPUOFK5FM5EQKL4OYIQBAT",
+    "to": "GD47CJZDMIYL5UATZCFFZUZE5YRBWBZW7N5TZKMGT4EH4HXDQQMFTJGY",
+    "amount": "400.0000000",
+    "asset": "native",
+    "at": "2026-02-15T17:02:23Z",
+    "opIndex": 0,
+    "opId": "263051937833148417",
+    "note": "create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC5A67FF--61184000-61247999/FC5973A7--61246552.xdr.zst",
+    "key": "FC5A67FF--61184000-61247999/FC5973A7--61246552.xdr.zst",
+    "sha256": "162c5a9a126694ed9eba9441ecae77237307a15a6c98b8af7d4ddc26ae97ffdd",
+    "bytes": 134696,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "b477402bad221bcbf81d3d1bb0488cfcb736eeb193defabb8eed74bd33cdbfb0",
+    "previousHash": "d5cffb2d40556477c24516a497b169230d90d0dfc22b0ce3316219a08391f3f6",
+    "closeTime": "2026-02-15T17:02:23.000Z",
+    "protocol": 25
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 94,
+    "feeBump": false,
+    "txSource": "GABBUVF4KUAHIV52BG2JMRE3C6QFICMU37XPUOFK5FM5EQKL4OYIQBAT",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GABBUVF4KUAHIV52BG2JMRE3C6QFICMU37XPUOFK5FM5EQKL4OYIQBAT",
+     "to": "GD47CJZDMIYL5UATZCFFZUZE5YRBWBZW7N5TZKMGT4EH4HXDQQMFTJGY",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "400.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GABBUVF4KUAHIV52BG2JMRE3C6QFICMU37XPUOFK5FM5EQKL4OYIQBAT",
+     "to": "GD47CJZDMIYL5UATZCFFZUZE5YRBWBZW7N5TZKMGT4EH4HXDQQMFTJGY",
+     "asset": "native",
+     "amount": "400.0000000",
+     "toMuxedId": null
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "r05-4b",
+   "input": "evidence/datalake/claims.research05.json",
+   "label": "CONFIRMED-like",
+   "tx": "220c268462fdc0d89200e9e57a80935fd4be1f673f3ff5970bbff76e62a35af0",
+   "ledger": 61246617,
+   "claim": {
+    "from": "GABBUVF4KUAHIV52BG2JMRE3C6QFICMU37XPUOFK5FM5EQKL4OYIQBAT",
+    "to": "GD47CJZDMIYL5UATZCFFZUZE5YRBWBZW7N5TZKMGT4EH4HXDQQMFTJGY",
+    "amount": "400.0000000",
+    "asset": "native",
+    "at": "2026-02-15T17:08:40Z",
+    "opIndex": 0,
+    "opId": "263052217005793281",
+    "note": "payment"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC5A67FF--61184000-61247999/FC597366--61246617.xdr.zst",
+    "key": "FC5A67FF--61184000-61247999/FC597366--61246617.xdr.zst",
+    "sha256": "e1d301f28f295b7f45e4fbcf25c31d8596e078f87925615be50a263a16095286",
+    "bytes": 184351,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "ac67e5f99f7d82a8682516e85db476ad17c4a0a40d3bbd6b5a9a6e4c153d9337",
+    "previousHash": "f6b5d963b82a397b0020875acb662de5cb705d8465f9b15d4a6eaac64afdc7c3",
+    "closeTime": "2026-02-15T17:08:40.000Z",
+    "protocol": 25
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 38,
+    "feeBump": false,
+    "txSource": "GABBUVF4KUAHIV52BG2JMRE3C6QFICMU37XPUOFK5FM5EQKL4OYIQBAT",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "payment",
+     "from": "GABBUVF4KUAHIV52BG2JMRE3C6QFICMU37XPUOFK5FM5EQKL4OYIQBAT",
+     "to": "GD47CJZDMIYL5UATZCFFZUZE5YRBWBZW7N5TZKMGT4EH4HXDQQMFTJGY",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "400.0000000",
+     "resultOk": true,
+     "resultCode": "payment:paymentSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GABBUVF4KUAHIV52BG2JMRE3C6QFICMU37XPUOFK5FM5EQKL4OYIQBAT",
+     "to": "GD47CJZDMIYL5UATZCFFZUZE5YRBWBZW7N5TZKMGT4EH4HXDQQMFTJGY",
+     "asset": "native",
+     "amount": "400.0000000",
+     "toMuxedId": null
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "r05-5",
+   "input": "evidence/datalake/claims.research05.json",
+   "label": "CONFIRMED-like",
+   "tx": "cf3111129fcc1546a16c49c3861a23c97c1e4a1495f98a71ef97e706e8a456de",
+   "ledger": 63396740,
+   "claim": {
+    "from": "GDODKV66TO7CZYNJZWC5PE7LRWAGYD56N2E45S7K54FQ6XHMT5QK23I4",
+    "to": "GAVGQ5LYMZMQFXENEW6EU6O4BDGV4SGFRIH3JX3DNTVAU4O62TQHJNL6",
+    "amount": "500.0000000",
+    "asset": "native",
+    "at": "2026-07-09T09:01:12Z",
+    "opIndex": 0,
+    "opId": "272286924973019137",
+    "note": "create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC3933FF--63360000-63423999/FC38A47B--63396740.xdr.zst",
+    "key": "FC3933FF--63360000-63423999/FC38A47B--63396740.xdr.zst",
+    "sha256": "81bbcc5d4c39550f0c67b129992a6d063e6cb50f281e22ffaf1bf64527f617d8",
+    "bytes": 160464,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "052849c9887a8521194109a04192278af5a7a05add8ce5e7acb84de94ce3a1d6",
+    "previousHash": "f056dc2d653437ac609ba1fa9dfadb49ef945fb9b23767c24892810e88592fd1",
+    "closeTime": "2026-07-09T09:01:12.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 1,
+    "feeBump": false,
+    "txSource": "GDODKV66TO7CZYNJZWC5PE7LRWAGYD56N2E45S7K54FQ6XHMT5QK23I4",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GDODKV66TO7CZYNJZWC5PE7LRWAGYD56N2E45S7K54FQ6XHMT5QK23I4",
+     "to": "GAVGQ5LYMZMQFXENEW6EU6O4BDGV4SGFRIH3JX3DNTVAU4O62TQHJNL6",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "500.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDODKV66TO7CZYNJZWC5PE7LRWAGYD56N2E45S7K54FQ6XHMT5QK23I4",
+     "to": "GAVGQ5LYMZMQFXENEW6EU6O4BDGV4SGFRIH3JX3DNTVAU4O62TQHJNL6",
+     "asset": "native",
+     "amount": "500.0000000",
+     "toMuxedId": "396641641"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "r05-6",
+   "input": "evidence/datalake/claims.research05.json",
+   "label": "PROBABLE",
+   "tx": "a1e87952129b5f8ab239de05eea5c17fc9af3d6cd878290eb27e06b03e5a5acf",
+   "ledger": 62518688,
+   "claim": {
+    "from": "GDIEAV2LB7K7TTN3F67SR3YOZV4MBAP4W6NMOMPTV5JKFLFYBEACOPSX",
+    "to": "GAG2S6V5MZBD72E3Q2E23MZSXKAEXAIH3LQC4HEYQGNZ6VAALCA3XB35",
+    "amount": "224.4841809",
+    "asset": "native",
+    "at": "2026-05-11T11:15:15Z",
+    "opIndex": 0,
+    "opId": "268515720349032449",
+    "note": "create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC46DFFF--62464000-62527999/FC460A5F--62518688.xdr.zst",
+    "key": "FC46DFFF--62464000-62527999/FC460A5F--62518688.xdr.zst",
+    "sha256": "6d2fd8e53f28316cdfa2dbc75ae1e88a021726329c6248182bd8bb6206e33095",
+    "bytes": 197499,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "dd1097b2946ce8b18b1836a488a813aa109651b54c05c73f1e2af8d16a401172",
+    "previousHash": "b741e8a0a655bb5a21f2df4e709a5b95d4772c5b25fde987f415c9ae2a321880",
+    "closeTime": "2026-05-11T11:15:15.000Z",
+    "protocol": 26
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 50,
+    "feeBump": false,
+    "txSource": "GDIEAV2LB7K7TTN3F67SR3YOZV4MBAP4W6NMOMPTV5JKFLFYBEACOPSX",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GDIEAV2LB7K7TTN3F67SR3YOZV4MBAP4W6NMOMPTV5JKFLFYBEACOPSX",
+     "to": "GAG2S6V5MZBD72E3Q2E23MZSXKAEXAIH3LQC4HEYQGNZ6VAALCA3XB35",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "224.4841809",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDIEAV2LB7K7TTN3F67SR3YOZV4MBAP4W6NMOMPTV5JKFLFYBEACOPSX",
+     "to": "GAG2S6V5MZBD72E3Q2E23MZSXKAEXAIH3LQC4HEYQGNZ6VAALCA3XB35",
+     "asset": "native",
+     "amount": "224.4841809",
+     "toMuxedId": ""
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "r05-7",
+   "input": "evidence/datalake/claims.research05.json",
+   "label": "CONFIRMED-like",
+   "tx": "d8dd25347e0990837c8ecfad0cba5cb2a92893c465a49f2b3de480987b620b56",
+   "ledger": 63566797,
+   "claim": {
+    "from": "GBXAUHPZLW2KVPAF3JSTG3HWIOFKF3QPW22T4LDG6UXC26O6JOF5BVRE",
+    "to": "GBHGFHSXUOCOM237THEGYXJWKBO3D5QMHS6CTGNSVA5P772UCV3IJIWU",
+    "amount": "200.0000000",
+    "asset": "native",
+    "at": "2026-07-20T16:05:29Z",
+    "opIndex": 0,
+    "opId": "273017314226921473",
+    "note": "create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC3645FF--63552000-63615999/FC360C32--63566797.xdr.zst",
+    "key": "FC3645FF--63552000-63615999/FC360C32--63566797.xdr.zst",
+    "sha256": "9aa30e67003a4cbc77ea2859ff956463aa6f72844f223d5bafa62843caa9ca74",
+    "bytes": 193049,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "8bd1eeab0fcc8a5892e24f6342207ac3adc21db35e34fcbd3bcd4d1b49505eb0",
+    "previousHash": "0d6eef381b66634e98404123f309ff510b9a22ceaca6c6ea7e127cfdad25f9f7",
+    "closeTime": "2026-07-20T16:05:29.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 110,
+    "feeBump": false,
+    "txSource": "GBXAUHPZLW2KVPAF3JSTG3HWIOFKF3QPW22T4LDG6UXC26O6JOF5BVRE",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GBXAUHPZLW2KVPAF3JSTG3HWIOFKF3QPW22T4LDG6UXC26O6JOF5BVRE",
+     "to": "GBHGFHSXUOCOM237THEGYXJWKBO3D5QMHS6CTGNSVA5P772UCV3IJIWU",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "200.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GBXAUHPZLW2KVPAF3JSTG3HWIOFKF3QPW22T4LDG6UXC26O6JOF5BVRE",
+     "to": "GBHGFHSXUOCOM237THEGYXJWKBO3D5QMHS6CTGNSVA5P772UCV3IJIWU",
+     "asset": "native",
+     "amount": "200.0000000",
+     "toMuxedId": "1910405731"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "r05-8",
+   "input": "evidence/datalake/claims.research05.json",
+   "label": "CONFIRMED-like",
+   "tx": "d5f3788bd02a0bd1e2071d1994d0d0c944a2b7378a131e8f288819dde4ee2b08",
+   "ledger": 64070230,
+   "claim": {
+    "from": "GAQF7FF7I6O7KT47XJTINYTXLFKLOH4G7OSVNUXVYHNWV5Y4N5GRLBOP",
+    "to": "GBTOV32BBCH3W4TQR3JJ7FMITLT77XB73QMN5UFZXEIVR3CAU4IZX5NT",
+    "amount": "100.0000000",
+    "asset": "native",
+    "at": "2026-08-22T09:41:33Z",
+    "opIndex": 0,
+    "opId": "275179542497681409",
+    "note": "create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC2E75FF--64064000-64127999/FC2E5DA9--64070230.xdr.zst",
+    "key": "FC2E75FF--64064000-64127999/FC2E5DA9--64070230.xdr.zst",
+    "sha256": "c4142d449fe24724f1ce6fa7186c89fe0cdb3567adcaffd68112e88b3ea17d9e",
+    "bytes": 213499,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "dc857c4ea3ebb79b7772da6dd682757a7098702470e752d3ffcfa462e11034b1",
+    "previousHash": "df4041406a3bddb9290669cad4a3e46b845f7b45107fc30577261912d99e7c0d",
+    "closeTime": "2026-08-22T09:41:33.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 118,
+    "feeBump": false,
+    "txSource": "GAQF7FF7I6O7KT47XJTINYTXLFKLOH4G7OSVNUXVYHNWV5Y4N5GRLBOP",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GAQF7FF7I6O7KT47XJTINYTXLFKLOH4G7OSVNUXVYHNWV5Y4N5GRLBOP",
+     "to": "GBTOV32BBCH3W4TQR3JJ7FMITLT77XB73QMN5UFZXEIVR3CAU4IZX5NT",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "100.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GAQF7FF7I6O7KT47XJTINYTXLFKLOH4G7OSVNUXVYHNWV5Y4N5GRLBOP",
+     "to": "GBTOV32BBCH3W4TQR3JJ7FMITLT77XB73QMN5UFZXEIVR3CAU4IZX5NT",
+     "asset": "native",
+     "amount": "100.0000000",
+     "toMuxedId": "T3"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "r05-9",
+   "input": "evidence/datalake/claims.research05.json",
+   "label": "CONFIRMED-like",
+   "tx": "07a1943bcff14acddb277eb25319a22dae650e34bb0fe0d690e704a405e34215",
+   "ledger": 64072043,
+   "claim": {
+    "from": "GAQF7FF7I6O7KT47XJTINYTXLFKLOH4G7OSVNUXVYHNWV5Y4N5GRLBOP",
+    "to": "GBTOV32BBCH3W4TQR3JJ7FMITLT77XB73QMN5UFZXEIVR3CAU4IZX5NT",
+    "amount": "100.0000000",
+    "asset": "native",
+    "at": "2026-08-22T12:32:28Z",
+    "opIndex": 0,
+    "opId": "275187329273196545",
+    "note": "create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC2E75FF--64064000-64127999/FC2E5694--64072043.xdr.zst",
+    "key": "FC2E75FF--64064000-64127999/FC2E5694--64072043.xdr.zst",
+    "sha256": "c82cbd2c49fbec883bcb6b6074615650f5b70a0142536d8d9d0d891cadf9715c",
+    "bytes": 200053,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "83b376a996b969fee77ef24833620b5fd60db34be97afe6a3a617cdca0818a85",
+    "previousHash": "40f5cd0b7f24d3fed8c4efe8db5a7ec92c7fbe0b4440b1be04d04e6702b3e115",
+    "closeTime": "2026-08-22T12:32:28.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 71,
+    "feeBump": false,
+    "txSource": "GAQF7FF7I6O7KT47XJTINYTXLFKLOH4G7OSVNUXVYHNWV5Y4N5GRLBOP",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GAQF7FF7I6O7KT47XJTINYTXLFKLOH4G7OSVNUXVYHNWV5Y4N5GRLBOP",
+     "to": "GBTOV32BBCH3W4TQR3JJ7FMITLT77XB73QMN5UFZXEIVR3CAU4IZX5NT",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "100.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GAQF7FF7I6O7KT47XJTINYTXLFKLOH4G7OSVNUXVYHNWV5Y4N5GRLBOP",
+     "to": "GBTOV32BBCH3W4TQR3JJ7FMITLT77XB73QMN5UFZXEIVR3CAU4IZX5NT",
+     "asset": "native",
+     "amount": "100.0000000",
+     "toMuxedId": "T4"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "r05-10",
+   "input": "evidence/datalake/claims.research05.json",
+   "label": "CONFIRMED-like",
+   "tx": "f32b18d25f928e9604bf4c247752fa8e373fae10de86b64aa575473f93e80526",
+   "ledger": 64181363,
+   "claim": {
+    "from": "GCDUISWYLJZCLZAYKETZKKAGZDNJPWV7J2BJJW5RKTEUAS4EGKC4HTB6",
+    "to": "GCG6J7HBBI4JGDHLFGTGYTZ2U422TCKJTJA37Y7KUFPUV2GOLEY7HHH5",
+    "amount": "15.5543187",
+    "asset": "native",
+    "at": "2026-08-29T16:51:10Z",
+    "opIndex": 0,
+    "opId": "275656855098286081",
+    "note": "create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC2D7BFF--64128000-64191999/FC2CAB8C--64181363.xdr.zst",
+    "key": "FC2D7BFF--64128000-64191999/FC2CAB8C--64181363.xdr.zst",
+    "sha256": "581ec46f55c8e449bba002ee76d81bec4c9630eeb6258a83ee23752059263a5b",
+    "bytes": 162223,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "68ad8cf76e2fd238dbbd84f71371edb2473f830902d0dc5b042ddc1daf96ce03",
+    "previousHash": "1984e9ed3c912109895feafc6a66d0f340a0665651223b7d4299aaa755e289d6",
+    "closeTime": "2026-08-29T16:51:10.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 142,
+    "feeBump": false,
+    "txSource": "GCDUISWYLJZCLZAYKETZKKAGZDNJPWV7J2BJJW5RKTEUAS4EGKC4HTB6",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GCDUISWYLJZCLZAYKETZKKAGZDNJPWV7J2BJJW5RKTEUAS4EGKC4HTB6",
+     "to": "GCG6J7HBBI4JGDHLFGTGYTZ2U422TCKJTJA37Y7KUFPUV2GOLEY7HHH5",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "15.5543187",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GCDUISWYLJZCLZAYKETZKKAGZDNJPWV7J2BJJW5RKTEUAS4EGKC4HTB6",
+     "to": "GCG6J7HBBI4JGDHLFGTGYTZ2U422TCKJTJA37Y7KUFPUV2GOLEY7HHH5",
+     "asset": "native",
+     "amount": "15.5543187",
+     "toMuxedId": null
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "r05-11",
+   "input": "evidence/datalake/claims.research05.json",
+   "label": "CONFIRMED-like",
+   "tx": "8a241839ecd259b293191b457d974af4500177d6a8ded1c16cc6d92c5e7e8a32",
+   "ledger": 63878823,
+   "claim": {
+    "from": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+    "to": "GCX6762USISGZIIILVV75NWT5PO5OPKSMMXDAFFGIW3J6JEMOYP2UBTD",
+    "amount": "5.0000000",
+    "asset": "native",
+    "at": "2026-08-09T23:00:12Z",
+    "opIndex": 0,
+    "opId": "274357455692693505",
+    "note": "payment"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC3163FF--63872000-63935999/FC314958--63878823.xdr.zst",
+    "key": "FC3163FF--63872000-63935999/FC314958--63878823.xdr.zst",
+    "sha256": "27c8c4460640cc71ef40453130273143a7eafab7726ec4f97bda5bb0bd0928e0",
+    "bytes": 223806,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "5360333ff6ffd9aeabab5a46d9da731f415b8da9e533ea869bc6d4f91b04b2be",
+    "previousHash": "3566c4b61b298c2caf4ef26e39b0fd692a0884e4ea500517eb773b3092a59bbe",
+    "closeTime": "2026-08-09T23:00:12.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 176,
+    "feeBump": false,
+    "txSource": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "payment",
+     "from": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+     "to": "GCX6762USISGZIIILVV75NWT5PO5OPKSMMXDAFFGIW3J6JEMOYP2UBTD",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "5.0000000",
+     "resultOk": true,
+     "resultCode": "payment:paymentSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+     "to": "GCX6762USISGZIIILVV75NWT5PO5OPKSMMXDAFFGIW3J6JEMOYP2UBTD",
+     "asset": "native",
+     "amount": "5.0000000",
+     "toMuxedId": "VORDEX"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-1",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "1ef6bb30da8baed62c12c2ddd1d89179dfc5e4121f2d387d15013859f2e4baec",
+   "ledger": 59902316,
+   "claim": {
+    "from": "GA4CNRLQ3UU3QPQPRESOADTMEYZ4UHR7QQ6GFAX4DZWL3YXHPHUI3EIA",
+    "to": "GDZHXBFYTDWEOAKT5RWLDI4QHVF3UHB6BNKLK6Y2QDLC6EUVP3YUNPSC",
+    "amount": "61010.4606165",
+    "asset": "native",
+    "at": "2025-11-18T08:04:36Z",
+    "opIndex": 0,
+    "opId": "257278488174706689",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC6EE9FF--59840000-59903999/FC6DF693--59902316.xdr.zst",
+    "key": "FC6EE9FF--59840000-59903999/FC6DF693--59902316.xdr.zst",
+    "sha256": "f5cef9d396bed0b66575b56efd412b68c00cd40edc2b159457d9d4193dc21cb4",
+    "bytes": 130430,
+    "coreVersion": "stellar-core 24.0.0 (0d7b4345de396ad4e8d7dcc4460ddc6feeb27b11)"
+   },
+   "ledgerInfo": {
+    "hash": "fe9e5f08c812df5b0a04e8f1be7567a062fdb048bcfaaaec532666dfc90573c3",
+    "previousHash": "7826473f6887f7750b76d8993b3d3af58a5da4c55462b4233ff851fb7d5b5980",
+    "closeTime": "2025-11-18T08:04:36.000Z",
+    "protocol": 24
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 12,
+    "feeBump": false,
+    "txSource": "GA4CNRLQ3UU3QPQPRESOADTMEYZ4UHR7QQ6GFAX4DZWL3YXHPHUI3EIA",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GA4CNRLQ3UU3QPQPRESOADTMEYZ4UHR7QQ6GFAX4DZWL3YXHPHUI3EIA",
+     "to": "GDZHXBFYTDWEOAKT5RWLDI4QHVF3UHB6BNKLK6Y2QDLC6EUVP3YUNPSC",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "61010.4606165",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GA4CNRLQ3UU3QPQPRESOADTMEYZ4UHR7QQ6GFAX4DZWL3YXHPHUI3EIA",
+     "to": "GDZHXBFYTDWEOAKT5RWLDI4QHVF3UHB6BNKLK6Y2QDLC6EUVP3YUNPSC",
+     "asset": "native",
+     "amount": "61010.4606165",
+     "toMuxedId": "2854967870"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-2",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "93fcfcdc057455fa4d9a3ba3ce2fe2c9d57cc7c39612c5b25def9ad9cff2492d",
+   "ledger": 59902569,
+   "claim": {
+    "from": "GA4CNRLQ3UU3QPQPRESOADTMEYZ4UHR7QQ6GFAX4DZWL3YXHPHUI3EIA",
+    "to": "GC5K2SZ65EZVDDKXTSP6PT5HLHDERFZIZ72XJN3XKBIQHXA7PE33II3P",
+    "amount": "30.0000000",
+    "asset": "native",
+    "at": "2025-11-18T08:28:34Z",
+    "opIndex": 0,
+    "opId": "257279574801928193",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC6EE9FF--59840000-59903999/FC6DF596--59902569.xdr.zst",
+    "key": "FC6EE9FF--59840000-59903999/FC6DF596--59902569.xdr.zst",
+    "sha256": "c9cbefeb694f119625689631a950141571245f267890fd08d77a266d8ebb2900",
+    "bytes": 149036,
+    "coreVersion": "stellar-core 24.0.0 (0d7b4345de396ad4e8d7dcc4460ddc6feeb27b11)"
+   },
+   "ledgerInfo": {
+    "hash": "8e7a0e0c087fa7d257b2f225d57835ed5cd50697a4c82bf8dcebff5fefe3dc8c",
+    "previousHash": "c1b8f249ad7cab86b9a6104926c3decdb65b9e49ad49a46226b7f49f3b69b7c8",
+    "closeTime": "2025-11-18T08:28:34.000Z",
+    "protocol": 24
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 133,
+    "feeBump": false,
+    "txSource": "GA4CNRLQ3UU3QPQPRESOADTMEYZ4UHR7QQ6GFAX4DZWL3YXHPHUI3EIA",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GA4CNRLQ3UU3QPQPRESOADTMEYZ4UHR7QQ6GFAX4DZWL3YXHPHUI3EIA",
+     "to": "GC5K2SZ65EZVDDKXTSP6PT5HLHDERFZIZ72XJN3XKBIQHXA7PE33II3P",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "30.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GA4CNRLQ3UU3QPQPRESOADTMEYZ4UHR7QQ6GFAX4DZWL3YXHPHUI3EIA",
+     "to": "GC5K2SZ65EZVDDKXTSP6PT5HLHDERFZIZ72XJN3XKBIQHXA7PE33II3P",
+     "asset": "native",
+     "amount": "30.0000000",
+     "toMuxedId": null
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-3.1",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "6e0fe42e1e8b7f1ce59a6013f6965537c2fcdfe77319314bc6eed4bcadf7b712",
+   "ledger": 61246552,
+   "claim": {
+    "from": "GABBUVF4KUAHIV52BG2JMRE3C6QFICMU37XPUOFK5FM5EQKL4OYIQBAT",
+    "to": "GD47CJZDMIYL5UATZCFFZUZE5YRBWBZW7N5TZKMGT4EH4HXDQQMFTJGY",
+    "amount": "400.0000000",
+    "asset": "native",
+    "at": "2026-02-15T17:02:23Z",
+    "opIndex": 0,
+    "opId": "263051937833148417",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC5A67FF--61184000-61247999/FC5973A7--61246552.xdr.zst",
+    "key": "FC5A67FF--61184000-61247999/FC5973A7--61246552.xdr.zst",
+    "sha256": "162c5a9a126694ed9eba9441ecae77237307a15a6c98b8af7d4ddc26ae97ffdd",
+    "bytes": 134696,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "b477402bad221bcbf81d3d1bb0488cfcb736eeb193defabb8eed74bd33cdbfb0",
+    "previousHash": "d5cffb2d40556477c24516a497b169230d90d0dfc22b0ce3316219a08391f3f6",
+    "closeTime": "2026-02-15T17:02:23.000Z",
+    "protocol": 25
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 94,
+    "feeBump": false,
+    "txSource": "GABBUVF4KUAHIV52BG2JMRE3C6QFICMU37XPUOFK5FM5EQKL4OYIQBAT",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GABBUVF4KUAHIV52BG2JMRE3C6QFICMU37XPUOFK5FM5EQKL4OYIQBAT",
+     "to": "GD47CJZDMIYL5UATZCFFZUZE5YRBWBZW7N5TZKMGT4EH4HXDQQMFTJGY",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "400.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GABBUVF4KUAHIV52BG2JMRE3C6QFICMU37XPUOFK5FM5EQKL4OYIQBAT",
+     "to": "GD47CJZDMIYL5UATZCFFZUZE5YRBWBZW7N5TZKMGT4EH4HXDQQMFTJGY",
+     "asset": "native",
+     "amount": "400.0000000",
+     "toMuxedId": null
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-3.2",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "220c268462fdc0d89200e9e57a80935fd4be1f673f3ff5970bbff76e62a35af0",
+   "ledger": 61246617,
+   "claim": {
+    "from": "GABBUVF4KUAHIV52BG2JMRE3C6QFICMU37XPUOFK5FM5EQKL4OYIQBAT",
+    "to": "GD47CJZDMIYL5UATZCFFZUZE5YRBWBZW7N5TZKMGT4EH4HXDQQMFTJGY",
+    "amount": "400.0000000",
+    "asset": "native",
+    "at": "2026-02-15T17:08:40Z",
+    "opIndex": 0,
+    "opId": "263052217005793281",
+    "note": "census op type payment"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC5A67FF--61184000-61247999/FC597366--61246617.xdr.zst",
+    "key": "FC5A67FF--61184000-61247999/FC597366--61246617.xdr.zst",
+    "sha256": "e1d301f28f295b7f45e4fbcf25c31d8596e078f87925615be50a263a16095286",
+    "bytes": 184351,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "ac67e5f99f7d82a8682516e85db476ad17c4a0a40d3bbd6b5a9a6e4c153d9337",
+    "previousHash": "f6b5d963b82a397b0020875acb662de5cb705d8465f9b15d4a6eaac64afdc7c3",
+    "closeTime": "2026-02-15T17:08:40.000Z",
+    "protocol": 25
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 38,
+    "feeBump": false,
+    "txSource": "GABBUVF4KUAHIV52BG2JMRE3C6QFICMU37XPUOFK5FM5EQKL4OYIQBAT",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "payment",
+     "from": "GABBUVF4KUAHIV52BG2JMRE3C6QFICMU37XPUOFK5FM5EQKL4OYIQBAT",
+     "to": "GD47CJZDMIYL5UATZCFFZUZE5YRBWBZW7N5TZKMGT4EH4HXDQQMFTJGY",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "400.0000000",
+     "resultOk": true,
+     "resultCode": "payment:paymentSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GABBUVF4KUAHIV52BG2JMRE3C6QFICMU37XPUOFK5FM5EQKL4OYIQBAT",
+     "to": "GD47CJZDMIYL5UATZCFFZUZE5YRBWBZW7N5TZKMGT4EH4HXDQQMFTJGY",
+     "asset": "native",
+     "amount": "400.0000000",
+     "toMuxedId": null
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-4",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "a1a00637e9ff822da295e78c870ba93f422c7b6806858e958f27ebe875ef07bc",
+   "ledger": 62317380,
+   "claim": {
+    "from": "GD6322FT4WFS3LQUHT3VAC5N2XJPPWZWZFBJJPQ7VX7MCTYEZ5ORYF2Y",
+    "to": "GCDK5KAIWMSIZLLBQLREOLYTWQP3QZ5KT36U7XQ6GW4FYNYHFXSKBBWX",
+    "amount": "5.0000000",
+    "asset": "native",
+    "at": "2026-04-27T23:57:56Z",
+    "opIndex": 0,
+    "opId": "267651109072609281",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC49CDFF--62272000-62335999/FC491CBB--62317380.xdr.zst",
+    "key": "FC49CDFF--62272000-62335999/FC491CBB--62317380.xdr.zst",
+    "sha256": "60f1e172cbcbae61e89de1a104a40f71811ce910e234920ab23673439ff278e9",
+    "bytes": 143148,
+    "coreVersion": "stellar-core 26.0.0 (8e43a2d3b83ee48fd1a2507ea727a21ab9fc8c23)"
+   },
+   "ledgerInfo": {
+    "hash": "ea858314925eae915bd24a201d64e27578be267760e6f232ab95b365552600e7",
+    "previousHash": "e6e84588c40f06b3e6cc3fc3a0ebe76b639c01cdc29d73f3dfb5389b174cdb1b",
+    "closeTime": "2026-04-27T23:57:56.000Z",
+    "protocol": 25
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 50,
+    "feeBump": false,
+    "txSource": "GD6322FT4WFS3LQUHT3VAC5N2XJPPWZWZFBJJPQ7VX7MCTYEZ5ORYF2Y",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GD6322FT4WFS3LQUHT3VAC5N2XJPPWZWZFBJJPQ7VX7MCTYEZ5ORYF2Y",
+     "to": "GCDK5KAIWMSIZLLBQLREOLYTWQP3QZ5KT36U7XQ6GW4FYNYHFXSKBBWX",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "5.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GD6322FT4WFS3LQUHT3VAC5N2XJPPWZWZFBJJPQ7VX7MCTYEZ5ORYF2Y",
+     "to": "GCDK5KAIWMSIZLLBQLREOLYTWQP3QZ5KT36U7XQ6GW4FYNYHFXSKBBWX",
+     "asset": "native",
+     "amount": "5.0000000",
+     "toMuxedId": "RWAESTATE"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-5",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "300dfbf687597ce43d7007d27c26fd0c59ffa18fe97ae5e81ece3120e22a8e14",
+   "ledger": 62372268,
+   "claim": {
+    "from": "GAG2F2WSAH2CQQU6KNMCDSR3IJQR3TKS475CAWLOVMAJ7PCBVAXKXB5T",
+    "to": "GCX6762USISGZIIILVV75NWT5PO5OPKSMMXDAFFGIW3J6JEMOYP2UBTD",
+    "amount": "33.0000000",
+    "asset": "native",
+    "at": "2026-05-01T16:07:36Z",
+    "opIndex": 0,
+    "opId": "267886851237380097",
+    "note": "census op type payment"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC48D3FF--62336000-62399999/FC484653--62372268.xdr.zst",
+    "key": "FC48D3FF--62336000-62399999/FC484653--62372268.xdr.zst",
+    "sha256": "24e1ebf6d93622a86ff4426eb54e2734f8c9dac91ba7e55e46a676f291de4723",
+    "bytes": 184233,
+    "coreVersion": "stellar-core 26.0.0 (8e43a2d3b83ee48fd1a2507ea727a21ab9fc8c23)"
+   },
+   "ledgerInfo": {
+    "hash": "749d78e20869cf93394fe5c19397b5b865bc579a8c75ce382363e2d0356f9aa1",
+    "previousHash": "ffdbc3ed52254d13cddb8381cdff3e57b735701722d38605891d916387690872",
+    "closeTime": "2026-05-01T16:07:36.000Z",
+    "protocol": 25
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 8,
+    "feeBump": false,
+    "txSource": "GAG2F2WSAH2CQQU6KNMCDSR3IJQR3TKS475CAWLOVMAJ7PCBVAXKXB5T",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "payment",
+     "from": "GAG2F2WSAH2CQQU6KNMCDSR3IJQR3TKS475CAWLOVMAJ7PCBVAXKXB5T",
+     "to": "GCX6762USISGZIIILVV75NWT5PO5OPKSMMXDAFFGIW3J6JEMOYP2UBTD",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "33.0000000",
+     "resultOk": true,
+     "resultCode": "payment:paymentSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GAG2F2WSAH2CQQU6KNMCDSR3IJQR3TKS475CAWLOVMAJ7PCBVAXKXB5T",
+     "to": "GCX6762USISGZIIILVV75NWT5PO5OPKSMMXDAFFGIW3J6JEMOYP2UBTD",
+     "asset": "native",
+     "amount": "33.0000000",
+     "toMuxedId": "THESSAR"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-6",
+   "input": "evidence/census/full/results.json",
+   "label": "PROBABLE",
+   "tx": "a1e87952129b5f8ab239de05eea5c17fc9af3d6cd878290eb27e06b03e5a5acf",
+   "ledger": 62518688,
+   "claim": {
+    "from": "GDIEAV2LB7K7TTN3F67SR3YOZV4MBAP4W6NMOMPTV5JKFLFYBEACOPSX",
+    "to": "GAG2S6V5MZBD72E3Q2E23MZSXKAEXAIH3LQC4HEYQGNZ6VAALCA3XB35",
+    "amount": "224.4841809",
+    "asset": "native",
+    "at": "2026-05-11T11:15:15Z",
+    "opIndex": 0,
+    "opId": "268515720349032449",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC46DFFF--62464000-62527999/FC460A5F--62518688.xdr.zst",
+    "key": "FC46DFFF--62464000-62527999/FC460A5F--62518688.xdr.zst",
+    "sha256": "6d2fd8e53f28316cdfa2dbc75ae1e88a021726329c6248182bd8bb6206e33095",
+    "bytes": 197499,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "dd1097b2946ce8b18b1836a488a813aa109651b54c05c73f1e2af8d16a401172",
+    "previousHash": "b741e8a0a655bb5a21f2df4e709a5b95d4772c5b25fde987f415c9ae2a321880",
+    "closeTime": "2026-05-11T11:15:15.000Z",
+    "protocol": 26
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 50,
+    "feeBump": false,
+    "txSource": "GDIEAV2LB7K7TTN3F67SR3YOZV4MBAP4W6NMOMPTV5JKFLFYBEACOPSX",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GDIEAV2LB7K7TTN3F67SR3YOZV4MBAP4W6NMOMPTV5JKFLFYBEACOPSX",
+     "to": "GAG2S6V5MZBD72E3Q2E23MZSXKAEXAIH3LQC4HEYQGNZ6VAALCA3XB35",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "224.4841809",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDIEAV2LB7K7TTN3F67SR3YOZV4MBAP4W6NMOMPTV5JKFLFYBEACOPSX",
+     "to": "GAG2S6V5MZBD72E3Q2E23MZSXKAEXAIH3LQC4HEYQGNZ6VAALCA3XB35",
+     "asset": "native",
+     "amount": "224.4841809",
+     "toMuxedId": ""
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-7",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "2ea848f946a2ba63ec154b63b5f9a369a2904fa42933e5d924e4996a72b71bb8",
+   "ledger": 62808178,
+   "claim": {
+    "from": "GBA3QTAUXQMVSBTESWHTQJNX6KACIK536OPBMNH5ZCDFL3IMLINJ2WPX",
+    "to": "GDA4CV23HVO7NSVCYW7IRL44P2NAKEECWSOTRS2XSV36PU56YJWOM7OH",
+    "amount": "300.0000000",
+    "asset": "native",
+    "at": "2026-05-30T20:04:37Z",
+    "opIndex": 0,
+    "opId": "269759070431748097",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC41FDFF--62784000-62847999/FC419F8D--62808178.xdr.zst",
+    "key": "FC41FDFF--62784000-62847999/FC419F8D--62808178.xdr.zst",
+    "sha256": "be11dcee5ffbfa1dd1c74ce8ed739088a4602ddd2cabcd6e9d63f6402f9183fd",
+    "bytes": 189058,
+    "coreVersion": "stellar-core 26.0.0 (8e43a2d3b83ee48fd1a2507ea727a21ab9fc8c23)"
+   },
+   "ledgerInfo": {
+    "hash": "d5bf5a4069b1c5351fe9805fa06b0755b958a00c90933fa59bd1b35d582178b1",
+    "previousHash": "6b030b44b592f88cc47d6e8f51fa8f09aeaa8769ad442bda7ba697d9c2fa0615",
+    "closeTime": "2026-05-30T20:04:37.000Z",
+    "protocol": 26
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 98,
+    "feeBump": false,
+    "txSource": "GBA3QTAUXQMVSBTESWHTQJNX6KACIK536OPBMNH5ZCDFL3IMLINJ2WPX",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GBA3QTAUXQMVSBTESWHTQJNX6KACIK536OPBMNH5ZCDFL3IMLINJ2WPX",
+     "to": "GDA4CV23HVO7NSVCYW7IRL44P2NAKEECWSOTRS2XSV36PU56YJWOM7OH",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "300.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GBA3QTAUXQMVSBTESWHTQJNX6KACIK536OPBMNH5ZCDFL3IMLINJ2WPX",
+     "to": "GDA4CV23HVO7NSVCYW7IRL44P2NAKEECWSOTRS2XSV36PU56YJWOM7OH",
+     "asset": "native",
+     "amount": "300.0000000",
+     "toMuxedId": null
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-8",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "ff1fcdf15b0a382cc1a3d1cbe0154bdc121a39201786aca83980556ee6e5fc92",
+   "ledger": 63312474,
+   "claim": {
+    "from": "GDMPDX2X2ZTBQ6XLTUIHRHR23OSNZJQW2WZDAMHZ6FTJEK5IBZN65MEO",
+    "to": "GCX6762USISGZIIILVV75NWT5PO5OPKSMMXDAFFGIW3J6JEMOYP2UBTD",
+    "amount": "5.0000000",
+    "asset": "native",
+    "at": "2026-07-03T16:39:49Z",
+    "opIndex": 0,
+    "opId": "271925005259620353",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC3A2DFF--63296000-63359999/FC39EDA5--63312474.xdr.zst",
+    "key": "FC3A2DFF--63296000-63359999/FC39EDA5--63312474.xdr.zst",
+    "sha256": "eeafa3eb2c0f784a2f99df3314de8a80f0657eaf1edc96265e77f68fea8bc37b",
+    "bytes": 212707,
+    "coreVersion": "stellar-core 27.0.0 (7696c069d720fb450caeae940769b0a78a157363)"
+   },
+   "ledgerInfo": {
+    "hash": "c294f3760d114848fa7babf6d3e13c4f20bb711de424d55c8d712325b41bb11d",
+    "previousHash": "bf19052d014d432aacc05bf1a2c605fe078b90e6ce478ba6ae9f432b06a118ca",
+    "closeTime": "2026-07-03T16:39:49.000Z",
+    "protocol": 26
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 188,
+    "feeBump": false,
+    "txSource": "GDMPDX2X2ZTBQ6XLTUIHRHR23OSNZJQW2WZDAMHZ6FTJEK5IBZN65MEO",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GDMPDX2X2ZTBQ6XLTUIHRHR23OSNZJQW2WZDAMHZ6FTJEK5IBZN65MEO",
+     "to": "GCX6762USISGZIIILVV75NWT5PO5OPKSMMXDAFFGIW3J6JEMOYP2UBTD",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "5.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDMPDX2X2ZTBQ6XLTUIHRHR23OSNZJQW2WZDAMHZ6FTJEK5IBZN65MEO",
+     "to": "GCX6762USISGZIIILVV75NWT5PO5OPKSMMXDAFFGIW3J6JEMOYP2UBTD",
+     "asset": "native",
+     "amount": "5.0000000",
+     "toMuxedId": "THRENOX"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-9",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "cf3111129fcc1546a16c49c3861a23c97c1e4a1495f98a71ef97e706e8a456de",
+   "ledger": 63396740,
+   "claim": {
+    "from": "GDODKV66TO7CZYNJZWC5PE7LRWAGYD56N2E45S7K54FQ6XHMT5QK23I4",
+    "to": "GAVGQ5LYMZMQFXENEW6EU6O4BDGV4SGFRIH3JX3DNTVAU4O62TQHJNL6",
+    "amount": "500.0000000",
+    "asset": "native",
+    "at": "2026-07-09T09:01:12Z",
+    "opIndex": 0,
+    "opId": "272286924973019137",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC3933FF--63360000-63423999/FC38A47B--63396740.xdr.zst",
+    "key": "FC3933FF--63360000-63423999/FC38A47B--63396740.xdr.zst",
+    "sha256": "81bbcc5d4c39550f0c67b129992a6d063e6cb50f281e22ffaf1bf64527f617d8",
+    "bytes": 160464,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "052849c9887a8521194109a04192278af5a7a05add8ce5e7acb84de94ce3a1d6",
+    "previousHash": "f056dc2d653437ac609ba1fa9dfadb49ef945fb9b23767c24892810e88592fd1",
+    "closeTime": "2026-07-09T09:01:12.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 1,
+    "feeBump": false,
+    "txSource": "GDODKV66TO7CZYNJZWC5PE7LRWAGYD56N2E45S7K54FQ6XHMT5QK23I4",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GDODKV66TO7CZYNJZWC5PE7LRWAGYD56N2E45S7K54FQ6XHMT5QK23I4",
+     "to": "GAVGQ5LYMZMQFXENEW6EU6O4BDGV4SGFRIH3JX3DNTVAU4O62TQHJNL6",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "500.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDODKV66TO7CZYNJZWC5PE7LRWAGYD56N2E45S7K54FQ6XHMT5QK23I4",
+     "to": "GAVGQ5LYMZMQFXENEW6EU6O4BDGV4SGFRIH3JX3DNTVAU4O62TQHJNL6",
+     "asset": "native",
+     "amount": "500.0000000",
+     "toMuxedId": "396641641"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-10",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "d8dd25347e0990837c8ecfad0cba5cb2a92893c465a49f2b3de480987b620b56",
+   "ledger": 63566797,
+   "claim": {
+    "from": "GBXAUHPZLW2KVPAF3JSTG3HWIOFKF3QPW22T4LDG6UXC26O6JOF5BVRE",
+    "to": "GBHGFHSXUOCOM237THEGYXJWKBO3D5QMHS6CTGNSVA5P772UCV3IJIWU",
+    "amount": "200.0000000",
+    "asset": "native",
+    "at": "2026-07-20T16:05:29Z",
+    "opIndex": 0,
+    "opId": "273017314226921473",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC3645FF--63552000-63615999/FC360C32--63566797.xdr.zst",
+    "key": "FC3645FF--63552000-63615999/FC360C32--63566797.xdr.zst",
+    "sha256": "9aa30e67003a4cbc77ea2859ff956463aa6f72844f223d5bafa62843caa9ca74",
+    "bytes": 193049,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "8bd1eeab0fcc8a5892e24f6342207ac3adc21db35e34fcbd3bcd4d1b49505eb0",
+    "previousHash": "0d6eef381b66634e98404123f309ff510b9a22ceaca6c6ea7e127cfdad25f9f7",
+    "closeTime": "2026-07-20T16:05:29.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 110,
+    "feeBump": false,
+    "txSource": "GBXAUHPZLW2KVPAF3JSTG3HWIOFKF3QPW22T4LDG6UXC26O6JOF5BVRE",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GBXAUHPZLW2KVPAF3JSTG3HWIOFKF3QPW22T4LDG6UXC26O6JOF5BVRE",
+     "to": "GBHGFHSXUOCOM237THEGYXJWKBO3D5QMHS6CTGNSVA5P772UCV3IJIWU",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "200.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GBXAUHPZLW2KVPAF3JSTG3HWIOFKF3QPW22T4LDG6UXC26O6JOF5BVRE",
+     "to": "GBHGFHSXUOCOM237THEGYXJWKBO3D5QMHS6CTGNSVA5P772UCV3IJIWU",
+     "asset": "native",
+     "amount": "200.0000000",
+     "toMuxedId": "1910405731"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-11",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "8ea016648c29957777319df4442d2448bf7cbc91abe9c953660f003956be5ae0",
+   "ledger": 63624365,
+   "claim": {
+    "from": "GAAUYMAYU6KL235NUBGKP3XFO2Z55BTBAFVKSWZ2EWZGA7EAMHDRLHZL",
+    "to": "GA4WDZ372TKNYLBW6T5Q35AZGDX2WYFNWMEBPCDHRXDVVSMJ7GTGUICZ",
+    "amount": "7407.0009900",
+    "asset": "native",
+    "at": "2026-07-24T10:03:21Z",
+    "opIndex": 0,
+    "opId": "273264566904045569",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC354BFF--63616000-63679999/FC352B52--63624365.xdr.zst",
+    "key": "FC354BFF--63616000-63679999/FC352B52--63624365.xdr.zst",
+    "sha256": "b77df21f0350ee4b556cf425edceab248a4bcb0f8cc959e27ff10955992e5fe8",
+    "bytes": 206925,
+    "coreVersion": "stellar-core 27.0.0 (7696c069d720fb450caeae940769b0a78a157363)"
+   },
+   "ledgerInfo": {
+    "hash": "e45efc957765c5177991b935ccd04706a4c0feaedf6e0e64d73c57edc9207422",
+    "previousHash": "62805bb0263e881cf38b288a0ae64105d52c3ab574d5f7898c67b8e2365ce2d3",
+    "closeTime": "2026-07-24T10:03:21.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 68,
+    "feeBump": false,
+    "txSource": "GAAUYMAYU6KL235NUBGKP3XFO2Z55BTBAFVKSWZ2EWZGA7EAMHDRLHZL",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GAAUYMAYU6KL235NUBGKP3XFO2Z55BTBAFVKSWZ2EWZGA7EAMHDRLHZL",
+     "to": "GA4WDZ372TKNYLBW6T5Q35AZGDX2WYFNWMEBPCDHRXDVVSMJ7GTGUICZ",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "7407.0009900",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GAAUYMAYU6KL235NUBGKP3XFO2Z55BTBAFVKSWZ2EWZGA7EAMHDRLHZL",
+     "to": "GA4WDZ372TKNYLBW6T5Q35AZGDX2WYFNWMEBPCDHRXDVVSMJ7GTGUICZ",
+     "asset": "native",
+     "amount": "7407.0009900",
+     "toMuxedId": null
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-12",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "23d2baac0ebf7b27ecc7393464dc43528c36f6515e502065416db11a500def7f",
+   "ledger": 63834126,
+   "claim": {
+    "from": "GCUHBDEHTDCB5DGEYUTAWLC6NFITUYZ5QP2ZIE3KREXIU5WTXDKIF5DL",
+    "to": "GC2JR5TKWYODJNCXOEACM35XTGGG4BZ7QHHS3ZIU5LXMHA2ACCNGEUIA",
+    "amount": "1.0000000",
+    "asset": "native",
+    "at": "2026-08-07T01:24:50Z",
+    "opIndex": 0,
+    "opId": "274165483539136513",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC325DFF--63808000-63871999/FC31F7F1--63834126.xdr.zst",
+    "key": "FC325DFF--63808000-63871999/FC31F7F1--63834126.xdr.zst",
+    "sha256": "8daeb026e5c4034eb646d76a484e16338543cb7eac9b344205c8ff94c605599c",
+    "bytes": 225135,
+    "coreVersion": "stellar-core 27.0.0 (7696c069d720fb450caeae940769b0a78a157363)"
+   },
+   "ledgerInfo": {
+    "hash": "72b2d3f35cecf975f6be9b22f73010f9a993d83b1780fa5d59b25766fddeb5be",
+    "previousHash": "559d82d0ec02d7716ea7197da4b03972dd80efac476eca4547ac0ef3514da43f",
+    "closeTime": "2026-08-07T01:24:50.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 96,
+    "feeBump": false,
+    "txSource": "GCUHBDEHTDCB5DGEYUTAWLC6NFITUYZ5QP2ZIE3KREXIU5WTXDKIF5DL",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GCUHBDEHTDCB5DGEYUTAWLC6NFITUYZ5QP2ZIE3KREXIU5WTXDKIF5DL",
+     "to": "GC2JR5TKWYODJNCXOEACM35XTGGG4BZ7QHHS3ZIU5LXMHA2ACCNGEUIA",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "1.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GCUHBDEHTDCB5DGEYUTAWLC6NFITUYZ5QP2ZIE3KREXIU5WTXDKIF5DL",
+     "to": "GC2JR5TKWYODJNCXOEACM35XTGGG4BZ7QHHS3ZIU5LXMHA2ACCNGEUIA",
+     "asset": "native",
+     "amount": "1.0000000",
+     "toMuxedId": null
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-13",
+   "input": "evidence/census/full/results.json",
+   "label": "PROBABLE",
+   "tx": "bc9823d04b9f1453e5beda243a4883ec16ee1bda404a4f0f029752f44233c458",
+   "ledger": 63864243,
+   "claim": {
+    "from": "GANZM2JP5ZFHI2UZCFTK5OAPLJJVEWRKCLGJD5RTAI7WRTHX6OB6O6CC",
+    "to": "GC3AK2VMSNWEKY3KVG6G3ZYAUCDJOKB25KL7R6JKE4QCYD3SPLRAQVVJ",
+    "amount": "3313.9878043",
+    "asset": "native",
+    "at": "2026-08-09T00:18:37Z",
+    "opIndex": 0,
+    "opId": "274294835068825601",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC325DFF--63808000-63871999/FC31824C--63864243.xdr.zst",
+    "key": "FC325DFF--63808000-63871999/FC31824C--63864243.xdr.zst",
+    "sha256": "295ffab1578166a01c9dd841a2c34577bb2b95c9c726d3e8dcee60e32aa50209",
+    "bytes": 353762,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "06c3bc074f7db82c069838ed1ee49fe5feb3aebc23bb3188b466e0cdfe198991",
+    "previousHash": "8b936140ca355b6a34e701f144f3b51c0ef30377c48bce775c4d29e2475b0934",
+    "closeTime": "2026-08-09T00:18:37.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 7,
+    "feeBump": false,
+    "txSource": "GANZM2JP5ZFHI2UZCFTK5OAPLJJVEWRKCLGJD5RTAI7WRTHX6OB6O6CC",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GANZM2JP5ZFHI2UZCFTK5OAPLJJVEWRKCLGJD5RTAI7WRTHX6OB6O6CC",
+     "to": "GC3AK2VMSNWEKY3KVG6G3ZYAUCDJOKB25KL7R6JKE4QCYD3SPLRAQVVJ",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "3313.9878043",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GANZM2JP5ZFHI2UZCFTK5OAPLJJVEWRKCLGJD5RTAI7WRTHX6OB6O6CC",
+     "to": "GC3AK2VMSNWEKY3KVG6G3ZYAUCDJOKB25KL7R6JKE4QCYD3SPLRAQVVJ",
+     "asset": "native",
+     "amount": "3313.9878043",
+     "toMuxedId": "First Half"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-14",
+   "input": "evidence/census/full/results.json",
+   "label": "PROBABLE",
+   "tx": "d0927ce0a6bf5d541c1319f7947e71705d202193612222b93490f3e100206814",
+   "ledger": 63864266,
+   "claim": {
+    "from": "GDUQXQAR4ECNAYCTGZAS4TH4KJJIZDLXPR5V2YYRFRGGQ3LTXBFTBVW6",
+    "to": "GC3AK2VMSNWEKY3KVG6G3ZYAUCDJOKB25KL7R6JKE4QCYD3SPLRAQVVJ",
+    "amount": "2798.0365083",
+    "asset": "native",
+    "at": "2026-08-09T00:20:46Z",
+    "opIndex": 0,
+    "opId": "274294933853655041",
+    "note": "census op type payment"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC325DFF--63808000-63871999/FC318235--63864266.xdr.zst",
+    "key": "FC325DFF--63808000-63871999/FC318235--63864266.xdr.zst",
+    "sha256": "8de0d1e0fdcc4d88e5193cdca0b2fe96b8a8eabb2591b16c1929914b4c4c811c",
+    "bytes": 226361,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "dcaaec00c2a67d0fdd55b2d1ebccc5ee7199857378b0ed4e561b9a03215b6817",
+    "previousHash": "4dd738671bedbcd0fd38abb6f848530691e20ae4b4c1a132d852daf61cf57159",
+    "closeTime": "2026-08-09T00:20:46.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 149,
+    "feeBump": false,
+    "txSource": "GDUQXQAR4ECNAYCTGZAS4TH4KJJIZDLXPR5V2YYRFRGGQ3LTXBFTBVW6",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "payment",
+     "from": "GDUQXQAR4ECNAYCTGZAS4TH4KJJIZDLXPR5V2YYRFRGGQ3LTXBFTBVW6",
+     "to": "GC3AK2VMSNWEKY3KVG6G3ZYAUCDJOKB25KL7R6JKE4QCYD3SPLRAQVVJ",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "2798.0365083",
+     "resultOk": true,
+     "resultCode": "payment:paymentSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDUQXQAR4ECNAYCTGZAS4TH4KJJIZDLXPR5V2YYRFRGGQ3LTXBFTBVW6",
+     "to": "GC3AK2VMSNWEKY3KVG6G3ZYAUCDJOKB25KL7R6JKE4QCYD3SPLRAQVVJ",
+     "asset": "native",
+     "amount": "2798.0365083",
+     "toMuxedId": "Second Half"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-15",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "8a241839ecd259b293191b457d974af4500177d6a8ded1c16cc6d92c5e7e8a32",
+   "ledger": 63878823,
+   "claim": {
+    "from": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+    "to": "GCX6762USISGZIIILVV75NWT5PO5OPKSMMXDAFFGIW3J6JEMOYP2UBTD",
+    "amount": "5.0000000",
+    "asset": "native",
+    "at": "2026-08-09T23:00:12Z",
+    "opIndex": 0,
+    "opId": "274357455692693505",
+    "note": "census op type payment"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC3163FF--63872000-63935999/FC314958--63878823.xdr.zst",
+    "key": "FC3163FF--63872000-63935999/FC314958--63878823.xdr.zst",
+    "sha256": "27c8c4460640cc71ef40453130273143a7eafab7726ec4f97bda5bb0bd0928e0",
+    "bytes": 223806,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "5360333ff6ffd9aeabab5a46d9da731f415b8da9e533ea869bc6d4f91b04b2be",
+    "previousHash": "3566c4b61b298c2caf4ef26e39b0fd692a0884e4ea500517eb773b3092a59bbe",
+    "closeTime": "2026-08-09T23:00:12.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 176,
+    "feeBump": false,
+    "txSource": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "payment",
+     "from": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+     "to": "GCX6762USISGZIIILVV75NWT5PO5OPKSMMXDAFFGIW3J6JEMOYP2UBTD",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "5.0000000",
+     "resultOk": true,
+     "resultCode": "payment:paymentSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+     "to": "GCX6762USISGZIIILVV75NWT5PO5OPKSMMXDAFFGIW3J6JEMOYP2UBTD",
+     "asset": "native",
+     "amount": "5.0000000",
+     "toMuxedId": "VORDEX"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-16",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "d900b56590e7914f9921e87090ee8d542788d7f56bc9cfc00ef408d2a18796d3",
+   "ledger": 63881316,
+   "claim": {
+    "from": "GB2NZJDBKDOGGXE46C2VGJGBTBUXHMKBXP7THGLRU3UT4CVOU6NKX6MJ",
+    "to": "GCNRUU2JZ5WRXKPKZ3N6BXMVTWHTJ6LGA5U4NKFNR3RMZE74DX6ZU5RY",
+    "amount": "3.0000000",
+    "asset": "native",
+    "at": "2026-08-10T02:53:28Z",
+    "opIndex": 0,
+    "opId": "274368163045773313",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC3163FF--63872000-63935999/FC313F9B--63881316.xdr.zst",
+    "key": "FC3163FF--63872000-63935999/FC313F9B--63881316.xdr.zst",
+    "sha256": "7a76bc9ee85e5b49bb8d00f2e279737e1a61747e38d1ca71083718411b5d9760",
+    "bytes": 291178,
+    "coreVersion": "stellar-core 27.0.0 (7696c069d720fb450caeae940769b0a78a157363)"
+   },
+   "ledgerInfo": {
+    "hash": "9c3a4eee3b53a26c56d478d9e1fc68bf6c63a421b481354b43d15407df78663d",
+    "previousHash": "2f3376bb5904cc804e37f191fbbe1af9bc508e3b7e6d32b8c2319c9e76fb7b6d",
+    "closeTime": "2026-08-10T02:53:28.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 81,
+    "feeBump": false,
+    "txSource": "GB2NZJDBKDOGGXE46C2VGJGBTBUXHMKBXP7THGLRU3UT4CVOU6NKX6MJ",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GB2NZJDBKDOGGXE46C2VGJGBTBUXHMKBXP7THGLRU3UT4CVOU6NKX6MJ",
+     "to": "GCNRUU2JZ5WRXKPKZ3N6BXMVTWHTJ6LGA5U4NKFNR3RMZE74DX6ZU5RY",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "3.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GB2NZJDBKDOGGXE46C2VGJGBTBUXHMKBXP7THGLRU3UT4CVOU6NKX6MJ",
+     "to": "GCNRUU2JZ5WRXKPKZ3N6BXMVTWHTJ6LGA5U4NKFNR3RMZE74DX6ZU5RY",
+     "asset": "native",
+     "amount": "3.0000000",
+     "toMuxedId": "LEDGER777"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-17",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "7081d2dc5b6ef02fc171b0b559283f67cdac23873f1aebe3d4a38b034aafaa6a",
+   "ledger": 63909311,
+   "claim": {
+    "from": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+    "to": "GATR4TNTITLGBN6NYKHBEO3NHOYREC7JOAFQIYJLH73V7S55O7SA3D7K",
+    "amount": "5.0000000",
+    "asset": "native",
+    "at": "2026-08-11T22:34:39Z",
+    "opIndex": 0,
+    "opId": "274488400655265793",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC3163FF--63872000-63935999/FC30D240--63909311.xdr.zst",
+    "key": "FC3163FF--63872000-63935999/FC30D240--63909311.xdr.zst",
+    "sha256": "e3f5726c7be792a1dd19b60a5b612a1272fc8f32cc42eaa42b82214858292a28",
+    "bytes": 201250,
+    "coreVersion": "stellar-core 27.0.0 (7696c069d720fb450caeae940769b0a78a157363)"
+   },
+   "ledgerInfo": {
+    "hash": "8bd203330d95b0f2b65f2cf01403f4b84c93362f3c63a4be86a35355a12621d2",
+    "previousHash": "18e834d977e1d4ab9fa6aca068302d91a359bfa3dad7a17f646658a319fa2086",
+    "closeTime": "2026-08-11T22:34:39.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 91,
+    "feeBump": false,
+    "txSource": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+     "to": "GATR4TNTITLGBN6NYKHBEO3NHOYREC7JOAFQIYJLH73V7S55O7SA3D7K",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "5.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+     "to": "GATR4TNTITLGBN6NYKHBEO3NHOYREC7JOAFQIYJLH73V7S55O7SA3D7K",
+     "asset": "native",
+     "amount": "5.0000000",
+     "toMuxedId": "MEASUREMENT"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-18",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "47e2a5b4815cc0261ea6d48703bd2e076dc63b73fc179633f547992e2cc0276f",
+   "ledger": 63922009,
+   "claim": {
+    "from": "GCJYFZBG2CSNAVEP7YAENONORXIN66UY35PR7KNQD7KCE2Y7OJBUK22K",
+    "to": "GAAPNETRUSBZGHKYM77DRRZD4ODCC5FSMYVGT5OCE5IVTERW6CDZ2Q7F",
+    "amount": "1253.2192068",
+    "asset": "native",
+    "at": "2026-08-12T18:22:31Z",
+    "opIndex": 0,
+    "opId": "274542938149965825",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC3163FF--63872000-63935999/FC30A0A6--63922009.xdr.zst",
+    "key": "FC3163FF--63872000-63935999/FC30A0A6--63922009.xdr.zst",
+    "sha256": "db09f04a1a756c7c4ca3e64ac5841ace81cedbaea47cc34b6eeaac3bc0d7b134",
+    "bytes": 187021,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "e668a7345013096dc9981707438b83d0902be49a39dca13ca77a7049f57440f9",
+    "previousHash": "b834f61be5e7d6b1a25f496801e658a92eaffd2f34d8fc23e304f7a030b0b274",
+    "closeTime": "2026-08-12T18:22:31.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 85,
+    "feeBump": false,
+    "txSource": "GCJYFZBG2CSNAVEP7YAENONORXIN66UY35PR7KNQD7KCE2Y7OJBUK22K",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GCJYFZBG2CSNAVEP7YAENONORXIN66UY35PR7KNQD7KCE2Y7OJBUK22K",
+     "to": "GAAPNETRUSBZGHKYM77DRRZD4ODCC5FSMYVGT5OCE5IVTERW6CDZ2Q7F",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "1253.2192068",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GCJYFZBG2CSNAVEP7YAENONORXIN66UY35PR7KNQD7KCE2Y7OJBUK22K",
+     "to": "GAAPNETRUSBZGHKYM77DRRZD4ODCC5FSMYVGT5OCE5IVTERW6CDZ2Q7F",
+     "asset": "native",
+     "amount": "1253.2192068",
+     "toMuxedId": "3645774424"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-19",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "d5f3788bd02a0bd1e2071d1994d0d0c944a2b7378a131e8f288819dde4ee2b08",
+   "ledger": 64070230,
+   "claim": {
+    "from": "GAQF7FF7I6O7KT47XJTINYTXLFKLOH4G7OSVNUXVYHNWV5Y4N5GRLBOP",
+    "to": "GBTOV32BBCH3W4TQR3JJ7FMITLT77XB73QMN5UFZXEIVR3CAU4IZX5NT",
+    "amount": "100.0000000",
+    "asset": "native",
+    "at": "2026-08-22T09:41:33Z",
+    "opIndex": 0,
+    "opId": "275179542497681409",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC2E75FF--64064000-64127999/FC2E5DA9--64070230.xdr.zst",
+    "key": "FC2E75FF--64064000-64127999/FC2E5DA9--64070230.xdr.zst",
+    "sha256": "c4142d449fe24724f1ce6fa7186c89fe0cdb3567adcaffd68112e88b3ea17d9e",
+    "bytes": 213499,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "dc857c4ea3ebb79b7772da6dd682757a7098702470e752d3ffcfa462e11034b1",
+    "previousHash": "df4041406a3bddb9290669cad4a3e46b845f7b45107fc30577261912d99e7c0d",
+    "closeTime": "2026-08-22T09:41:33.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 118,
+    "feeBump": false,
+    "txSource": "GAQF7FF7I6O7KT47XJTINYTXLFKLOH4G7OSVNUXVYHNWV5Y4N5GRLBOP",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GAQF7FF7I6O7KT47XJTINYTXLFKLOH4G7OSVNUXVYHNWV5Y4N5GRLBOP",
+     "to": "GBTOV32BBCH3W4TQR3JJ7FMITLT77XB73QMN5UFZXEIVR3CAU4IZX5NT",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "100.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GAQF7FF7I6O7KT47XJTINYTXLFKLOH4G7OSVNUXVYHNWV5Y4N5GRLBOP",
+     "to": "GBTOV32BBCH3W4TQR3JJ7FMITLT77XB73QMN5UFZXEIVR3CAU4IZX5NT",
+     "asset": "native",
+     "amount": "100.0000000",
+     "toMuxedId": "T3"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-20",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "07a1943bcff14acddb277eb25319a22dae650e34bb0fe0d690e704a405e34215",
+   "ledger": 64072043,
+   "claim": {
+    "from": "GAQF7FF7I6O7KT47XJTINYTXLFKLOH4G7OSVNUXVYHNWV5Y4N5GRLBOP",
+    "to": "GBTOV32BBCH3W4TQR3JJ7FMITLT77XB73QMN5UFZXEIVR3CAU4IZX5NT",
+    "amount": "100.0000000",
+    "asset": "native",
+    "at": "2026-08-22T12:32:28Z",
+    "opIndex": 0,
+    "opId": "275187329273196545",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC2E75FF--64064000-64127999/FC2E5694--64072043.xdr.zst",
+    "key": "FC2E75FF--64064000-64127999/FC2E5694--64072043.xdr.zst",
+    "sha256": "c82cbd2c49fbec883bcb6b6074615650f5b70a0142536d8d9d0d891cadf9715c",
+    "bytes": 200053,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "83b376a996b969fee77ef24833620b5fd60db34be97afe6a3a617cdca0818a85",
+    "previousHash": "40f5cd0b7f24d3fed8c4efe8db5a7ec92c7fbe0b4440b1be04d04e6702b3e115",
+    "closeTime": "2026-08-22T12:32:28.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 71,
+    "feeBump": false,
+    "txSource": "GAQF7FF7I6O7KT47XJTINYTXLFKLOH4G7OSVNUXVYHNWV5Y4N5GRLBOP",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GAQF7FF7I6O7KT47XJTINYTXLFKLOH4G7OSVNUXVYHNWV5Y4N5GRLBOP",
+     "to": "GBTOV32BBCH3W4TQR3JJ7FMITLT77XB73QMN5UFZXEIVR3CAU4IZX5NT",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "100.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GAQF7FF7I6O7KT47XJTINYTXLFKLOH4G7OSVNUXVYHNWV5Y4N5GRLBOP",
+     "to": "GBTOV32BBCH3W4TQR3JJ7FMITLT77XB73QMN5UFZXEIVR3CAU4IZX5NT",
+     "asset": "native",
+     "amount": "100.0000000",
+     "toMuxedId": "T4"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-21",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "f32b18d25f928e9604bf4c247752fa8e373fae10de86b64aa575473f93e80526",
+   "ledger": 64181363,
+   "claim": {
+    "from": "GCDUISWYLJZCLZAYKETZKKAGZDNJPWV7J2BJJW5RKTEUAS4EGKC4HTB6",
+    "to": "GCG6J7HBBI4JGDHLFGTGYTZ2U422TCKJTJA37Y7KUFPUV2GOLEY7HHH5",
+    "amount": "15.5543187",
+    "asset": "native",
+    "at": "2026-08-29T16:51:10Z",
+    "opIndex": 0,
+    "opId": "275656855098286081",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC2D7BFF--64128000-64191999/FC2CAB8C--64181363.xdr.zst",
+    "key": "FC2D7BFF--64128000-64191999/FC2CAB8C--64181363.xdr.zst",
+    "sha256": "581ec46f55c8e449bba002ee76d81bec4c9630eeb6258a83ee23752059263a5b",
+    "bytes": 162223,
+    "coreVersion": null
+   },
+   "ledgerInfo": {
+    "hash": "68ad8cf76e2fd238dbbd84f71371edb2473f830902d0dc5b042ddc1daf96ce03",
+    "previousHash": "1984e9ed3c912109895feafc6a66d0f340a0665651223b7d4299aaa755e289d6",
+    "closeTime": "2026-08-29T16:51:10.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 142,
+    "feeBump": false,
+    "txSource": "GCDUISWYLJZCLZAYKETZKKAGZDNJPWV7J2BJJW5RKTEUAS4EGKC4HTB6",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GCDUISWYLJZCLZAYKETZKKAGZDNJPWV7J2BJJW5RKTEUAS4EGKC4HTB6",
+     "to": "GCG6J7HBBI4JGDHLFGTGYTZ2U422TCKJTJA37Y7KUFPUV2GOLEY7HHH5",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "15.5543187",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GCDUISWYLJZCLZAYKETZKKAGZDNJPWV7J2BJJW5RKTEUAS4EGKC4HTB6",
+     "to": "GCG6J7HBBI4JGDHLFGTGYTZ2U422TCKJTJA37Y7KUFPUV2GOLEY7HHH5",
+     "asset": "native",
+     "amount": "15.5543187",
+     "toMuxedId": null
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-22",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "ad8f190b010c2acfddc0a68cf21cb777045e70dd90fd7b6b36862c61314d5503",
+   "ledger": 64184802,
+   "claim": {
+    "from": "GCDUISWYLJZCLZAYKETZKKAGZDNJPWV7J2BJJW5RKTEUAS4EGKC4HTB6",
+    "to": "GCG6J7HBBI4JGDHLFGTGYTZ2U422TCKJTJA37Y7KUFPUV2GOLEY7HHH5",
+    "amount": "4.2009674",
+    "asset": "native",
+    "at": "2026-08-29T22:18:45Z",
+    "opIndex": 0,
+    "opId": "275671625490690049",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC2D7BFF--64128000-64191999/FC2C9E1D--64184802.xdr.zst",
+    "key": "FC2D7BFF--64128000-64191999/FC2C9E1D--64184802.xdr.zst",
+    "sha256": "cb47ce893a1dbf9cc1296c5a5e88ea67da43941dd146c9de660fa91251363541",
+    "bytes": 180229,
+    "coreVersion": "stellar-core 28.0.0 (a9b8613218e141ddb89d621e5f04d4c75a149d36)"
+   },
+   "ledgerInfo": {
+    "hash": "79d2a5ce6dd470e668bca7dc6b61e17cc35cd5c9c7487b8509e5dc5a3615fa3d",
+    "previousHash": "51e53740ca17d932349da45892c935ab3ba25c73efadbb9f55eb1e4da76e5058",
+    "closeTime": "2026-08-29T22:18:45.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 111,
+    "feeBump": false,
+    "txSource": "GCDUISWYLJZCLZAYKETZKKAGZDNJPWV7J2BJJW5RKTEUAS4EGKC4HTB6",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GCDUISWYLJZCLZAYKETZKKAGZDNJPWV7J2BJJW5RKTEUAS4EGKC4HTB6",
+     "to": "GCG6J7HBBI4JGDHLFGTGYTZ2U422TCKJTJA37Y7KUFPUV2GOLEY7HHH5",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "4.2009674",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GCDUISWYLJZCLZAYKETZKKAGZDNJPWV7J2BJJW5RKTEUAS4EGKC4HTB6",
+     "to": "GCG6J7HBBI4JGDHLFGTGYTZ2U422TCKJTJA37Y7KUFPUV2GOLEY7HHH5",
+     "asset": "native",
+     "amount": "4.2009674",
+     "toMuxedId": null
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-23",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "4412ec2d33d3cf7fd98fc5a4a41ca8d9dc2b6a58ba9324d112d67769d84f641e",
+   "ledger": 64428518,
+   "claim": {
+    "from": "GDLAWW3QC5GX222WTTD7JHBJ4KRQ4WKEA63EBGZLI3OSM3Y75GOYDRXW",
+    "to": "GAVGQ5LYMZMQFXENEW6EU6O4BDGV4SGFRIH3JX3DNTVAU4O62TQHJNL6",
+    "amount": "11.0000000",
+    "asset": "native",
+    "at": "2026-09-14T18:29:26Z",
+    "opIndex": 0,
+    "opId": "276718377740443649",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC2993FF--64384000-64447999/FC28E619--64428518.xdr.zst",
+    "key": "FC2993FF--64384000-64447999/FC28E619--64428518.xdr.zst",
+    "sha256": "ceccecc823a1f9609c426b6e676cc4a9c5901af3955078c6a55e61bbcb44c86e",
+    "bytes": 150948,
+    "coreVersion": "stellar-core 28.0.1 (947aad8413c189d85504acf72207e85eeda9b021)"
+   },
+   "ledgerInfo": {
+    "hash": "01e1884deb51b6707a1832b3554792b3bde923b504a55b159bde3a4eec465356",
+    "previousHash": "dea749df2e6bfadeae5902198c8c473154fdc385281476a3ea2a97fd81e3049c",
+    "closeTime": "2026-09-14T18:29:26.000Z",
+    "protocol": 27
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 170,
+    "feeBump": false,
+    "txSource": "GDLAWW3QC5GX222WTTD7JHBJ4KRQ4WKEA63EBGZLI3OSM3Y75GOYDRXW",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GDLAWW3QC5GX222WTTD7JHBJ4KRQ4WKEA63EBGZLI3OSM3Y75GOYDRXW",
+     "to": "GAVGQ5LYMZMQFXENEW6EU6O4BDGV4SGFRIH3JX3DNTVAU4O62TQHJNL6",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "11.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDLAWW3QC5GX222WTTD7JHBJ4KRQ4WKEA63EBGZLI3OSM3Y75GOYDRXW",
+     "to": "GAVGQ5LYMZMQFXENEW6EU6O4BDGV4SGFRIH3JX3DNTVAU4O62TQHJNL6",
+     "asset": "native",
+     "amount": "11.0000000",
+     "toMuxedId": "364024708"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-24",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "6c44569ed0f676f94e659c4c8030eeac882832a1c978d338ba53af5da34d662a",
+   "ledger": 64479864,
+   "claim": {
+    "from": "GBWUNNX7CYL6OVHMMRZJUKXLUPKYALSZAXNTN6JX3AWNVUS4UZQZ5BCG",
+    "to": "GCUBMATLYIKACRUC34B3XWPS3NVSXTOFDFJOBPLZDLMLJAUXM7JPNJFR",
+    "amount": "100.0000000",
+    "asset": "native",
+    "at": "2026-09-17T22:44:58Z",
+    "opIndex": 0,
+    "opId": "276938907130597377",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC2899FF--64448000-64511999/FC281D87--64479864.xdr.zst",
+    "key": "FC2899FF--64448000-64511999/FC281D87--64479864.xdr.zst",
+    "sha256": "4b0999168da509bc18ad0aa4fdcd528bc52444d30febb9b1fe52e3808d386289",
+    "bytes": 135691,
+    "coreVersion": "stellar-core 28.0.1 (947aad8413c189d85504acf72207e85eeda9b021)"
+   },
+   "ledgerInfo": {
+    "hash": "274da6614687471ee84a43f48b799bee81c0d91605680247be42bb272090a3b2",
+    "previousHash": "7edd956dffdc7d5fe0db0b77b220f6d222eef84bb4a37c2ac75c8b867966f998",
+    "closeTime": "2026-09-17T22:44:58.000Z",
+    "protocol": 28
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 17,
+    "feeBump": false,
+    "txSource": "GBWUNNX7CYL6OVHMMRZJUKXLUPKYALSZAXNTN6JX3AWNVUS4UZQZ5BCG",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GBWUNNX7CYL6OVHMMRZJUKXLUPKYALSZAXNTN6JX3AWNVUS4UZQZ5BCG",
+     "to": "GCUBMATLYIKACRUC34B3XWPS3NVSXTOFDFJOBPLZDLMLJAUXM7JPNJFR",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "100.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GBWUNNX7CYL6OVHMMRZJUKXLUPKYALSZAXNTN6JX3AWNVUS4UZQZ5BCG",
+     "to": "GCUBMATLYIKACRUC34B3XWPS3NVSXTOFDFJOBPLZDLMLJAUXM7JPNJFR",
+     "asset": "native",
+     "amount": "100.0000000",
+     "toMuxedId": null
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-25",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "53898d0099511eac134dff8afcb02e7c5af9ca3998822f1d363beada53a838dd",
+   "ledger": 64513185,
+   "claim": {
+    "from": "GD7IORY2ZJF7HT7PF54EL2M5HGSABK3FC6FJQFIJDFZJAVEEZXOFJTV6",
+    "to": "GCUNW5Y6SMGRPQA34PTVYXCJT2ZCKASVGZLWQ37CTJ5CFVMQUTVIOPFN",
+    "amount": "800.0000000",
+    "asset": "native",
+    "at": "2026-09-19T21:01:43Z",
+    "opIndex": 0,
+    "opId": "277082019736264705",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC279FFF--64512000-64575999/FC279B5E--64513185.xdr.zst",
+    "key": "FC279FFF--64512000-64575999/FC279B5E--64513185.xdr.zst",
+    "sha256": "a5240e2e8ff9f06f7a248a85d449cae845d85f481e714461d91874ea6a732b0a",
+    "bytes": 119221,
+    "coreVersion": "stellar-core 28.0.1 (947aad8413c189d85504acf72207e85eeda9b021)"
+   },
+   "ledgerInfo": {
+    "hash": "538c7d527944637e6f1805f2c8c14746e76cb4182192ebec8ecc8152b7f90b05",
+    "previousHash": "d6e81f64b881c1802a7da8545f854d199a682691985df2b7c8849d2dd0075e77",
+    "closeTime": "2026-09-19T21:01:43.000Z",
+    "protocol": 28
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 114,
+    "feeBump": false,
+    "txSource": "GD7IORY2ZJF7HT7PF54EL2M5HGSABK3FC6FJQFIJDFZJAVEEZXOFJTV6",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GD7IORY2ZJF7HT7PF54EL2M5HGSABK3FC6FJQFIJDFZJAVEEZXOFJTV6",
+     "to": "GCUNW5Y6SMGRPQA34PTVYXCJT2ZCKASVGZLWQ37CTJ5CFVMQUTVIOPFN",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "800.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GD7IORY2ZJF7HT7PF54EL2M5HGSABK3FC6FJQFIJDFZJAVEEZXOFJTV6",
+     "to": "GCUNW5Y6SMGRPQA34PTVYXCJT2ZCKASVGZLWQ37CTJ5CFVMQUTVIOPFN",
+     "asset": "native",
+     "amount": "800.0000000",
+     "toMuxedId": null
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-26",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "01da7117b3cda1e6c26dc911efc71258cc0ccbc97ae99e1180d9383966dec5d4",
+   "ledger": 64606487,
+   "claim": {
+    "from": "GDVWC2IVVTH67F2NLZZKFM6TILGGSITK7GIJWZW7GZ3ADG555U7LHUDM",
+    "to": "GABNTBJI3CAECLVUF7KEQ5QCZ42QGPK6HD4VXWXWHXUX7M2TD3NBF4SL",
+    "amount": "781.7921209",
+    "asset": "native",
+    "at": "2026-09-25T06:36:54Z",
+    "opIndex": 0,
+    "opId": "277482748774920193",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC26A5FF--64576000-64639999/FC262EE8--64606487.xdr.zst",
+    "key": "FC26A5FF--64576000-64639999/FC262EE8--64606487.xdr.zst",
+    "sha256": "67e7be2a025700d8bbb03fcb07a0bca053ceeea531311914287b3102ec9efff7",
+    "bytes": 213804,
+    "coreVersion": "stellar-core 28.0.1 (947aad8413c189d85504acf72207e85eeda9b021)"
+   },
+   "ledgerInfo": {
+    "hash": "5d1190c378bf70f33778260605ca9528274caa8868c95879ceecb33ee20f3e4c",
+    "previousHash": "60fb6f73a332591e934d58722be277db31cb88835afdb8658b9c94bb091bd643",
+    "closeTime": "2026-09-25T06:36:54.000Z",
+    "protocol": 28
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 115,
+    "feeBump": false,
+    "txSource": "GDVWC2IVVTH67F2NLZZKFM6TILGGSITK7GIJWZW7GZ3ADG555U7LHUDM",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GDVWC2IVVTH67F2NLZZKFM6TILGGSITK7GIJWZW7GZ3ADG555U7LHUDM",
+     "to": "GABNTBJI3CAECLVUF7KEQ5QCZ42QGPK6HD4VXWXWHXUX7M2TD3NBF4SL",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "781.7921209",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDVWC2IVVTH67F2NLZZKFM6TILGGSITK7GIJWZW7GZ3ADG555U7LHUDM",
+     "to": "GABNTBJI3CAECLVUF7KEQ5QCZ42QGPK6HD4VXWXWHXUX7M2TD3NBF4SL",
+     "asset": "native",
+     "amount": "781.7921209",
+     "toMuxedId": "6380793196952811"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-27",
+   "input": "evidence/census/full/results.json",
+   "label": "PROBABLE",
+   "tx": "21957a4d08623afce4bdbc3433f7f8bf07e42f5a50c5f562aef980a98d92bd7a",
+   "ledger": 64646732,
+   "claim": {
+    "from": "GD55HXSJNWWFB7AFY55ZQYT62V5PXHDNSRUBZAXKG7A2C6Y4ENGP26VZ",
+    "to": "GBPWIDLMS23U4CWRZDMR2Q27Y5RXVOZPT73DTWKMHHGSRFEQT5WXY4TF",
+    "amount": "100.0000000",
+    "asset": "native",
+    "at": "2026-09-27T14:30:41Z",
+    "opIndex": 0,
+    "opId": "277655599734018049",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC25ABFF--64640000-64703999/FC2591B3--64646732.xdr.zst",
+    "key": "FC25ABFF--64640000-64703999/FC2591B3--64646732.xdr.zst",
+    "sha256": "e9f5d385514549a9380066bca6a258e8afc05c009aa1d6ff9de647ffd16e8c5f",
+    "bytes": 215375,
+    "coreVersion": "stellar-core 28.0.1 (947aad8413c189d85504acf72207e85eeda9b021)"
+   },
+   "ledgerInfo": {
+    "hash": "d4b784b425cc3ce3349c4f549485687f43fb985dfe6a2893394650b4f44680ad",
+    "previousHash": "8e3674c60297d63df83a1571cd8ed8276fbc58a445c5395a13cb9aa94d2cf8c7",
+    "closeTime": "2026-09-27T14:30:41.000Z",
+    "protocol": 28
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 181,
+    "feeBump": false,
+    "txSource": "GD55HXSJNWWFB7AFY55ZQYT62V5PXHDNSRUBZAXKG7A2C6Y4ENGP26VZ",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GD55HXSJNWWFB7AFY55ZQYT62V5PXHDNSRUBZAXKG7A2C6Y4ENGP26VZ",
+     "to": "GBPWIDLMS23U4CWRZDMR2Q27Y5RXVOZPT73DTWKMHHGSRFEQT5WXY4TF",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "100.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GD55HXSJNWWFB7AFY55ZQYT62V5PXHDNSRUBZAXKG7A2C6Y4ENGP26VZ",
+     "to": "GBPWIDLMS23U4CWRZDMR2Q27Y5RXVOZPT73DTWKMHHGSRFEQT5WXY4TF",
+     "asset": "native",
+     "amount": "100.0000000",
+     "toMuxedId": "thanks"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-28",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "30ff8294f1867b720ed5f5e9cb5711a80316be5264b4d50f42df3a2b5cae1b31",
+   "ledger": 64689183,
+   "claim": {
+    "from": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+    "to": "GAEFBGMSW5E5373HKB63MW3RP6DSRT567FNVIRXVHZRA7O4V4KV43D7K",
+    "amount": "5.0000000",
+    "asset": "native",
+    "at": "2026-09-30T01:28:17Z",
+    "opIndex": 0,
+    "opId": "277837925390319617",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC25ABFF--64640000-64703999/FC24EBE0--64689183.xdr.zst",
+    "key": "FC25ABFF--64640000-64703999/FC24EBE0--64689183.xdr.zst",
+    "sha256": "447289640f2afdb6604a23f3d47d4bcd5a08cd8492bc94a783b2c17d7adf4acb",
+    "bytes": 160285,
+    "coreVersion": "stellar-core 29.0.0 (4eb83337380a29ad0907f4e32196ce97b8dc7649)"
+   },
+   "ledgerInfo": {
+    "hash": "1166e3e5feb3da5c889de85d97ec675f2c1f0f28fd6216070fa21a0ea3ef6c43",
+    "previousHash": "587afd377ae71903c5b5828563e6a3a939e4fd63ad6823adf1ec9f152ab82817",
+    "closeTime": "2026-09-30T01:28:17.000Z",
+    "protocol": 28
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 88,
+    "feeBump": false,
+    "txSource": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+     "to": "GAEFBGMSW5E5373HKB63MW3RP6DSRT567FNVIRXVHZRA7O4V4KV43D7K",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "5.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+     "to": "GAEFBGMSW5E5373HKB63MW3RP6DSRT567FNVIRXVHZRA7O4V4KV43D7K",
+     "asset": "native",
+     "amount": "5.0000000",
+     "toMuxedId": "ANOMALY"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-29",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "e3b033a1ce99e84a1f0182fff370cce9d39301b17308bdcd8e7d133f566d6c8c",
+   "ledger": 64699832,
+   "claim": {
+    "from": "GAGERDII35UYIVGISZ7QZIWOFAW4KKHF2GQFKTA2TRLCOBLSY4IDOUYO",
+    "to": "GAEFBGMSW5E5373HKB63MW3RP6DSRT567FNVIRXVHZRA7O4V4KV43D7K",
+    "amount": "3000.0000000",
+    "asset": "native",
+    "at": "2026-09-30T16:15:42Z",
+    "opIndex": 0,
+    "opId": "277883662497492993",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC25ABFF--64640000-64703999/FC24C247--64699832.xdr.zst",
+    "key": "FC25ABFF--64640000-64703999/FC24C247--64699832.xdr.zst",
+    "sha256": "f8f756c98efa17a542eff13876e4340a00e614954aa25a18613aaea6a76c0598",
+    "bytes": 204687,
+    "coreVersion": "stellar-core 29.0.0 (4eb83337380a29ad0907f4e32196ce97b8dc7649)"
+   },
+   "ledgerInfo": {
+    "hash": "07c6ec987b1a7d4ebe4c472bab4094d8dc397e5b818594ffaaf128d17a8e5770",
+    "previousHash": "e13ef79a7bfecebcd5c9280953965b86b81f05f6405c09c0b2934063201f66c2",
+    "closeTime": "2026-09-30T16:15:42.000Z",
+    "protocol": 28
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 195,
+    "feeBump": false,
+    "txSource": "GAGERDII35UYIVGISZ7QZIWOFAW4KKHF2GQFKTA2TRLCOBLSY4IDOUYO",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GAGERDII35UYIVGISZ7QZIWOFAW4KKHF2GQFKTA2TRLCOBLSY4IDOUYO",
+     "to": "GAEFBGMSW5E5373HKB63MW3RP6DSRT567FNVIRXVHZRA7O4V4KV43D7K",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "3000.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GAGERDII35UYIVGISZ7QZIWOFAW4KKHF2GQFKTA2TRLCOBLSY4IDOUYO",
+     "to": "GAEFBGMSW5E5373HKB63MW3RP6DSRT567FNVIRXVHZRA7O4V4KV43D7K",
+     "asset": "native",
+     "amount": "3000.0000000",
+     "toMuxedId": "ANOMALY"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-30",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "d33f27307ca0eca4b0f4bb63e9481fddb46d7af1d82c51dea3f0ac8628f0b49a",
+   "ledger": 64742708,
+   "claim": {
+    "from": "GDJT5QEMYWDCIIW4AOGBB5LMDGEX5MSURRSJOYZZI3PV7EWHRIVMPLYR",
+    "to": "GABZ5OL4EMWTNXI6H6KAKBL464NRZY4LJWL2XMOA3POSGUCUIXI4CDRH",
+    "amount": "4.0000000",
+    "asset": "native",
+    "at": "2026-10-03T03:48:42Z",
+    "opIndex": 0,
+    "opId": "278067813515128833",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC24B1FF--64704000-64767999/FC241ACB--64742708.xdr.zst",
+    "key": "FC24B1FF--64704000-64767999/FC241ACB--64742708.xdr.zst",
+    "sha256": "150703addfb8ac171783ee5be8bd0f2c31c919d544d9ef7f092b8d5cfeb0010e",
+    "bytes": 203001,
+    "coreVersion": "stellar-core 29.0.0 (4eb83337380a29ad0907f4e32196ce97b8dc7649)"
+   },
+   "ledgerInfo": {
+    "hash": "e720b48189ad9cc6cb692046d6117053b44b193d978ec746bd87b4226db3382b",
+    "previousHash": "5577108ad8f04472ceb280e8fd62ed535fd081692cfafcc7cc5e7c2cec5c31af",
+    "closeTime": "2026-10-03T03:48:42.000Z",
+    "protocol": 29
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 159,
+    "feeBump": false,
+    "txSource": "GDJT5QEMYWDCIIW4AOGBB5LMDGEX5MSURRSJOYZZI3PV7EWHRIVMPLYR",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GDJT5QEMYWDCIIW4AOGBB5LMDGEX5MSURRSJOYZZI3PV7EWHRIVMPLYR",
+     "to": "GABZ5OL4EMWTNXI6H6KAKBL464NRZY4LJWL2XMOA3POSGUCUIXI4CDRH",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "4.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDJT5QEMYWDCIIW4AOGBB5LMDGEX5MSURRSJOYZZI3PV7EWHRIVMPLYR",
+     "to": "GABZ5OL4EMWTNXI6H6KAKBL464NRZY4LJWL2XMOA3POSGUCUIXI4CDRH",
+     "asset": "native",
+     "amount": "4.0000000",
+     "toMuxedId": "BROADRIDGE"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-31",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "005a8eefe56cf5da9ba7d7c30dbf6379ae6f2b1e60a65a79fed5e80261e0e56d",
+   "ledger": 64787479,
+   "claim": {
+    "from": "GDMPDX2X2ZTBQ6XLTUIHRHR23OSNZJQW2WZDAMHZ6FTJEK5IBZN65MEO",
+    "to": "GCADNDQTI5DJI34SOFPE6AZZBPO2YCITB7RDOE73R6WOYMCMYZPMUBTD",
+    "amount": "5.0000000",
+    "asset": "native",
+    "at": "2026-10-05T17:59:37Z",
+    "opIndex": 0,
+    "opId": "278260103495307265",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC23B7FF--64768000-64831999/FC236BE8--64787479.xdr.zst",
+    "key": "FC23B7FF--64768000-64831999/FC236BE8--64787479.xdr.zst",
+    "sha256": "68673ba79ba5abec831da6fdd7e274c3603db17bff89595063621ba662d97409",
+    "bytes": 139069,
+    "coreVersion": "stellar-core 29.0.0 (4eb83337380a29ad0907f4e32196ce97b8dc7649)"
+   },
+   "ledgerInfo": {
+    "hash": "11a1f12d063c5ddf0bb9f8f85ebf80159434198be197f63450f44b87eccb96be",
+    "previousHash": "aabaa96dcf9562013747756163c0ed5c49bef9f9fdd603101874aaf005afc3d4",
+    "closeTime": "2026-10-05T17:59:37.000Z",
+    "protocol": 29
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 5,
+    "feeBump": false,
+    "txSource": "GDMPDX2X2ZTBQ6XLTUIHRHR23OSNZJQW2WZDAMHZ6FTJEK5IBZN65MEO",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GDMPDX2X2ZTBQ6XLTUIHRHR23OSNZJQW2WZDAMHZ6FTJEK5IBZN65MEO",
+     "to": "GCADNDQTI5DJI34SOFPE6AZZBPO2YCITB7RDOE73R6WOYMCMYZPMUBTD",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "5.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDMPDX2X2ZTBQ6XLTUIHRHR23OSNZJQW2WZDAMHZ6FTJEK5IBZN65MEO",
+     "to": "GCADNDQTI5DJI34SOFPE6AZZBPO2YCITB7RDOE73R6WOYMCMYZPMUBTD",
+     "asset": "native",
+     "amount": "5.0000000",
+     "toMuxedId": "VOLNEX"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-32",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "22d45c3ebace442084761c4aeecd2a4deafab6dac12aeee55abeee4cd88f2fd2",
+   "ledger": 64787507,
+   "claim": {
+    "from": "GDMPDX2X2ZTBQ6XLTUIHRHR23OSNZJQW2WZDAMHZ6FTJEK5IBZN65MEO",
+    "to": "GCNVJVA3KB5ZE5WBPOGIVV4LNIGFT4DTLUGWINIA6446GSVL5HRWBBWX",
+    "amount": "10.0000000",
+    "asset": "native",
+    "at": "2026-10-05T18:01:57Z",
+    "opIndex": 0,
+    "opId": "278260223754674177",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC23B7FF--64768000-64831999/FC236BCC--64787507.xdr.zst",
+    "key": "FC23B7FF--64768000-64831999/FC236BCC--64787507.xdr.zst",
+    "sha256": "efae92fd98acbd72130e7437917a04a330546146d3c51242b0d310a4a6d61578",
+    "bytes": 222723,
+    "coreVersion": "stellar-core 29.0.0 (4eb83337380a29ad0907f4e32196ce97b8dc7649)"
+   },
+   "ledgerInfo": {
+    "hash": "a2d1b6adc7493df589ad77d3582a736a23906cd51e18179e140f31380d46b510",
+    "previousHash": "2828c99fe8175b34c46524d9af662252b31ffb79dd2a8e47a92f5d1ce7137ef3",
+    "closeTime": "2026-10-05T18:01:57.000Z",
+    "protocol": 29
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 74,
+    "feeBump": false,
+    "txSource": "GDMPDX2X2ZTBQ6XLTUIHRHR23OSNZJQW2WZDAMHZ6FTJEK5IBZN65MEO",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GDMPDX2X2ZTBQ6XLTUIHRHR23OSNZJQW2WZDAMHZ6FTJEK5IBZN65MEO",
+     "to": "GCNVJVA3KB5ZE5WBPOGIVV4LNIGFT4DTLUGWINIA6446GSVL5HRWBBWX",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "10.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDMPDX2X2ZTBQ6XLTUIHRHR23OSNZJQW2WZDAMHZ6FTJEK5IBZN65MEO",
+     "to": "GCNVJVA3KB5ZE5WBPOGIVV4LNIGFT4DTLUGWINIA6446GSVL5HRWBBWX",
+     "asset": "native",
+     "amount": "10.0000000",
+     "toMuxedId": "SOPHIA"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-33",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "3c14522520cfb62186947f621103c1a9ee0c5991f18e8e0b50cc8941e883d40d",
+   "ledger": 64813342,
+   "claim": {
+    "from": "GDJT5QEMYWDCIIW4AOGBB5LMDGEX5MSURRSJOYZZI3PV7EWHRIVMPLYR",
+    "to": "GAEFBGMSW5E5373HKB63MW3RP6DSRT567FNVIRXVHZRA7O4V4KV43D7K",
+    "amount": "4.0000000",
+    "asset": "native",
+    "at": "2026-10-07T05:54:52Z",
+    "opIndex": 0,
+    "opId": "278371184234930177",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC23B7FF--64768000-64831999/FC2306E1--64813342.xdr.zst",
+    "key": "FC23B7FF--64768000-64831999/FC2306E1--64813342.xdr.zst",
+    "sha256": "77d78ee2f53c035ba7f37a594392ddd31b559efae456524d9dc106622df09377",
+    "bytes": 179052,
+    "coreVersion": "stellar-core 29.0.0 (4eb83337380a29ad0907f4e32196ce97b8dc7649)"
+   },
+   "ledgerInfo": {
+    "hash": "76b8cc21bf62498d556f951764837843fa6f0e00b9bf87e9da3a712e54c310ae",
+    "previousHash": "0490ec17d7689d13dfdf3f82686fbcbfb2cf7e3e8aa6bd5b781718353b96c195",
+    "closeTime": "2026-10-07T05:54:52.000Z",
+    "protocol": 29
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 114,
+    "feeBump": false,
+    "txSource": "GDJT5QEMYWDCIIW4AOGBB5LMDGEX5MSURRSJOYZZI3PV7EWHRIVMPLYR",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GDJT5QEMYWDCIIW4AOGBB5LMDGEX5MSURRSJOYZZI3PV7EWHRIVMPLYR",
+     "to": "GAEFBGMSW5E5373HKB63MW3RP6DSRT567FNVIRXVHZRA7O4V4KV43D7K",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "4.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDJT5QEMYWDCIIW4AOGBB5LMDGEX5MSURRSJOYZZI3PV7EWHRIVMPLYR",
+     "to": "GAEFBGMSW5E5373HKB63MW3RP6DSRT567FNVIRXVHZRA7O4V4KV43D7K",
+     "asset": "native",
+     "amount": "4.0000000",
+     "toMuxedId": "FIRSTQ"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-34",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "eac271801c99e6aa394c9114e983b9ef648d43e8f5ddd6f5d09cf9925d389339",
+   "ledger": 64924538,
+   "claim": {
+    "from": "GCJLI36SYGQXTSZAWTLBA63XL3I3F7DTNM54ZPMAJ6FE4J2KEBWDVI4P",
+    "to": "GCNVJVA3KB5ZE5WBPOGIVV4LNIGFT4DTLUGWINIA6446GSVL5HRWBBWX",
+    "amount": "25.0000000",
+    "asset": "native",
+    "at": "2026-10-13T16:21:12Z",
+    "opIndex": 0,
+    "opId": "278848767418130433",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC21C3FF--64896000-64959999/FC215485--64924538.xdr.zst",
+    "key": "FC21C3FF--64896000-64959999/FC215485--64924538.xdr.zst",
+    "sha256": "1b2e980a2bdaab5ae4c4aa68229277140a97e269f2dc02552a8c541bffabd493",
+    "bytes": 138496,
+    "coreVersion": "stellar-core 29.0.0 (4eb83337380a29ad0907f4e32196ce97b8dc7649)"
+   },
+   "ledgerInfo": {
+    "hash": "01ea657eadd3516b90692182600f49948cac27795ce23dfab41afda07d70ef43",
+    "previousHash": "c97d6060e63e56c1258bccce00de2677d4ae5d1aa8ee8666b746c9107f4031ba",
+    "closeTime": "2026-10-13T16:21:12.000Z",
+    "protocol": 29
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 54,
+    "feeBump": false,
+    "txSource": "GCJLI36SYGQXTSZAWTLBA63XL3I3F7DTNM54ZPMAJ6FE4J2KEBWDVI4P",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GCJLI36SYGQXTSZAWTLBA63XL3I3F7DTNM54ZPMAJ6FE4J2KEBWDVI4P",
+     "to": "GCNVJVA3KB5ZE5WBPOGIVV4LNIGFT4DTLUGWINIA6446GSVL5HRWBBWX",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "25.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GCJLI36SYGQXTSZAWTLBA63XL3I3F7DTNM54ZPMAJ6FE4J2KEBWDVI4P",
+     "to": "GCNVJVA3KB5ZE5WBPOGIVV4LNIGFT4DTLUGWINIA6446GSVL5HRWBBWX",
+     "asset": "native",
+     "amount": "25.0000000",
+     "toMuxedId": "JUBILEE"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-35",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "f28e6071c44e7254dfaa2addd347aa37eeafa3d4aa2e9112b23a8256773b83e8",
+   "ledger": 64984446,
+   "claim": {
+    "from": "GAQTHKPENTA7G4ZJXAHBO7WO7NNPKWRNKKQDZQK4F6K6H6TPYDDVKHJJ",
+    "to": "GAFQCIVRCNBITKZGUPNI24JKNMECUSQE6FY4JM6CRIM4WE37KBAQWOEC",
+    "amount": "12.0000000",
+    "asset": "native",
+    "at": "2026-10-17T03:33:32Z",
+    "opIndex": 0,
+    "opId": "279106070318899201",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC20C9FF--64960000-65023999/FC206A81--64984446.xdr.zst",
+    "key": "FC20C9FF--64960000-65023999/FC206A81--64984446.xdr.zst",
+    "sha256": "52ae0c4c8c60381f6380c42e684ed097ed94e34b10f4c53afc196d972c082541",
+    "bytes": 185976,
+    "coreVersion": "stellar-core 29.0.0 (4eb83337380a29ad0907f4e32196ce97b8dc7649)"
+   },
+   "ledgerInfo": {
+    "hash": "77fd5f60a0c05ed8fd6a0f61b361f5952bc4358c52b2b6a231dae8f7a9eec328",
+    "previousHash": "84a65a1a7dfe94186a6622ea6cafa1ae0b658b17ad1020660eafc899ac83f3b7",
+    "closeTime": "2026-10-17T03:33:32.000Z",
+    "protocol": 29
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 54,
+    "feeBump": false,
+    "txSource": "GAQTHKPENTA7G4ZJXAHBO7WO7NNPKWRNKKQDZQK4F6K6H6TPYDDVKHJJ",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GAQTHKPENTA7G4ZJXAHBO7WO7NNPKWRNKKQDZQK4F6K6H6TPYDDVKHJJ",
+     "to": "GAFQCIVRCNBITKZGUPNI24JKNMECUSQE6FY4JM6CRIM4WE37KBAQWOEC",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "12.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GAQTHKPENTA7G4ZJXAHBO7WO7NNPKWRNKKQDZQK4F6K6H6TPYDDVKHJJ",
+     "to": "GAFQCIVRCNBITKZGUPNI24JKNMECUSQE6FY4JM6CRIM4WE37KBAQWOEC",
+     "asset": "native",
+     "amount": "12.0000000",
+     "toMuxedId": "VELCARISSEVR"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-36",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "8b3d085efedac39c0a2a6dde524f61fdbd31429f794e7e5b8659b7dcf3b6d9d0",
+   "ledger": 65363720,
+   "claim": {
+    "from": "GA4JGKBOT3C5GWZ5HMSRMNHFSXUNZXTP4F45MQQC2E4XG5HCRHKEOZTF",
+    "to": "GDIKGNSQBA2WEF547XEG5MZHNRLMPURBDZTSJMB3QFGTMVCOCYGHFOXG",
+    "amount": "21.0000000",
+    "asset": "native",
+    "at": "2026-11-08T02:24:02Z",
+    "opIndex": 0,
+    "opId": "280735039745150977",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC1AEDFF--65344000-65407999/FC1AA0F7--65363720.xdr.zst",
+    "key": "FC1AEDFF--65344000-65407999/FC1AA0F7--65363720.xdr.zst",
+    "sha256": "e969aa1cbfe18a80d20c366323535ee800fa62e1f002661331281fb177c44407",
+    "bytes": 202796,
+    "coreVersion": "stellar-core 30.0.0 (0e49751aa9ddf892302cca02cea7f3f5d97df9f1)"
+   },
+   "ledgerInfo": {
+    "hash": "35a466a68320725a9ef9dcec07036214955e4cdde630f5e44705583b61ee0cd7",
+    "previousHash": "2035701422fbc8b986c0ca80577c3bfa139967942c06ade33d75377d6efd42e7",
+    "closeTime": "2026-11-08T02:24:02.000Z",
+    "protocol": 29
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 61,
+    "feeBump": false,
+    "txSource": "GA4JGKBOT3C5GWZ5HMSRMNHFSXUNZXTP4F45MQQC2E4XG5HCRHKEOZTF",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GA4JGKBOT3C5GWZ5HMSRMNHFSXUNZXTP4F45MQQC2E4XG5HCRHKEOZTF",
+     "to": "GDIKGNSQBA2WEF547XEG5MZHNRLMPURBDZTSJMB3QFGTMVCOCYGHFOXG",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "21.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GA4JGKBOT3C5GWZ5HMSRMNHFSXUNZXTP4F45MQQC2E4XG5HCRHKEOZTF",
+     "to": "GDIKGNSQBA2WEF547XEG5MZHNRLMPURBDZTSJMB3QFGTMVCOCYGHFOXG",
+     "asset": "native",
+     "amount": "21.0000000",
+     "toMuxedId": "UNBURN"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-37.1",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "ba6ca6f6f365e6faa8aaf966e634a52e2a5c82e158d03ae6e68c3b320fe1a680",
+   "ledger": 65398471,
+   "claim": {
+    "from": "GA4JGKBOT3C5GWZ5HMSRMNHFSXUNZXTP4F45MQQC2E4XG5HCRHKEOZTF",
+    "to": "GDIKGNSQBA2WEF547XEG5MZHNRLMPURBDZTSJMB3QFGTMVCOCYGHFOXG",
+    "amount": "7.0000000",
+    "asset": "native",
+    "at": "2026-11-10T02:39:57Z",
+    "opIndex": 0,
+    "opId": "280884294153822209",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC1AEDFF--65344000-65407999/FC1A1938--65398471.xdr.zst",
+    "key": "FC1AEDFF--65344000-65407999/FC1A1938--65398471.xdr.zst",
+    "sha256": "162c27b5c036c65032393bb801ae6847c3998ea34fd494a7a78cda0fb3198e7a",
+    "bytes": 124863,
+    "coreVersion": "stellar-core 30.0.0 (0e49751aa9ddf892302cca02cea7f3f5d97df9f1)"
+   },
+   "ledgerInfo": {
+    "hash": "18de958db7853cd03732bde90e4c29a556b6b55385e4648f5c9bd9d44f4e2716",
+    "previousHash": "37e606488fd179a31db9dfd431ef592a6e5592e45ab157f29dbdbdc13c925d53",
+    "closeTime": "2026-11-10T02:39:57.000Z",
+    "protocol": 29
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 102,
+    "feeBump": false,
+    "txSource": "GA4JGKBOT3C5GWZ5HMSRMNHFSXUNZXTP4F45MQQC2E4XG5HCRHKEOZTF",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GA4JGKBOT3C5GWZ5HMSRMNHFSXUNZXTP4F45MQQC2E4XG5HCRHKEOZTF",
+     "to": "GDIKGNSQBA2WEF547XEG5MZHNRLMPURBDZTSJMB3QFGTMVCOCYGHFOXG",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "7.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GA4JGKBOT3C5GWZ5HMSRMNHFSXUNZXTP4F45MQQC2E4XG5HCRHKEOZTF",
+     "to": "GDIKGNSQBA2WEF547XEG5MZHNRLMPURBDZTSJMB3QFGTMVCOCYGHFOXG",
+     "asset": "native",
+     "amount": "7.0000000",
+     "toMuxedId": "UNIVERSE"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-37.2",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "9d36cc0eb73259d2c4dfbd22606d00d7a723102d56ddebb2194b7d3dcb3dcabc",
+   "ledger": 65398551,
+   "claim": {
+    "from": "GA4JGKBOT3C5GWZ5HMSRMNHFSXUNZXTP4F45MQQC2E4XG5HCRHKEOZTF",
+    "to": "GDIKGNSQBA2WEF547XEG5MZHNRLMPURBDZTSJMB3QFGTMVCOCYGHFOXG",
+    "amount": "7.0000000",
+    "asset": "native",
+    "at": "2026-11-10T02:46:37Z",
+    "opIndex": 0,
+    "opId": "280884637751111681",
+    "note": "census op type payment"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC1AEDFF--65344000-65407999/FC1A18E8--65398551.xdr.zst",
+    "key": "FC1AEDFF--65344000-65407999/FC1A18E8--65398551.xdr.zst",
+    "sha256": "c84b625a8003e99d1ef9ef08a0f783f4b926a2a029bcd366af6bc6adddc97467",
+    "bytes": 208923,
+    "coreVersion": "stellar-core 30.0.0 (0e49751aa9ddf892302cca02cea7f3f5d97df9f1)"
+   },
+   "ledgerInfo": {
+    "hash": "79e155e0b5cb4d046e1f44674797f789f0228781d0f3d5d34357c3d7c6ebbb6a",
+    "previousHash": "87f219a0ab44fb9f1835375097534910b65a81dafda4612435c85b826b99bc93",
+    "closeTime": "2026-11-10T02:46:37.000Z",
+    "protocol": 29
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 79,
+    "feeBump": false,
+    "txSource": "GA4JGKBOT3C5GWZ5HMSRMNHFSXUNZXTP4F45MQQC2E4XG5HCRHKEOZTF",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "payment",
+     "from": "GA4JGKBOT3C5GWZ5HMSRMNHFSXUNZXTP4F45MQQC2E4XG5HCRHKEOZTF",
+     "to": "GDIKGNSQBA2WEF547XEG5MZHNRLMPURBDZTSJMB3QFGTMVCOCYGHFOXG",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "7.0000000",
+     "resultOk": true,
+     "resultCode": "payment:paymentSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GA4JGKBOT3C5GWZ5HMSRMNHFSXUNZXTP4F45MQQC2E4XG5HCRHKEOZTF",
+     "to": "GDIKGNSQBA2WEF547XEG5MZHNRLMPURBDZTSJMB3QFGTMVCOCYGHFOXG",
+     "asset": "native",
+     "amount": "7.0000000",
+     "toMuxedId": "UNIVERSE"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-38",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "1bdb7f0115ecb8b530640569eca60dc881e03ab7710ef76ba6f46698cef2e74c",
+   "ledger": 65599551,
+   "claim": {
+    "from": "GBENZ2QMWHICV5K3EBBVAA6Y3IDKHMQ3VY7DV5WWWABM727AQI4LNYH6",
+    "to": "GCN5IHFHMBFPKQZSQRD4L34OLEXATS6LLXSM2CS4JMWJVPEHUR2ZBBWX",
+    "amount": "7000.0000000",
+    "asset": "native",
+    "at": "2026-11-21T17:56:41Z",
+    "opIndex": 0,
+    "opId": "281747926177705985",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC17FFFF--65536000-65599999/FC1707C0--65599551.xdr.zst",
+    "key": "FC17FFFF--65536000-65599999/FC1707C0--65599551.xdr.zst",
+    "sha256": "296e25d7e0bb398af0a35066064fecbee7ed94d4cc5d6134374ae484702a3bb2",
+    "bytes": 130503,
+    "coreVersion": "stellar-core 30.0.0 (0e49751aa9ddf892302cca02cea7f3f5d97df9f1)"
+   },
+   "ledgerInfo": {
+    "hash": "70b4eb205c6cdb9aefba42d40ff58f8895757476af78f7382b32f85799599535",
+    "previousHash": "b69aa52e15e24110a542800a5f2f0ce58d91b81bc12e5e5c7feab55f20960f91",
+    "closeTime": "2026-11-21T17:56:41.000Z",
+    "protocol": 29
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 103,
+    "feeBump": false,
+    "txSource": "GBENZ2QMWHICV5K3EBBVAA6Y3IDKHMQ3VY7DV5WWWABM727AQI4LNYH6",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GBENZ2QMWHICV5K3EBBVAA6Y3IDKHMQ3VY7DV5WWWABM727AQI4LNYH6",
+     "to": "GCN5IHFHMBFPKQZSQRD4L34OLEXATS6LLXSM2CS4JMWJVPEHUR2ZBBWX",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "7000.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GBENZ2QMWHICV5K3EBBVAA6Y3IDKHMQ3VY7DV5WWWABM727AQI4LNYH6",
+     "to": "GCN5IHFHMBFPKQZSQRD4L34OLEXATS6LLXSM2CS4JMWJVPEHUR2ZBBWX",
+     "asset": "native",
+     "amount": "7000.0000000",
+     "toMuxedId": "OFFER"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-39",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "7ec309d7c7aca56fe19a8b436ca6420288259e68f68d8689ec08a76858bd0f5b",
+   "ledger": 65664277,
+   "claim": {
+    "from": "GDJOCOHQ2ETKGOIQ4WJ76GR4ZE2E5RU2IEVTWZ26PJODTUKOHWUAPPSX",
+    "to": "GBDZUXVXPM2PAXD7QFIDN2SDQXYIEYTLTCPBQPCYERUC3QGNLYHODCMC",
+    "amount": "3.0000000",
+    "asset": "native",
+    "at": "2026-11-25T11:50:43Z",
+    "opIndex": 0,
+    "opId": "282025922230525953",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC160BFF--65664000-65727999/FC160AEA--65664277.xdr.zst",
+    "key": "FC160BFF--65664000-65727999/FC160AEA--65664277.xdr.zst",
+    "sha256": "3dae80209e1c4cc954d528fd4b22e72d2ee8e2ffbdf011b37ab0331ab883136e",
+    "bytes": 187472,
+    "coreVersion": "stellar-core 30.0.0 (0e49751aa9ddf892302cca02cea7f3f5d97df9f1)"
+   },
+   "ledgerInfo": {
+    "hash": "4d97cf2edb052a3c17c4e8d378b78886556b25d351f8689517a94ed1b7eb59fa",
+    "previousHash": "4441aeaaa758332b82c39df81c756da4edfdf70be8e093895c56546d03b4844b",
+    "closeTime": "2026-11-25T11:50:43.000Z",
+    "protocol": 30
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 10,
+    "feeBump": false,
+    "txSource": "GDJOCOHQ2ETKGOIQ4WJ76GR4ZE2E5RU2IEVTWZ26PJODTUKOHWUAPPSX",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GDJOCOHQ2ETKGOIQ4WJ76GR4ZE2E5RU2IEVTWZ26PJODTUKOHWUAPPSX",
+     "to": "GBDZUXVXPM2PAXD7QFIDN2SDQXYIEYTLTCPBQPCYERUC3QGNLYHODCMC",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "3.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDJOCOHQ2ETKGOIQ4WJ76GR4ZE2E5RU2IEVTWZ26PJODTUKOHWUAPPSX",
+     "to": "GBDZUXVXPM2PAXD7QFIDN2SDQXYIEYTLTCPBQPCYERUC3QGNLYHODCMC",
+     "asset": "native",
+     "amount": "3.0000000",
+     "toMuxedId": "AEVIGENIA"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-40",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "2037a435d1f8ce8c48f197c1a181de75bfa07c12f239b5bdda28aa82d9483cb9",
+   "ledger": 65785824,
+   "claim": {
+    "from": "GDJOCOHQ2ETKGOIQ4WJ76GR4ZE2E5RU2IEVTWZ26PJODTUKOHWUAPPSX",
+    "to": "GBDZUXVXPM2PAXD7QFIDN2SDQXYIEYTLTCPBQPCYERUC3QGNLYHODCMC",
+    "amount": "3.0000000",
+    "asset": "native",
+    "at": "2026-12-02T12:40:34Z",
+    "opIndex": 0,
+    "opId": "282547962620854273",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC1511FF--65728000-65791999/FC14301F--65785824.xdr.zst",
+    "key": "FC1511FF--65728000-65791999/FC14301F--65785824.xdr.zst",
+    "sha256": "043ceb016b35a6f8d8a2dcf3fd69a5d0a732da95e2f1533ce059893b20d44430",
+    "bytes": 154889,
+    "coreVersion": "stellar-core 30.0.0 (0e49751aa9ddf892302cca02cea7f3f5d97df9f1)"
+   },
+   "ledgerInfo": {
+    "hash": "eb64269db2cfa42485b2144540f1e4a46056f7983f1f3eb9e89bc37e693d49bb",
+    "previousHash": "4223b977a13fe104698abb87b0ff646ea79876a76eca7ed6c3cc44d5f09b961c",
+    "closeTime": "2026-12-02T12:40:34.000Z",
+    "protocol": 30
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 108,
+    "feeBump": false,
+    "txSource": "GDJOCOHQ2ETKGOIQ4WJ76GR4ZE2E5RU2IEVTWZ26PJODTUKOHWUAPPSX",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GDJOCOHQ2ETKGOIQ4WJ76GR4ZE2E5RU2IEVTWZ26PJODTUKOHWUAPPSX",
+     "to": "GBDZUXVXPM2PAXD7QFIDN2SDQXYIEYTLTCPBQPCYERUC3QGNLYHODCMC",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "3.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GDJOCOHQ2ETKGOIQ4WJ76GR4ZE2E5RU2IEVTWZ26PJODTUKOHWUAPPSX",
+     "to": "GBDZUXVXPM2PAXD7QFIDN2SDQXYIEYTLTCPBQPCYERUC3QGNLYHODCMC",
+     "asset": "native",
+     "amount": "3.0000000",
+     "toMuxedId": "MERIGENIA"
+    },
+    "eventsInOp": 1
+   }
+  },
+  {
+   "id": "census-41",
+   "input": "evidence/census/full/results.json",
+   "label": "CONFIRMED-like",
+   "tx": "f7a45415e1bbc04dbf2314e3a4f9417c53de56b2c3a239af48077ef2545cc05b",
+   "ledger": 65894042,
+   "claim": {
+    "from": "GC6FZZTDDBA5QRTK6URKLUA5Q5GV6VSUA6JVDL6ELGJN7ZPDMOZ24HZY",
+    "to": "GB52XPE3JTITMRYUFFBPNZYEKMTAB4DM7H7R54SIPQ2KOSPKOWLR3CFL",
+    "amount": "6500.0000000",
+    "asset": "native",
+    "at": "2026-12-08T20:24:18Z",
+    "opIndex": 0,
+    "opId": "283012755392933889",
+    "note": "census op type create_account"
+   },
+   "object": {
+    "url": "https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/FC131DFF--65856000-65919999/FC128965--65894042.xdr.zst",
+    "key": "FC131DFF--65856000-65919999/FC128965--65894042.xdr.zst",
+    "sha256": "a8e2fcc931125738454f9ce6ac4784984956a1064d9d358419f6291f7ea52cd9",
+    "bytes": 274209,
+    "coreVersion": "stellar-core 30.0.0 (0e49751aa9ddf892302cca02cea7f3f5d97df9f1)"
+   },
+   "ledgerInfo": {
+    "hash": "ccbdd97d74a527dfa4c5f93a24acda5abe2d012dd0869cfd54a9a9f8fdc92b54",
+    "previousHash": "73212dd3c2d81c39367cd446d014caaa0c4d6b6f61623865a348b5fbd4568b92",
+    "closeTime": "2026-12-08T20:24:18.000Z",
+    "protocol": 30
+   },
+   "error": null,
+   "verified": true,
+   "checks": {
+    "ledgerHeaderHash": true,
+    "txSetHash": true,
+    "resultSetHash": true,
+    "closeTime": true,
+    "txInLedger": true,
+    "envelopeHash": true,
+    "txSuccess": true,
+    "operation": true,
+    "opSuccess": true,
+    "source": true,
+    "destination": true,
+    "asset": true,
+    "amount": true,
+    "events": true,
+    "toid": true
+   },
+   "failures": [],
+   "amountSource": "cap67-event",
+   "observed": {
+    "applyOrder": 411,
+    "feeBump": false,
+    "txSource": "GC6FZZTDDBA5QRTK6URKLUA5Q5GV6VSUA6JVDL6ELGJN7ZPDMOZ24HZY",
+    "txResult": "txSuccess",
+    "op": {
+     "index": 0,
+     "type": "createAccount",
+     "from": "GC6FZZTDDBA5QRTK6URKLUA5Q5GV6VSUA6JVDL6ELGJN7ZPDMOZ24HZY",
+     "to": "GB52XPE3JTITMRYUFFBPNZYEKMTAB4DM7H7R54SIPQ2KOSPKOWLR3CFL",
+     "toMuxed": null,
+     "asset": "native",
+     "amount": "6500.0000000",
+     "resultOk": true,
+     "resultCode": "createAccount:createAccountSuccess"
+    },
+    "event": {
+     "contract": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+     "from": "GC6FZZTDDBA5QRTK6URKLUA5Q5GV6VSUA6JVDL6ELGJN7ZPDMOZ24HZY",
+     "to": "GB52XPE3JTITMRYUFFBPNZYEKMTAB4DM7H7R54SIPQ2KOSPKOWLR3CFL",
+     "asset": "native",
+     "amount": "6500.0000000",
+     "toMuxedId": "Transfer"
+    },
+    "eventsInOp": 1
+   }
+  }
+ ]
+}
