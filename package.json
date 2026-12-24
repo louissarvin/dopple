@@ -1,0 +1,37 @@
+{
+  "name": "doppel",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "web",
+    "packages/*",
+    "scripts/demo",
+    "scripts/verify-losses"
+  ],
+  "engines": {
+    "node": ">=22.12",
+    "bun": ">=1.4"
+  },
+  "scripts": {
+    "dev": "bun run --filter @doppel/backend dev",
+    "start": "bun run --filter @doppel/backend start",
+    "test": "bun scripts/test-all.ts",
+    "typecheck": "bun run --filter @doppel/check typecheck && bun run --filter @doppel/swk typecheck && bun run --filter @doppel/agent typecheck && bun run --filter stellar-doppel typecheck && bun run --filter @doppel/backend typecheck && bun run --filter @doppel/demo typecheck && bun run --filter @doppel/verify-losses typecheck",
+    "lint": "eslint backend packages scripts",
+    "db:migrate": "bun run --filter @doppel/backend db:migrate",
+    "db:push": "bun run --filter @doppel/backend db:push",
+    "fixtures": "bun run --filter @doppel/backend fixtures",
+    "demo": "bun run --filter @doppel/demo demo",
+    "verify": "bun run --filter @doppel/demo verify",
+    "census:verify": "bun scripts/verify-losses/src/main.ts",
+    "demo:local": "bun run --filter @doppel/demo demo:local",
+    "verify:local": "bun run --filter @doppel/demo verify:local"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0"
+  }
+}
