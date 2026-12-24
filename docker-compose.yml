@@ -1,0 +1,85 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    # Write-heavy indexer on a laptop disk: a bigger cache, rare checkpoints, and async commit. Each page's
+    # data and cursor commit together, so a crash loses at most the last second of re-fetchable chain data.
+    command:
+      - postgres
+      - -c
+      - shared_buffers=768MB
+      - -c
+      - effective_cache_size=2GB
+      - -c
+      - synchronous_commit=off
+      - -c
+      - max_wal_size=4GB
+      - -c
+      - checkpoint_timeout=15min
+      - -c
+      - wal_compression=on
+      - -c
+      - work_mem=16MB
+      - -c
+      - maintenance_work_mem=256MB
+    shm_size: 256mb
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-doppel}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-doppel}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Two processes from one image: the API serves requests and the worker runs the indexer and every other
+  # background job, so worker CPU never stalls HTTP. Run exactly one worker (single attestor account sequence).
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    # Override DOPPEL_IMAGE to run a second stack side by side without retagging this one.
+    image: ${DOPPEL_IMAGE:-doppel-backend:local}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment: &backend-env
+      DATABASE_URL: postgresql://${POSTGRES_USER:-doppel}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-doppel}?schema=public
+      NODE_ENV: production
+      # Listen port inside the container; the host port (APP_PORT in .env, default 3702) is published below.
+      APP_PORT: 3700
+      APP_HOST: 0.0.0.0
+      ROLE: api
+      RPC_URLS: ${RPC_URLS:-}
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      # The API only uses it to refuse relaying from the attestor account.
+      ATTESTOR_SECRET: ${ATTESTOR_SECRET:-}
+      CHANNELS_API_KEY: ${CHANNELS_API_KEY:-}
+    ports:
+      - "127.0.0.1:${APP_PORT:-3702}:3700"
+
+  worker:
+    image: ${DOPPEL_IMAGE:-doppel-backend:local}
+    # Built by the backend service; never pulled.
+    pull_policy: never
+    restart: unless-stopped
+    # The API container applies migrations; starting after it is healthy avoids two migrators racing the lock.
+    depends_on:
+      backend:
+        condition: service_healthy
+    command: ["bun", "index.ts"]
+    # Leaves the API and Postgres CPU headroom while the indexer catches up (the laptop VM is oversubscribed).
+    cpus: ${WORKER_CPUS:-1.5}
+    environment:
+      <<: *backend-env
+      ROLE: worker
+
+volumes:
+  pgdata:
