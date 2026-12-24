@@ -1,0 +1,31 @@
+{
+  "name": "stellar-doppel",
+  "version": "0.1.0",
+  "description": "Stellar CLI plugin: address-poisoning check before token transfers",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "stellar-doppel": "./src/main.ts"
+  },
+  "files": [
+    "src",
+    "skills"
+  ],
+  "engines": {
+    "bun": ">=1.4"
+  },
+  "scripts": {
+    "build": "bun build --compile src/main.ts --outfile dist/stellar-doppel",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@doppel/check": "workspace:*",
+    "@doppel/swk": "workspace:*",
+    "@stellar/stellar-sdk": "17.5.0"
+  },
+  "devDependencies": {
+    "@types/bun": "1.5.0",
+    "typescript": "6.0.3"
+  }
+}
