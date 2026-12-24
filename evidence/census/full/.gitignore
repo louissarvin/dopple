@@ -1,0 +1,6 @@
+cache/
+state.json
+state.json.tmp
+progress.json
+prices.json
+*.log
