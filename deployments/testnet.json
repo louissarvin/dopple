@@ -1,0 +1,118 @@
+{
+  "network": "testnet",
+  "passphrase": "Test SDF Network ; September 2015",
+  "deployedAt": "2026-12-23T08:30Z",
+  "cli": "30.1.0",
+  "contracts": {
+    "registry": {
+      "id": "CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE",
+      "wasmSha256": "efd895ee266fb84c9521a70c4bc3a258bc2d21dbf730407fcbc0e4e04b3f0ffc",
+      "delayLedgers": 17280,
+      "binver": "0.2.0"
+    },
+    "policy": {
+      "id": "CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF",
+      "wasmSha256": "ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a",
+      "upgradeDelayLedgers": 17280,
+      "binver": "0.2.0",
+      "signerPolicies": [
+        "f72a11de6e2d5d2495d98fe61e04cd13544e64156a5a3be83ef8c2e403d14a94",
+        "79b4e299c39c9bfb7a64d03c896b510cee382770714ac9b2f00ee2c9df4c5d13"
+      ],
+      "note": "audit, re-review 1 and 2 fixes; built without SEP-58 source_repo (repo URL pending)"
+    }
+  },
+  "roles": {
+    "admin": "GCPMPPLQ7SMWCMAFIGTHBCNLM2RWXXBQDY6EVKFORKLKSVHJIJKRSLFH",
+    "attestor": "GD4CLERVAN7NS2ITNXTBXBHBDOHRN7NHWJIO5OTJAJ4D5ZAZJXHZFVRA"
+  },
+  "superseded": [
+    {
+      "date": "2026-12-23",
+      "contracts": {
+        "registry": {
+          "id": "CCKIH5WKPSOPRF42HJDEQOXTDYEEB32377JCG46MZMQGIWWKNHCOM6UK",
+          "wasmSha256": "74f444c112c1a7b41ec6c4f166833b00ec0fe367a3f6ff149958eea478c40c0c",
+          "delayLedgers": 17280,
+          "binver": "0.2.0"
+        },
+        "policy": {
+          "id": "CAFG6YZDX6HU57P4N66F2HKKKTBCQPINHTK4NIHQHV3ER6APTYMFY63V",
+          "wasmSha256": "579bc7dcf65c275ad533aee69d656fa0bd7de08c5b7b5aca7b93843a526566d5",
+          "upgradeDelayLedgers": 17280,
+          "binver": "0.2.0",
+          "signerPolicies": [
+            "f72a11de6e2d5d2495d98fe61e04cd13544e64156a5a3be83ef8c2e403d14a94",
+            "79b4e299c39c9bfb7a64d03c896b510cee382770714ac9b2f00ee2c9df4c5d13"
+          ],
+          "note": "audit + re-review fixes; built without SEP-58 source_repo (repo URL pending)"
+        }
+      },
+      "reason": "re-review 2: N7 lost-key freeze with require_all_signers, N8 vault bypass, N9 no max delay"
+    },
+    {
+      "date": "2026-12-23",
+      "contracts": {
+        "registry": {
+          "id": "CAQVAVYO6ZWNMGFHW5B6TKCJV3KHTTIIT6F2HCU5O7TK2WLM4UHRUFZR",
+          "wasmSha256": "8e02f10ad3538c69f5289f48bf64378137edff97eebdad98e8829ab6b3a6e80f"
+        },
+        "policy": {
+          "id": "CDCB73IAXQ5UNI2HYGTELI67MF7LHKV2KPTY26ILF7G5KHOEKIR72UG7",
+          "wasmSha256": "f040dcc4422945f0047de207d74e235a006e763ba3072eeba7f4c5ea6a38930e",
+          "upgradeDelayLedgers": 17280,
+          "note": "audit fixes: timelocked upgrade, guaranteed exit, needs signer policy, decoder table, strict mode"
+        }
+      },
+      "reason": "pre re-review: N1 cross-rule removal, instant admin handover, no proposal expiry"
+    },
+    {
+      "date": "2026-12-22",
+      "contracts": {
+        "registry": {
+          "id": "CDKGOJW6UUQIHEGPXE3HKZD6PSOXFX3IY3HBCZKMIHNCDLXHYCQGRWXE",
+          "wasmSha256": "6255ecf7e4287b2a4626594af5baed40504da1d5035e25b2bcc104b62dcccee3"
+        },
+        "policy": {
+          "id": "CAX5AV24R3Y2ZYAOWOVNTI44TN4LETFEQQVUOYSZ7LS7MJJDA5WKJCLW",
+          "wasmSha256": "28b044424051a518182dbf4fe712f71d8a812c0e516242e68b30030aa830ff64",
+          "history": [
+            {
+              "wasmSha256": "817a518c5a76f14955d519acd98e2f14c19ddfcdf8b555482d905d6fb5c253e0",
+              "note": "initial deploy"
+            },
+            {
+              "wasmSha256": "28b044424051a518182dbf4fe712f71d8a812c0e516242e68b30030aa830ff64",
+              "upgradeTx": "7f5553989be078189ba88929f02b312d0f7a187ec9cf4f216c325e91a60b3e1d",
+              "note": "muxed check always runs"
+            }
+          ]
+        }
+      },
+      "reason": "pre-audit; instant admin upgrade"
+    }
+  ],
+  "stellarRegistry": {
+    "note": "Published to the Stellar Registry (testnet, unverified namespace) on 2026-12-24. Resolve with: stellar registry fetch-contract-id unverified/doppel-policy --network testnet",
+    "wasms": {
+      "unverified/doppel-policy@0.2.0": {
+        "hash": "ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a",
+        "tx": "0c1d604df3c880e4239fc2aabcdfc586ad26509d9e5aae58c37da7706d1b1e8b"
+      },
+      "unverified/doppel-registry@0.2.0": {
+        "hash": "efd895ee266fb84c9521a70c4bc3a258bc2d21dbf730407fcbc0e4e04b3f0ffc",
+        "tx": "6627af8792d41881f00d2d058f32d9a961d73078132bafe646eb5214d27d034d"
+      }
+    },
+    "contracts": {
+      "unverified/doppel-policy": {
+        "id": "CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF",
+        "tx": "d65fe69af999470e26b8f5ff44cb05ffa51ca0c1d3a2b15f587fadd45cb44d1b"
+      },
+      "unverified/doppel-registry": {
+        "id": "CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE",
+        "tx": "b2de0d3c25d1801af01c31b85f9481f88ef30381a72b63a97a803bcdf8872048"
+      }
+    }
+  }
+}
