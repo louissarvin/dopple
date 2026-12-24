@@ -1,0 +1,36 @@
+{
+  "name": "@doppel/demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Doppel on-chain proofs: runs the testnet demo and verifies proofs/testnet.json keylessly",
+  "engines": {
+    "node": ">=22.12",
+    "bun": ">=1.4"
+  },
+  "scripts": {
+    "demo": "bun src/demo.ts",
+    "verify": "bun src/verify.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "demo:local": "bun src/local.ts",
+    "verify:local": "DOPPEL_NETWORK=local bun src/verify.ts",
+    "local:up": "docker run -d --rm --cpus=2 -p 127.0.0.1:8000:8000 --name doppel-quickstart stellar/quickstart --local --enable core,horizon,rpc",
+    "local:down": "docker stop doppel-quickstart"
+  },
+  "dependencies": {
+    "@doppel/agent": "workspace:*",
+    "@doppel/check": "workspace:*",
+    "@stellar/stellar-sdk": "17.5.0",
+    "@x402/core": "2.35.0",
+    "@x402/fastify": "2.35.0",
+    "@x402/fetch": "2.35.0",
+    "@x402/stellar": "2.35.0",
+    "fastify": "5.12.10",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "1.5.0",
+    "typescript": "6.0.3"
+  }
+}
