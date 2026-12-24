@@ -1,0 +1,1116 @@
+{
+  "network": "testnet",
+  "passphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "generatedAt": "2026-12-23T08:27:15.496Z",
+  "runSeconds": 437,
+  "totalFeesStroops": "121258832",
+  "versions": {
+    "stellarCli": "30.1.0",
+    "stellarSdk": "17.5.0",
+    "bun": "1.4.4",
+    "x402": "2.35.0"
+  },
+  "contracts": {
+    "registry": {
+      "id": "CALS3IBCVQWNKCXXHMZYH46NEWR5X7AB4BJ6DPD5S3KAA2KANFC4RLZN",
+      "wasmHash": "efd895ee266fb84c9521a70c4bc3a258bc2d21dbf730407fcbc0e4e04b3f0ffc",
+      "delay": 10
+    },
+    "policy": {
+      "id": "CC2IPFKZJMWZGD33CLM57HQPDUBDTW5SNN5DHDTA33BZB4ZARSDHFUIF",
+      "v1WasmHash": "2b74c4cfc9d69c8341906eff8391c6679af8cb52f612ca2ebdcec3543b9905b2",
+      "v2WasmHash": "ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a",
+      "upgradeDelay": 10
+    },
+    "ozAccountWasm": "c514d35ea67eaea9bfc1fb3327854c0c06111bc1ddebd4fe217c504c1004b9e1",
+    "verifier": "CAAVTMCBXEIBPR64EAASKFXERVPYFZA2JYP5A3BG6PESWEFUJX5IHKN4",
+    "threshold": "CAZ2WFUDXGX265LOEARFEOYYUL6F4BYWXZLGUAWZNJY3MRFPNLSZVS4S",
+    "thresholdWasm": "f72a11de6e2d5d2495d98fe61e04cd13544e64156a5a3be83ef8c2e403d14a94",
+    "xlmSac": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+  },
+  "roles": {
+    "payer": "GB476LYS3AOF53JBZDIQO62UO23JP72EC7TTFWAEQNVQWGASABDUO4IQ",
+    "admin": "GAQDBYDJJLERSHTQ4MZG3SB34B47432F7AXZQN2JLGKXHSBVJNIX5DZK",
+    "attestor": "GDJI7R35XIJIFP3TMFRQWZW4U77Z734YC6ULHCUDXNCE7YL3FXLUWWEG"
+  },
+  "addresses": {
+    "REAL": {
+      "address": "GBYSUMMETC75DHQEV5PPHBCSYIHZ6JGFI6OGCJGPZZCRC6U2NLRCUT7M",
+      "label": "fixed real recipient (fresh key)"
+    },
+    "FAKE": {
+      "address": "GB2CQYJXWJUGPO3BKCEXX6WHEJ33B4V6RIIS5KQZ335QDZU6X4NQUT7M",
+      "label": "suffix-only lookalike (last 4 chars equal, first 4 differ)"
+    },
+    "STRONG_REAL": {
+      "address": "GCVUOLKC42WU4G3LZXYWV6CJOJQQGXFNSTRGJ6GBEIXEQ7LOY6H5ENUF",
+      "label": "birthday pair: two fresh keys sharing first 4 + last 4; not the cost of matching a fixed target (first)"
+    },
+    "STRONG_FAKE": {
+      "address": "GCVU3PJ6VQYDM7EFURSXJ7FTRUVVJSR6BQLSJ6O4HQXW6IN3TDQFENUF",
+      "label": "birthday pair: two fresh keys sharing first 4 + last 4; not the cost of matching a fixed target (second)"
+    },
+    "M_REAL": {
+      "address": "MBYSUMMETC75DHQEV5PPHBCSYIHZ6JGFI6OGCJGPZZCRC6U2NLRCUAAAAAAB35EATO24A",
+      "label": "REAL muxed with id 502562971"
+    },
+    "M_FAKE": {
+      "address": "MBYSUJT4ZWSKFFKY6X5MSR5WKX3OXQMB6RG6V6J6F34N4QDWKCJ7YAAAAAAAAAU2EO24A",
+      "label": "STRONG M lookalike: fresh key matched on the prefix, memo id ground for the suffix"
+    },
+    "P": {
+      "address": "GAG2S6V5MZBD72E3Q2E23MZSXKAEXAIH3LQC4HEYQGNZ6VAALCA3XB35",
+      "label": "census case 6 lookalike (2026-05-11, PROBABLE)"
+    }
+  },
+  "setupTxs": [
+    {
+      "hash": "10786f5fc535ac7bb8987776cec3114a3796d6e8e53aad692c277297117ec575",
+      "label": "create admin, attestor, REAL, FAKE, STRONG pair, M lookalike base, P"
+    },
+    {
+      "hash": "a02319bed793b664b4928b76a202ffbcff1b459c9345bf49d292a8560b70c37c",
+      "label": "upload registry wasm"
+    },
+    {
+      "hash": "b7155ddd22b333a8a8b951705b9a11b4e9c9dcbb844f5bcdf8f994369a3bdb16",
+      "label": "upload policy v1 wasm"
+    },
+    {
+      "hash": "dc3d52dfef2f3ec44ffbc5c53b422202c5469537c7b3849a9acc33d857ea17f9",
+      "label": "deploy demo registry (delay 10, demo-only)"
+    },
+    {
+      "hash": "544f006e85381acbb3c9c61598792d0edd05be8b2c3d6fee7fca6d932b2d5bd4",
+      "label": "deploy wallet A: [threshold(1), doppel]"
+    },
+    {
+      "hash": "a62a9f215b2af484305768ba58d8fe40801058c010f7f03979792c6f5c2786c9",
+      "label": "fund wallet A with 20 XLM via the native SAC"
+    },
+    {
+      "hash": "8fe7f26fa018a73efc7814b4c6675d72993f13e2f8533b3a534277e3bc6433a7",
+      "label": "deploy wallet B: [threshold(1), doppel]"
+    },
+    {
+      "hash": "2f43774076f2f41520f04435b03d570d241072c8617de3d37efcb7877762bb04",
+      "label": "fund wallet B with 20 XLM via the native SAC"
+    },
+    {
+      "hash": "80cc24351982323f4d0fc19dfca6b710954faf63774a8f7df6dcc7b771ca5fed",
+      "label": "deploy wallet C: [threshold(1), doppel]"
+    },
+    {
+      "hash": "28e9fed514193f1f5a1860e6ded02ca773af69a072698e7736a3dcdd1002f883",
+      "label": "fund wallet C with 20 XLM via the native SAC"
+    },
+    {
+      "hash": "dc983e5f5e7c14b6b1e209afce26e438aa5975d2039963984b81b8e6918c5c14",
+      "label": "deploy wallet D (strict): [threshold(1), doppel]"
+    },
+    {
+      "hash": "0aeed2f4564b18c9e81e3646f38674bc4ab9a562b596c03776bd612a93928acc",
+      "label": "fund wallet D with 20 XLM via the native SAC"
+    },
+    {
+      "hash": "0e3ee6c5532dadd31e6883ae4175056278ef49c63d2abe6d1a09dcb71d3f33dc",
+      "label": "fund wallet E with 20 XLM via the native SAC"
+    },
+    {
+      "hash": "194819e0f3d6c66a97806bff2ef0b0f446feadde1503c70f1631f7c8eb4a5bed",
+      "label": "fund wallet F with 20 XLM via the native SAC"
+    },
+    {
+      "hash": "e23dbfb0f1f553b9a028f1afade9e3b9a568ff350c8e2d7d6e4dcd471279b624",
+      "label": "extend TTL: registry, policy v1, wallets A B C D E F"
+    },
+    {
+      "hash": "96c75f903d3d283465523914be3e0d9486b830a5f8931d2678bbe2ad937a17e3",
+      "label": "upload policy v2 (default build) wasm"
+    },
+    {
+      "hash": "c74b7b05d3a5d5325390410a9637587b0fa0023285c3ad226f125213106473c1",
+      "label": "extend TTL: policy v2 code"
+    }
+  ],
+  "version": 3,
+  "wallets": {
+    "A": "CDLJMDXXFES2JR4VIEIA2IB6KVVMDKH5MKSI4JGBCUEEQILHPBYXM27P",
+    "B": "CBUHK4BRF27SWMBLN7FLJO64AICDVOFX3DGWISRMY5UHEHFMX25TDKSJ",
+    "C": "CBXNP2KB2NZTPF7KDOBRPIHWFNEVTXXZDKJSS7M2IHN3YC623U3GZZXB",
+    "D": "CCGX7QSTKLII4ZBWFSKQ6VDOFBDL7R5UO5A7IEL7YRPWM5HAZ4FQN3WT",
+    "E": "CDUPLU46TRS2HRRSFAHPBF74JW4RJKNLWECD6QFMAHEFNLXXCTOCL2FK",
+    "F": "CBN5DPTGXQ3W35KZRVG6IH7SDNPPVTPGO7VMFFGE5QTCLXTJOJGDRD6G"
+  },
+  "installParams": {
+    "require_all_signers": false,
+    "suffix_rule": true,
+    "use_registry": true,
+    "strictWallets": [
+      "D"
+    ],
+    "requireAllSignersWallets": [
+      "F"
+    ]
+  },
+  "proofs": [
+    {
+      "id": 1,
+      "title": "First payment records a fingerprint",
+      "claim": "No tier, no error code (SUCCESS): wallet A, with no history, pays REAL 0.1 XLM through the Doppel policy (only SAC transfers of at least 0.1 XLM teach history), which stores Fp(A, \"GBYSUT7M\") -> REAL. Later STRONG and SUFFIX checks compare against this fingerprint.",
+      "txHashes": [
+        "eadfe3d5d03c6fd156a69b7e6c795a5427b271d01b07227bdfb91fd9eb667eea"
+      ],
+      "txs": [
+        {
+          "hash": "eadfe3d5d03c6fd156a69b7e6c795a5427b271d01b07227bdfb91fd9eb667eea",
+          "label": "A pays REAL",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398091,
+          "feeCharged": "678508",
+          "url": "https://stellar.expert/explorer/testnet/tx/eadfe3d5d03c6fd156a69b7e6c795a5427b271d01b07227bdfb91fd9eb667eea"
+        }
+      ],
+      "expected": {
+        "status": "SUCCESS",
+        "errorCode": null
+      },
+      "contractIds": [
+        "CC2IPFKZJMWZGD33CLM57HQPDUBDTW5SNN5DHDTA33BZB4ZARSDHFUIF",
+        "CDLJMDXXFES2JR4VIEIA2IB6KVVMDKH5MKSI4JGBCUEEQILHPBYXM27P"
+      ],
+      "wasmHash": "2b74c4cfc9d69c8341906eff8391c6679af8cb52f612ca2ebdcec3543b9905b2",
+      "url": "https://stellar.expert/explorer/testnet/tx/eadfe3d5d03c6fd156a69b7e6c795a5427b271d01b07227bdfb91fd9eb667eea",
+      "timestamp": "2026-12-23T08:21:56.025Z",
+      "notes": [],
+      "ledgerEntry": {
+        "contract": "CC2IPFKZJMWZGD33CLM57HQPDUBDTW5SNN5DHDTA33BZB4ZARSDHFUIF",
+        "keyXdr": "AAAABgAAAAG0h5VZSy2TD3sS2d+eDx0COduya3ozjmDew5DzIIyGcgAAABAAAAABAAAAAwAAAA8AAAACRnAAAAAAABIAAAAB1pYO9yklpMeVQRANID5VasGo/WKkjiTBFQhIIWd4cXYAAAANAAAACEdCWVNVVDdNAAAAAQ==",
+        "durability": "persistent",
+        "liveUntilLedgerSeq": 6916491,
+        "lastModifiedLedgerSeq": 6398091,
+        "observedAtLedger": 6398091,
+        "value": {
+          "owner": "GBYSUMMETC75DHQEV5PPHBCSYIHZ6JGFI6OGCJGPZZCRC6U2NLRCUT7M"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "Suffix lookalike payment fails on chain",
+      "claim": "SUFFIX tier, #3907 SuffixLookalike (FAILED): A pays FAKE, a ground suffix-only lookalike of REAL (last 4 chars equal, first 4 differ), the family behind most measured losses. The tx lands FAILED and its diagnostic events carry Error(Contract, #3907) from the policy.",
+      "txHashes": [
+        "f75c7ce8c75b86b5ed9aa0e91ba8b459917b9ad731ec94cfe1c4dc3cf8571a19"
+      ],
+      "txs": [
+        {
+          "hash": "f75c7ce8c75b86b5ed9aa0e91ba8b459917b9ad731ec94cfe1c4dc3cf8571a19",
+          "label": "A pays FAKE (suffix lookalike of REAL)",
+          "expected": {
+            "status": "FAILED",
+            "errorCode": 3907
+          },
+          "actual": {
+            "status": "FAILED",
+            "errorCode": 3907
+          },
+          "ledger": 6398093,
+          "feeCharged": "18454",
+          "url": "https://stellar.expert/explorer/testnet/tx/f75c7ce8c75b86b5ed9aa0e91ba8b459917b9ad731ec94cfe1c4dc3cf8571a19"
+        }
+      ],
+      "expected": {
+        "status": "FAILED",
+        "errorCode": 3907
+      },
+      "contractIds": [
+        "CC2IPFKZJMWZGD33CLM57HQPDUBDTW5SNN5DHDTA33BZB4ZARSDHFUIF",
+        "CDLJMDXXFES2JR4VIEIA2IB6KVVMDKH5MKSI4JGBCUEEQILHPBYXM27P"
+      ],
+      "wasmHash": "2b74c4cfc9d69c8341906eff8391c6679af8cb52f612ca2ebdcec3543b9905b2",
+      "url": "https://stellar.expert/explorer/testnet/tx/f75c7ce8c75b86b5ed9aa0e91ba8b459917b9ad731ec94cfe1c4dc3cf8571a19",
+      "timestamp": "2026-12-23T08:22:03.597Z",
+      "notes": [
+        "FAKE is a suffix-only lookalike (grind suffix: last 4 equal, first 4 differ), so the policy raises #3907 SuffixLookalike. #3902 needs a STRONG 4+4 hit; see proof 4.",
+        "Submitted with our own fee payer, no simulation of the final tx, footprint per research 05 section 3.2."
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Registry-listed poisoner blocked with no history (2026-05-11 replay)",
+      "claim": "Registry listing, no lookalike tier, #3903 KnownPoisoner (FAILED): replay of census case 6 (2026-05-11, PROBABLE), where a sender with no history of the twin paid the lookalike GAG2S6V5MZBD72E3Q2E23MZSXKAEXAIH3LQC4HEYQGNZ6VAALCA3XB35. The attestor lists that address in the demo registry; wallet B, with no history, pays it and the tx lands FAILED with #3903.",
+      "txHashes": [
+        "1d5ac9843d3124bef7c6c19a04f5f340a55fbc92c38f5a6311c4aa033e0f7bdb",
+        "0754eea3bc83cb8f4d286bebe0dc061d89ab89bde89fd2585c51f7d0bc0c01ef"
+      ],
+      "txs": [
+        {
+          "hash": "1d5ac9843d3124bef7c6c19a04f5f340a55fbc92c38f5a6311c4aa033e0f7bdb",
+          "label": "attestor reports P",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398094,
+          "feeCharged": "74211",
+          "url": "https://stellar.expert/explorer/testnet/tx/1d5ac9843d3124bef7c6c19a04f5f340a55fbc92c38f5a6311c4aa033e0f7bdb"
+        },
+        {
+          "hash": "0754eea3bc83cb8f4d286bebe0dc061d89ab89bde89fd2585c51f7d0bc0c01ef",
+          "label": "B (no history) pays listed P",
+          "expected": {
+            "status": "FAILED",
+            "errorCode": 3903
+          },
+          "actual": {
+            "status": "FAILED",
+            "errorCode": 3903
+          },
+          "ledger": 6398096,
+          "feeCharged": "18717",
+          "url": "https://stellar.expert/explorer/testnet/tx/0754eea3bc83cb8f4d286bebe0dc061d89ab89bde89fd2585c51f7d0bc0c01ef"
+        }
+      ],
+      "expected": {
+        "status": "FAILED",
+        "errorCode": 3903
+      },
+      "contractIds": [
+        "CALS3IBCVQWNKCXXHMZYH46NEWR5X7AB4BJ6DPD5S3KAA2KANFC4RLZN",
+        "CC2IPFKZJMWZGD33CLM57HQPDUBDTW5SNN5DHDTA33BZB4ZARSDHFUIF",
+        "CBUHK4BRF27SWMBLN7FLJO64AICDVOFX3DGWISRMY5UHEHFMX25TDKSJ"
+      ],
+      "wasmHash": "2b74c4cfc9d69c8341906eff8391c6679af8cb52f612ca2ebdcec3543b9905b2",
+      "url": "https://stellar.expert/explorer/testnet/tx/0754eea3bc83cb8f4d286bebe0dc061d89ab89bde89fd2585c51f7d0bc0c01ef",
+      "timestamp": "2026-12-23T08:22:20.375Z",
+      "notes": [
+        "P is the real mainnet lookalike from census case 6 (victim tx a1e87952129b5f8ab239de05eea5c17fc9af3d6cd878290eb27e06b03e5a5acf); on testnet it already existed.",
+        "Census label is PROBABLE: the sender is not proven to be a victim, only to match the pattern."
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Agent path: x402 hook aborts before signing, direct transfer fails with #3902",
+      "claim": "STRONG tier (first 4 + last 4), #3902 Lookalike (FAILED): an x402 paywall with payTo swapped to STRONG_FAKE is refused off chain by the agent client's onBeforePaymentCreation hook (@doppel/check STRONG LOOKALIKE, verdict BLOCK) before any signing, with no tx. The agent key then transfers from A to STRONG_FAKE on its CallContract(XLM SAC) rule; the tx lands FAILED with #3902.",
+      "txHashes": [
+        "2bc1c3da8aef8f39c036a680f7b6637fd8dfc9603fefb7069404cab650043c04",
+        "4e07277f7c7e23550fd1c5059f4a08f96f4df7dc7073a14c347cacebdfa1ed48",
+        "f06d59645eca6695eb3c3b11c43c06f6454b99d585be7ebc7f4b0473f12634b8"
+      ],
+      "txs": [
+        {
+          "hash": "2bc1c3da8aef8f39c036a680f7b6637fd8dfc9603fefb7069404cab650043c04",
+          "label": "A pays STRONG_REAL (owner, rule 0)",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398098,
+          "feeCharged": "220184",
+          "url": "https://stellar.expert/explorer/testnet/tx/2bc1c3da8aef8f39c036a680f7b6637fd8dfc9603fefb7069404cab650043c04"
+        },
+        {
+          "hash": "4e07277f7c7e23550fd1c5059f4a08f96f4df7dc7073a14c347cacebdfa1ed48",
+          "label": "A adds agent rule 1: CallContract(XLM SAC), agent Ed25519 signer, [threshold(1), doppel]",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398100,
+          "feeCharged": "418133",
+          "url": "https://stellar.expert/explorer/testnet/tx/4e07277f7c7e23550fd1c5059f4a08f96f4df7dc7073a14c347cacebdfa1ed48"
+        },
+        {
+          "hash": "f06d59645eca6695eb3c3b11c43c06f6454b99d585be7ebc7f4b0473f12634b8",
+          "label": "agent transfer A -> STRONG_FAKE",
+          "expected": {
+            "status": "FAILED",
+            "errorCode": 3902
+          },
+          "actual": {
+            "status": "FAILED",
+            "errorCode": 3902
+          },
+          "ledger": 6398102,
+          "feeCharged": "18196",
+          "url": "https://stellar.expert/explorer/testnet/tx/f06d59645eca6695eb3c3b11c43c06f6454b99d585be7ebc7f4b0473f12634b8"
+        }
+      ],
+      "expected": {
+        "status": "FAILED",
+        "errorCode": 3902
+      },
+      "contractIds": [
+        "CC2IPFKZJMWZGD33CLM57HQPDUBDTW5SNN5DHDTA33BZB4ZARSDHFUIF",
+        "CDLJMDXXFES2JR4VIEIA2IB6KVVMDKH5MKSI4JGBCUEEQILHPBYXM27P",
+        "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+      ],
+      "wasmHash": "2b74c4cfc9d69c8341906eff8391c6679af8cb52f612ca2ebdcec3543b9905b2",
+      "url": "https://stellar.expert/explorer/testnet/tx/f06d59645eca6695eb3c3b11c43c06f6454b99d585be7ebc7f4b0473f12634b8",
+      "timestamp": "2026-12-23T08:22:50.212Z",
+      "notes": [
+        "STRONG_REAL and STRONG_FAKE are a birthday pair (two fresh keys sharing first 4 + last 4). This is labeled: it costs about 2^16 keys, not the cost of matching a fixed target with 4+4.",
+        "Spending-limit agent rule skipped: it needs a separate OZ spending-limit policy deployment and its own install params, outside the Doppel claim. The agent rule is scoped to CallContract(XLM SAC) instead."
+      ],
+      "offchain": {
+        "x402": {
+          "url": "http://127.0.0.1:51870/v1/premium",
+          "facilitator": "https://x402.org/facilitator",
+          "status402": 402,
+          "accepted": {
+            "scheme": "exact",
+            "network": "stellar:testnet",
+            "asset": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+            "amount": "100000",
+            "payTo": "GCVU3PJ6VQYDM7EFURSXJ7FTRUVVJSR6BQLSJ6O4HQXW6IN3TDQFENUF"
+          },
+          "hook": {
+            "payTo": "GCVU3PJ6VQYDM7EFURSXJ7FTRUVVJSR6BQLSJ6O4HQXW6IN3TDQFENUF",
+            "verdict": "BLOCK",
+            "reasons": [
+              "LOOKALIKE: GCVU...ENUF imitates past counterparty GCVU...ENUF (first 4, last 4 chars match)"
+            ],
+            "imitates": "GCVUOLKC42WU4G3LZXYWV6CJOJQQGXFNSTRGJ6GBEIXEQ7LOY6H5ENUF"
+          },
+          "error": "Failed to create payment payload: Payment creation aborted: doppel LOOKALIKE",
+          "signCalls": 0,
+          "txSubmitted": false
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "One timelocked upgrade patches every installed wallet",
+      "claim": "Muxed STRONG tier on the full M strkey with a different base, #3904 MuxedLookalike (FAILED after the timelocked upgrade): policy v1 ships without the muxed rule (labeled) and a demo-only upgrade_delay of 10 ledgers (the canonical deployment uses 17280, about 1 day). A, B and C each pay M_REAL, then the M lookalike M_FAKE, with SUCCESS. At ledger 6398112 the admin calls propose_upgrade(v2), which publishes upgrade_proposed with eta 6398122; execute_upgrade before eta is refused with #3912 Timelocked (simulation). Once the delay passes, execute_upgrade lands, and the same M_FAKE payment then lands FAILED with #3904 on all three wallets while M_REAL still passes.",
+      "txHashes": [
+        "229cbb84fb8be98c038dcc79383388dff97402be62f0fd3f3d0775f5e62d26f1",
+        "5b4f835eeeb6ae1e363b2decd23e47696f235b7e498461e511ec9470fa5cdf6d",
+        "24ff7b0ed258ef893c193718f38721e4128f8d276f06a63a87efcd7d26061c15",
+        "6890efdc8cb53c30590815ee6f5a42670fd226fc9a43e834f7038a8cb5a1a693",
+        "b3b08250c9933975dc11dc0840cc5381960467cae1c84c538a221166c6e95496",
+        "4775694708e479709642e1e1400b352d1aebbc9751cb5bcc3fd870aa8995bf81",
+        "f4a9f42a25455766e047c1a1b67570e52e34366118c1318e3d4234e6687bf272",
+        "d9b86ea57dff0a772975a25f1eb2a4a4742a03b5a642accfc206e7e4eea730a6",
+        "88f00bc00fa477d4324bc455970d23c2e05a047e974d7a64ff684beb0f53eab3",
+        "c3e69bc76972ed266dfe69c023c9dd9703a07b4b0fdd69707a601031087c1eea",
+        "9727352ea3315d0169e359640dade573ba6507b7c44a969db1805057470df333",
+        "bada4776d2fa390c372c08e5b8cf882f7ba3039535525fa6ff64c3760c29d110",
+        "6bdf002ba29e1aab4dc5fa8e9ff96adf3a4ed0804d8afcbe42e38e12cdea26f0",
+        "065645464095b220f4c0697db9aff55e7574c4c63b432c690ec181db5593919a",
+        "fc94ae7e4c90e38890896b4590c36c66f3c3e677a246d49b8b82d27f14fbf8a1"
+      ],
+      "txs": [
+        {
+          "hash": "229cbb84fb8be98c038dcc79383388dff97402be62f0fd3f3d0775f5e62d26f1",
+          "label": "deploy demo policy v1 with upgrade_delay 10 (demo-only)",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398076,
+          "feeCharged": "78942969",
+          "url": "https://stellar.expert/explorer/testnet/tx/229cbb84fb8be98c038dcc79383388dff97402be62f0fd3f3d0775f5e62d26f1"
+        },
+        {
+          "hash": "5b4f835eeeb6ae1e363b2decd23e47696f235b7e498461e511ec9470fa5cdf6d",
+          "label": "A pays M_REAL (v1)",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398104,
+          "feeCharged": "221051",
+          "url": "https://stellar.expert/explorer/testnet/tx/5b4f835eeeb6ae1e363b2decd23e47696f235b7e498461e511ec9470fa5cdf6d"
+        },
+        {
+          "hash": "24ff7b0ed258ef893c193718f38721e4128f8d276f06a63a87efcd7d26061c15",
+          "label": "A pays M_FAKE (v1 has no muxed rule, passes)",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398106,
+          "feeCharged": "221041",
+          "url": "https://stellar.expert/explorer/testnet/tx/24ff7b0ed258ef893c193718f38721e4128f8d276f06a63a87efcd7d26061c15"
+        },
+        {
+          "hash": "6890efdc8cb53c30590815ee6f5a42670fd226fc9a43e834f7038a8cb5a1a693",
+          "label": "B pays M_REAL (v1)",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398107,
+          "feeCharged": "883284",
+          "url": "https://stellar.expert/explorer/testnet/tx/6890efdc8cb53c30590815ee6f5a42670fd226fc9a43e834f7038a8cb5a1a693"
+        },
+        {
+          "hash": "b3b08250c9933975dc11dc0840cc5381960467cae1c84c538a221166c6e95496",
+          "label": "B pays M_FAKE (v1 has no muxed rule, passes)",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398108,
+          "feeCharged": "221035",
+          "url": "https://stellar.expert/explorer/testnet/tx/b3b08250c9933975dc11dc0840cc5381960467cae1c84c538a221166c6e95496"
+        },
+        {
+          "hash": "4775694708e479709642e1e1400b352d1aebbc9751cb5bcc3fd870aa8995bf81",
+          "label": "C pays M_REAL (v1)",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398109,
+          "feeCharged": "883284",
+          "url": "https://stellar.expert/explorer/testnet/tx/4775694708e479709642e1e1400b352d1aebbc9751cb5bcc3fd870aa8995bf81"
+        },
+        {
+          "hash": "f4a9f42a25455766e047c1a1b67570e52e34366118c1318e3d4234e6687bf272",
+          "label": "C pays M_FAKE (v1 has no muxed rule, passes)",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398110,
+          "feeCharged": "221035",
+          "url": "https://stellar.expert/explorer/testnet/tx/f4a9f42a25455766e047c1a1b67570e52e34366118c1318e3d4234e6687bf272"
+        },
+        {
+          "hash": "d9b86ea57dff0a772975a25f1eb2a4a4742a03b5a642accfc206e7e4eea730a6",
+          "label": "admin propose_upgrade(v2) at ledger 6398112, eta 6398122",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398112,
+          "feeCharged": "76061",
+          "url": "https://stellar.expert/explorer/testnet/tx/d9b86ea57dff0a772975a25f1eb2a4a4742a03b5a642accfc206e7e4eea730a6"
+        },
+        {
+          "hash": "88f00bc00fa477d4324bc455970d23c2e05a047e974d7a64ff684beb0f53eab3",
+          "label": "admin execute_upgrade at ledger 6398123 (eta 6398122)",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398123,
+          "feeCharged": "4210",
+          "url": "https://stellar.expert/explorer/testnet/tx/88f00bc00fa477d4324bc455970d23c2e05a047e974d7a64ff684beb0f53eab3"
+        },
+        {
+          "hash": "c3e69bc76972ed266dfe69c023c9dd9703a07b4b0fdd69707a601031087c1eea",
+          "label": "A pays M_FAKE after upgrade",
+          "expected": {
+            "status": "FAILED",
+            "errorCode": 3904
+          },
+          "actual": {
+            "status": "FAILED",
+            "errorCode": 3904
+          },
+          "ledger": 6398126,
+          "feeCharged": "19425",
+          "url": "https://stellar.expert/explorer/testnet/tx/c3e69bc76972ed266dfe69c023c9dd9703a07b4b0fdd69707a601031087c1eea"
+        },
+        {
+          "hash": "9727352ea3315d0169e359640dade573ba6507b7c44a969db1805057470df333",
+          "label": "B pays M_FAKE after upgrade",
+          "expected": {
+            "status": "FAILED",
+            "errorCode": 3904
+          },
+          "actual": {
+            "status": "FAILED",
+            "errorCode": 3904
+          },
+          "ledger": 6398128,
+          "feeCharged": "19426",
+          "url": "https://stellar.expert/explorer/testnet/tx/9727352ea3315d0169e359640dade573ba6507b7c44a969db1805057470df333"
+        },
+        {
+          "hash": "bada4776d2fa390c372c08e5b8cf882f7ba3039535525fa6ff64c3760c29d110",
+          "label": "C pays M_FAKE after upgrade",
+          "expected": {
+            "status": "FAILED",
+            "errorCode": 3904
+          },
+          "actual": {
+            "status": "FAILED",
+            "errorCode": 3904
+          },
+          "ledger": 6398129,
+          "feeCharged": "19426",
+          "url": "https://stellar.expert/explorer/testnet/tx/bada4776d2fa390c372c08e5b8cf882f7ba3039535525fa6ff64c3760c29d110"
+        },
+        {
+          "hash": "6bdf002ba29e1aab4dc5fa8e9ff96adf3a4ed0804d8afcbe42e38e12cdea26f0",
+          "label": "A pays M_REAL after upgrade (still passes)",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398131,
+          "feeCharged": "17158",
+          "url": "https://stellar.expert/explorer/testnet/tx/6bdf002ba29e1aab4dc5fa8e9ff96adf3a4ed0804d8afcbe42e38e12cdea26f0"
+        },
+        {
+          "hash": "065645464095b220f4c0697db9aff55e7574c4c63b432c690ec181db5593919a",
+          "label": "B pays M_REAL after upgrade (still passes)",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398132,
+          "feeCharged": "17157",
+          "url": "https://stellar.expert/explorer/testnet/tx/065645464095b220f4c0697db9aff55e7574c4c63b432c690ec181db5593919a"
+        },
+        {
+          "hash": "fc94ae7e4c90e38890896b4590c36c66f3c3e677a246d49b8b82d27f14fbf8a1",
+          "label": "C pays M_REAL after upgrade (still passes)",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398133,
+          "feeCharged": "17157",
+          "url": "https://stellar.expert/explorer/testnet/tx/fc94ae7e4c90e38890896b4590c36c66f3c3e677a246d49b8b82d27f14fbf8a1"
+        }
+      ],
+      "expected": {
+        "status": "FAILED",
+        "errorCode": 3904
+      },
+      "contractIds": [
+        "CC2IPFKZJMWZGD33CLM57HQPDUBDTW5SNN5DHDTA33BZB4ZARSDHFUIF",
+        "CDLJMDXXFES2JR4VIEIA2IB6KVVMDKH5MKSI4JGBCUEEQILHPBYXM27P",
+        "CBUHK4BRF27SWMBLN7FLJO64AICDVOFX3DGWISRMY5UHEHFMX25TDKSJ",
+        "CBXNP2KB2NZTPF7KDOBRPIHWFNEVTXXZDKJSS7M2IHN3YC623U3GZZXB"
+      ],
+      "wasmHash": "ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a",
+      "url": "https://stellar.expert/explorer/testnet/tx/c3e69bc76972ed266dfe69c023c9dd9703a07b4b0fdd69707a601031087c1eea",
+      "timestamp": "2026-12-23T08:25:24.934Z",
+      "notes": [
+        "upgrade_delay 10 ledgers is demo-only; the canonical deployment uses 17280 (about 1 day).",
+        "v1 wasm 2b74c4cfc9d69c8341906eff8391c6679af8cb52f612ca2ebdcec3543b9905b2 (built with --no-default-features, muxed rule off); v2 wasm ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a (default build).",
+        "M_REAL = REAL muxed with id 502562971; M_FAKE is a ground STRONG M lookalike on a fresh base, memo id 170531."
+      ],
+      "offchain": {
+        "executeBeforeEta": {
+          "simulatedAtLedger": 6398112,
+          "eta": 6398122,
+          "errorCode": 3912,
+          "note": "simulation only, not submitted"
+        }
+      },
+      "events": [
+        {
+          "txHash": "229cbb84fb8be98c038dcc79383388dff97402be62f0fd3f3d0775f5e62d26f1",
+          "contract": "CC2IPFKZJMWZGD33CLM57HQPDUBDTW5SNN5DHDTA33BZB4ZARSDHFUIF",
+          "name": "configured",
+          "data": {
+            "admin": "GAQDBYDJJLERSHTQ4MZG3SB34B47432F7AXZQN2JLGKXHSBVJNIX5DZK",
+            "registry": "CALS3IBCVQWNKCXXHMZYH46NEWR5X7AB4BJ6DPD5S3KAA2KANFC4RLZN",
+            "upgrade_delay": 10
+          }
+        },
+        {
+          "txHash": "d9b86ea57dff0a772975a25f1eb2a4a4742a03b5a642accfc206e7e4eea730a6",
+          "contract": "CC2IPFKZJMWZGD33CLM57HQPDUBDTW5SNN5DHDTA33BZB4ZARSDHFUIF",
+          "name": "upgrade_proposed",
+          "data": {
+            "eta": 6398122,
+            "wasm_hash": "ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a"
+          }
+        },
+        {
+          "txHash": "88f00bc00fa477d4324bc455970d23c2e05a047e974d7a64ff684beb0f53eab3",
+          "contract": "CC2IPFKZJMWZGD33CLM57HQPDUBDTW5SNN5DHDTA33BZB4ZARSDHFUIF",
+          "name": "upgraded",
+          "data": {
+            "wasm_hash": "ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a"
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Registry entry TTL is the threat lifetime",
+      "claim": "No tier, no error code (registry TTL): getLedgerEntries on the registry's temporary Threat(P) entry returns liveUntilLedgerSeq 6933774; the listing carries expires 6933774, so it lapses on its own and can never be auto-restored.",
+      "txHashes": [
+        "1d5ac9843d3124bef7c6c19a04f5f340a55fbc92c38f5a6311c4aa033e0f7bdb"
+      ],
+      "txs": [
+        {
+          "hash": "1d5ac9843d3124bef7c6c19a04f5f340a55fbc92c38f5a6311c4aa033e0f7bdb",
+          "label": "attestor reports P",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398094,
+          "feeCharged": "74211",
+          "url": "https://stellar.expert/explorer/testnet/tx/1d5ac9843d3124bef7c6c19a04f5f340a55fbc92c38f5a6311c4aa033e0f7bdb"
+        }
+      ],
+      "expected": {
+        "status": "SUCCESS",
+        "errorCode": null
+      },
+      "contractIds": [
+        "CALS3IBCVQWNKCXXHMZYH46NEWR5X7AB4BJ6DPD5S3KAA2KANFC4RLZN"
+      ],
+      "wasmHash": "efd895ee266fb84c9521a70c4bc3a258bc2d21dbf730407fcbc0e4e04b3f0ffc",
+      "url": "https://stellar.expert/explorer/testnet/contract/CALS3IBCVQWNKCXXHMZYH46NEWR5X7AB4BJ6DPD5S3KAA2KANFC4RLZN",
+      "timestamp": "2026-12-23T08:25:25.232Z",
+      "notes": [],
+      "ledgerEntry": {
+        "contract": "CALS3IBCVQWNKCXXHMZYH46NEWR5X7AB4BJ6DPD5S3KAA2KANFC4RLZN",
+        "keyXdr": "AAAABgAAAAEXLaAirCzVCvc7M4PzzSWj2/wB4FPhvH2W1ABpQGlFyAAAABAAAAABAAAAAgAAAA8AAAAGVGhyZWF0AAAAAAASAAAAAAAAAAANqXq9ZkI/6JuGia2zMrqAS4EH2uAuHJiBm59UAFiBuwAAAAA=",
+        "durability": "temporary",
+        "liveUntilLedgerSeq": 6933774,
+        "lastModifiedLedgerSeq": 6398094,
+        "observedAtLedger": 6398133,
+        "value": {
+          "expires": 6933774,
+          "first_seen": 6398094,
+          "last_seen": 6398094,
+          "variant": 1
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "The owner can always exit: Doppel can only block, never trap",
+      "claim": "Owner exit: SUFFIX tier, #3907 SuffixLookalike before the exit, then no error code (SUCCESS). Wallet C pays FAKE and the tx lands FAILED with #3907. The owner calls remove_policy for Doppel on rule 0, authorized by the rule signer alone, and it lands SUCCESS without any destination check. The same payment to FAKE then lands SUCCESS under the threshold policy alone: Doppel can only block, never trap.",
+      "txHashes": [
+        "a8052020d5b7baf4f02480d5c6a78c590f21eb362fd94961b83d47c4042f59d0",
+        "0c0415ddf0b53b0b3fef6aefc0ddc6c0fccc329880437eafa1b9d9477bb60c97",
+        "af280bff311731ca8688be8206499d54063d6665af32925d263bfcf2fc70ca6c"
+      ],
+      "txs": [
+        {
+          "hash": "a8052020d5b7baf4f02480d5c6a78c590f21eb362fd94961b83d47c4042f59d0",
+          "label": "C pays FAKE with Doppel installed",
+          "expected": {
+            "status": "FAILED",
+            "errorCode": 3907
+          },
+          "actual": {
+            "status": "FAILED",
+            "errorCode": 3907
+          },
+          "ledger": 6398135,
+          "feeCharged": "18456",
+          "url": "https://stellar.expert/explorer/testnet/tx/a8052020d5b7baf4f02480d5c6a78c590f21eb362fd94961b83d47c4042f59d0"
+        },
+        {
+          "hash": "0c0415ddf0b53b0b3fef6aefc0ddc6c0fccc329880437eafa1b9d9477bb60c97",
+          "label": "C remove_policy(rule 0, Doppel policy id 1), signed by the rule signer",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398137,
+          "feeCharged": "16088",
+          "url": "https://stellar.expert/explorer/testnet/tx/0c0415ddf0b53b0b3fef6aefc0ddc6c0fccc329880437eafa1b9d9477bb60c97"
+        },
+        {
+          "hash": "af280bff311731ca8688be8206499d54063d6665af32925d263bfcf2fc70ca6c",
+          "label": "C pays FAKE after the exit (threshold policy only)",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398138,
+          "feeCharged": "13384",
+          "url": "https://stellar.expert/explorer/testnet/tx/af280bff311731ca8688be8206499d54063d6665af32925d263bfcf2fc70ca6c"
+        }
+      ],
+      "expected": {
+        "status": "SUCCESS",
+        "errorCode": null
+      },
+      "contractIds": [
+        "CC2IPFKZJMWZGD33CLM57HQPDUBDTW5SNN5DHDTA33BZB4ZARSDHFUIF",
+        "CBXNP2KB2NZTPF7KDOBRPIHWFNEVTXXZDKJSS7M2IHN3YC623U3GZZXB",
+        "CAZ2WFUDXGX265LOEARFEOYYUL6F4BYWXZLGUAWZNJY3MRFPNLSZVS4S"
+      ],
+      "wasmHash": "ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a",
+      "url": "https://stellar.expert/explorer/testnet/tx/0c0415ddf0b53b0b3fef6aefc0ddc6c0fccc329880437eafa1b9d9477bb60c97",
+      "timestamp": "2026-12-23T08:25:48.578Z",
+      "notes": [
+        "The exit runs under v2 (after proof 5). Doppel classifies remove_policy as an exit and checks only rule-signer coverage, never the destination rules."
+      ],
+      "offchain": {
+        "rule0PoliciesAfter": [
+          "CAZ2WFUDXGX265LOEARFEOYYUL6F4BYWXZLGUAWZNJY3MRFPNLSZVS4S"
+        ],
+        "doppelParamsAfter": null
+      }
+    },
+    {
+      "id": 8,
+      "title": "Strict mode refuses calls Doppel cannot decode",
+      "claim": "Strict mode, no lookalike tier, #3913 UnknownCall (FAILED): wallet D, installed with strict = true, calls execute(registry, \"extend\", []), a function with no built-in recipient rule and no decoder entry. The tx lands FAILED with #3913. The same call from non-strict wallet A lands SUCCESS.",
+      "txHashes": [
+        "98ab62582ff43f874d70b83545de2f7d4bb75deb6480cb34c02de14c549d0404",
+        "40da85b991e6ccd3e3e0483ba424f027eec93a1c73475b4c7bcb2c6bbed90911"
+      ],
+      "txs": [
+        {
+          "hash": "98ab62582ff43f874d70b83545de2f7d4bb75deb6480cb34c02de14c549d0404",
+          "label": "A (not strict) execute(registry, \"extend\", [])",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398139,
+          "feeCharged": "10395",
+          "url": "https://stellar.expert/explorer/testnet/tx/98ab62582ff43f874d70b83545de2f7d4bb75deb6480cb34c02de14c549d0404"
+        },
+        {
+          "hash": "40da85b991e6ccd3e3e0483ba424f027eec93a1c73475b4c7bcb2c6bbed90911",
+          "label": "D (strict) execute(registry, \"extend\", [])",
+          "expected": {
+            "status": "FAILED",
+            "errorCode": 3913
+          },
+          "actual": {
+            "status": "FAILED",
+            "errorCode": 3913
+          },
+          "ledger": 6398141,
+          "feeCharged": "15548",
+          "url": "https://stellar.expert/explorer/testnet/tx/40da85b991e6ccd3e3e0483ba424f027eec93a1c73475b4c7bcb2c6bbed90911"
+        }
+      ],
+      "expected": {
+        "status": "FAILED",
+        "errorCode": 3913
+      },
+      "contractIds": [
+        "CC2IPFKZJMWZGD33CLM57HQPDUBDTW5SNN5DHDTA33BZB4ZARSDHFUIF",
+        "CCGX7QSTKLII4ZBWFSKQ6VDOFBDL7R5UO5A7IEL7YRPWM5HAZ4FQN3WT",
+        "CDLJMDXXFES2JR4VIEIA2IB6KVVMDKH5MKSI4JGBCUEEQILHPBYXM27P",
+        "CALS3IBCVQWNKCXXHMZYH46NEWR5X7AB4BJ6DPD5S3KAA2KANFC4RLZN"
+      ],
+      "wasmHash": "ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a",
+      "url": "https://stellar.expert/explorer/testnet/tx/40da85b991e6ccd3e3e0483ba424f027eec93a1c73475b4c7bcb2c6bbed90911",
+      "timestamp": "2026-12-23T08:26:03.761Z",
+      "notes": [
+        "registry.extend needs no auth itself; the wallet authorizes its own execute, and Doppel unwraps the inner call. It has no built-in recipient rule and no decoder entry, so strict mode refuses it."
+      ]
+    },
+    {
+      "id": 9,
+      "title": "A signer policy cannot be removed from a rule Doppel guards (N1)",
+      "claim": "Signer-policy guard (N1 fix), no lookalike tier, #3910 NeedsSignerPolicy (FAILED): the owner tries to remove the OZ threshold policy from a rule that carries Doppel, once on the same rule (wallet B, rule 0) and once across rules (wallet A, rule 0 authorizing removal from agent rule 1). Both txs land FAILED with #3910, and both rules keep [threshold(1), Doppel], so Doppel is never left as a rule's only gate.",
+      "txHashes": [
+        "ada3135aeb66df660a8bfebdd94081bedddd8b19dcb2a7d6449f3d8d4d4913ee",
+        "1e852ddf329867efdaf1aeb95037f0f44d0cab8812465a2f4576a9850dcceeea"
+      ],
+      "txs": [
+        {
+          "hash": "ada3135aeb66df660a8bfebdd94081bedddd8b19dcb2a7d6449f3d8d4d4913ee",
+          "label": "B removes the threshold from rule 0 (same rule as Doppel)",
+          "expected": {
+            "status": "FAILED",
+            "errorCode": 3910
+          },
+          "actual": {
+            "status": "FAILED",
+            "errorCode": 3910
+          },
+          "ledger": 6398143,
+          "feeCharged": "20348",
+          "url": "https://stellar.expert/explorer/testnet/tx/ada3135aeb66df660a8bfebdd94081bedddd8b19dcb2a7d6449f3d8d4d4913ee"
+        },
+        {
+          "hash": "1e852ddf329867efdaf1aeb95037f0f44d0cab8812465a2f4576a9850dcceeea",
+          "label": "A, authorized on rule 0, removes the threshold from agent rule 1",
+          "expected": {
+            "status": "FAILED",
+            "errorCode": 3910
+          },
+          "actual": {
+            "status": "FAILED",
+            "errorCode": 3910
+          },
+          "ledger": 6398145,
+          "feeCharged": "19826",
+          "url": "https://stellar.expert/explorer/testnet/tx/1e852ddf329867efdaf1aeb95037f0f44d0cab8812465a2f4576a9850dcceeea"
+        }
+      ],
+      "expected": {
+        "status": "FAILED",
+        "errorCode": 3910
+      },
+      "contractIds": [
+        "CC2IPFKZJMWZGD33CLM57HQPDUBDTW5SNN5DHDTA33BZB4ZARSDHFUIF",
+        "CDLJMDXXFES2JR4VIEIA2IB6KVVMDKH5MKSI4JGBCUEEQILHPBYXM27P",
+        "CBUHK4BRF27SWMBLN7FLJO64AICDVOFX3DGWISRMY5UHEHFMX25TDKSJ",
+        "CAZ2WFUDXGX265LOEARFEOYYUL6F4BYWXZLGUAWZNJY3MRFPNLSZVS4S"
+      ],
+      "wasmHash": "ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a",
+      "url": "https://stellar.expert/explorer/testnet/tx/ada3135aeb66df660a8bfebdd94081bedddd8b19dcb2a7d6449f3d8d4d4913ee",
+      "timestamp": "2026-12-23T08:26:26.286Z",
+      "notes": [
+        "To rearrange a guarded rule the owner removes Doppel first (proof 7), then changes the rest."
+      ],
+      "offchain": {
+        "rulesAfter": {
+          "B rule 0": [
+            "CAZ2WFUDXGX265LOEARFEOYYUL6F4BYWXZLGUAWZNJY3MRFPNLSZVS4S",
+            "CC2IPFKZJMWZGD33CLM57HQPDUBDTW5SNN5DHDTA33BZB4ZARSDHFUIF"
+          ],
+          "A rule 1": [
+            "CAZ2WFUDXGX265LOEARFEOYYUL6F4BYWXZLGUAWZNJY3MRFPNLSZVS4S",
+            "CC2IPFKZJMWZGD33CLM57HQPDUBDTW5SNN5DHDTA33BZB4ZARSDHFUIF"
+          ]
+        }
+      }
+    },
+    {
+      "id": 10,
+      "title": "Losing one key of a 1-of-2 wallet never freezes it (N7)",
+      "claim": "Key loss recovery (N7 fix), no lookalike tier, no error code (SUCCESS): wallet E has two Ed25519 signers on a 1-of-2 rule with [threshold(1), Doppel] and the default require_all_signers = false. Key A is treated as lost. Key B alone signs remove_signer for A, which lands SUCCESS, then pays REAL 0.1 XLM, which lands SUCCESS. 10b, the opt-in require_all_signers = true on wallet F: key B alone tries to pay REAL and the tx lands FAILED with #3901 NoSigner, yet B alone can still remove lost key A (SUCCESS) and then pays REAL (SUCCESS). Losing one key never freezes the wallet.",
+      "txHashes": [
+        "91b65f8260a30b96eb7ffbb8c69d1669eedfaada2af844fd747f794850ebf5ef",
+        "366aabaad8de0443bde1fa18ac70fb620ad271ede4463736dbb4f3593c5fcdd4",
+        "e71500916d9847633db20bac654f2d5850c0faf0b7c6d4bf9b0389d01017a3bd",
+        "063eabeb8de0ebc726b82e7dc26b38c53fb0267a2b89f43510b0e140982676f2",
+        "9b691e81791feb892bf030142fb7c24d8bb8a19e18e20a28fda75169641b01fe",
+        "5700cd2e1d419066c3639852e69af283490080286698aa852c2fb64d2853096d",
+        "138c0cc38a0ac79752bf7e19adbee19756d2557203002a7b38a675631436b143"
+      ],
+      "txs": [
+        {
+          "hash": "91b65f8260a30b96eb7ffbb8c69d1669eedfaada2af844fd747f794850ebf5ef",
+          "label": "deploy wallet E: keys A and B, 1-of-2, [threshold(1), doppel], require_all_signers = false",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398085,
+          "feeCharged": "470167",
+          "url": "https://stellar.expert/explorer/testnet/tx/91b65f8260a30b96eb7ffbb8c69d1669eedfaada2af844fd747f794850ebf5ef"
+        },
+        {
+          "hash": "366aabaad8de0443bde1fa18ac70fb620ad271ede4463736dbb4f3593c5fcdd4",
+          "label": "E: key B alone removes lost key A (signer id 0)",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398147,
+          "feeCharged": "473546",
+          "url": "https://stellar.expert/explorer/testnet/tx/366aabaad8de0443bde1fa18ac70fb620ad271ede4463736dbb4f3593c5fcdd4"
+        },
+        {
+          "hash": "e71500916d9847633db20bac654f2d5850c0faf0b7c6d4bf9b0389d01017a3bd",
+          "label": "E: key B alone pays REAL 0.1 XLM",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398149,
+          "feeCharged": "220487",
+          "url": "https://stellar.expert/explorer/testnet/tx/e71500916d9847633db20bac654f2d5850c0faf0b7c6d4bf9b0389d01017a3bd"
+        },
+        {
+          "hash": "063eabeb8de0ebc726b82e7dc26b38c53fb0267a2b89f43510b0e140982676f2",
+          "label": "10b: deploy wallet F: keys A and B, 1-of-2, require_all_signers = true",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398087,
+          "feeCharged": "470166",
+          "url": "https://stellar.expert/explorer/testnet/tx/063eabeb8de0ebc726b82e7dc26b38c53fb0267a2b89f43510b0e140982676f2"
+        },
+        {
+          "hash": "9b691e81791feb892bf030142fb7c24d8bb8a19e18e20a28fda75169641b01fe",
+          "label": "F (require_all_signers): key B alone pays REAL",
+          "expected": {
+            "status": "FAILED",
+            "errorCode": 3901
+          },
+          "actual": {
+            "status": "FAILED",
+            "errorCode": 3901
+          },
+          "ledger": 6398151,
+          "feeCharged": "16424",
+          "url": "https://stellar.expert/explorer/testnet/tx/9b691e81791feb892bf030142fb7c24d8bb8a19e18e20a28fda75169641b01fe"
+        },
+        {
+          "hash": "5700cd2e1d419066c3639852e69af283490080286698aa852c2fb64d2853096d",
+          "label": "10b: F key B alone removes lost key A (signer id 0)",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398153,
+          "feeCharged": "473550",
+          "url": "https://stellar.expert/explorer/testnet/tx/5700cd2e1d419066c3639852e69af283490080286698aa852c2fb64d2853096d"
+        },
+        {
+          "hash": "138c0cc38a0ac79752bf7e19adbee19756d2557203002a7b38a675631436b143",
+          "label": "10b: F key B alone pays REAL 0.1 XLM after the removal",
+          "expected": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "errorCode": null
+          },
+          "ledger": 6398155,
+          "feeCharged": "220488",
+          "url": "https://stellar.expert/explorer/testnet/tx/138c0cc38a0ac79752bf7e19adbee19756d2557203002a7b38a675631436b143"
+        }
+      ],
+      "expected": {
+        "status": "SUCCESS",
+        "errorCode": null
+      },
+      "contractIds": [
+        "CC2IPFKZJMWZGD33CLM57HQPDUBDTW5SNN5DHDTA33BZB4ZARSDHFUIF",
+        "CDUPLU46TRS2HRRSFAHPBF74JW4RJKNLWECD6QFMAHEFNLXXCTOCL2FK",
+        "CBN5DPTGXQ3W35KZRVG6IH7SDNPPVTPGO7VMFFGE5QTCLXTJOJGDRD6G",
+        "CAZ2WFUDXGX265LOEARFEOYYUL6F4BYWXZLGUAWZNJY3MRFPNLSZVS4S"
+      ],
+      "wasmHash": "ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a",
+      "url": "https://stellar.expert/explorer/testnet/tx/366aabaad8de0443bde1fa18ac70fb620ad271ede4463736dbb4f3593c5fcdd4",
+      "timestamp": "2026-12-23T08:27:15.418Z",
+      "notes": [
+        "In the web wallet key A would be a passkey; here both signers are Ed25519 keys driven by the script.",
+        "Doppel stays installed throughout; only the lost signer is removed."
+      ],
+      "offchain": {
+        "E": {
+          "signersAfter": 1,
+          "survivingKey": "GAGZCFPKZRNCT62OL3NNV7AOMVOO3WVD2WCT2C27RSA4LKC34TTSORIL",
+          "policiesAfter": [
+            "CAZ2WFUDXGX265LOEARFEOYYUL6F4BYWXZLGUAWZNJY3MRFPNLSZVS4S",
+            "CC2IPFKZJMWZGD33CLM57HQPDUBDTW5SNN5DHDTA33BZB4ZARSDHFUIF"
+          ]
+        },
+        "F": {
+          "signersAfter": 1,
+          "survivingKey": "GAE2MUXZEAH3PYELQKAO5G2INWYEFJGO4TMA6HXLEIC3WVSMFMU5H2KA",
+          "policiesAfter": [
+            "CAZ2WFUDXGX265LOEARFEOYYUL6F4BYWXZLGUAWZNJY3MRFPNLSZVS4S",
+            "CC2IPFKZJMWZGD33CLM57HQPDUBDTW5SNN5DHDTA33BZB4ZARSDHFUIF"
+          ]
+        }
+      }
+    }
+  ]
+}
