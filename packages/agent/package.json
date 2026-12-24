@@ -1,0 +1,54 @@
+{
+  "name": "@doppel/agent",
+  "version": "0.1.0",
+  "description": "Doppel recipient guards for agent payment protocols (x402, MPP)",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./x402": "./src/x402.ts",
+    "./mpp": "./src/mpp.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@doppel/check": "workspace:*",
+    "@doppel/swk": "workspace:*"
+  },
+  "peerDependencies": {
+    "@stellar/mpp": "0.7.1",
+    "@x402/core": "~2.35.0",
+    "mppx": "^0.6.29"
+  },
+  "peerDependenciesMeta": {
+    "@stellar/mpp": {
+      "optional": true
+    },
+    "@x402/core": {
+      "optional": true
+    },
+    "mppx": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@stellar/mpp": "0.7.1",
+    "@stellar/stellar-sdk": "15.1.0",
+    "@types/bun": "1.5.0",
+    "@x402/core": "2.35.0",
+    "@x402/fastify": "2.35.0",
+    "@x402/fetch": "2.35.0",
+    "@x402/stellar": "2.35.0",
+    "fastify": "5.12.10",
+    "mppx": "0.6.31",
+    "typescript": "6.0.3"
+  }
+}
