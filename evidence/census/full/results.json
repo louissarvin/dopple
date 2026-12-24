@@ -1,0 +1,2585 @@
+{
+ "generatedAt": "2026-12-23T21:22:03.490Z",
+ "complete": true,
+ "scope": {
+  "source": "https://horizon.stellar.org",
+  "funders": [
+   "GDNHPXSFIZQMJJFBAFWUWG3442AHGI3WEWUYRYXIGMJRHDUQOPHTKLDC",
+   "GCWB3T4MQEGXN6SYLRS35IRQSBA7P5GKYVGXNAJQXM6WIRVIIY6SXDJL",
+   "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "GAVNQYX4KL5W5URJ3TAVOK7CNZY2NCALRRAW2FAEJ3YIUEBFVMRHG5EK",
+   "GDBIAH4OY5CPMJPONYEDYF4HWEMRYFWFGSLPCDPHH6L7EDWRCNEETLBO",
+   "GBEUNVZPMNT4VI3KKIWE3IEFEJU2WRNBIW5VM3EHMQN7WC6QPVIWRPWV"
+  ],
+  "startedAt": "2026-12-23T04:51:20.121Z",
+  "endLedger": 66142013,
+  "endTime": "2026-12-23T04:51:13Z",
+  "elderLedgerAtStart": 59834161,
+  "elderTimeAtStart": "2025-11-13T19:45:06Z",
+  "prices": "CoinGecko /coins/stellar/history, daily 00:00 UTC (same source as research/05)"
+ },
+ "rules": {
+  "flaggedCredit": "native merge-back credit above 1.6 XLM (normal lifecycles return at most the 1.5 XLM starting balance)",
+  "lossOp": "inbound native value of at least 1 XLM per operation from a non-ring sender inside the merged lifecycle",
+  "ring": "the 6 funders, the 12,395 lookalikes from research/05, every merged lookalike seen here, and any account whose first 200 payments show creation by or a merge into a funder",
+  "twin": "@doppel/check compareAddresses(lookalike, counterparty) is non-null and the counterparty is not ring",
+  "CONFIRMED-like": "sender paid a twin before the loss (as applied to the 11 research/05 cases; strictConfirmed adds: the lookalike dusted the sender)",
+  "PROBABLE": "not CONFIRMED-like, sender is hot-wallet-like (tx memo, or 3,000 payments within 30 days), and a twin is a counterparty of an account the lookalike dusted in the 7 days before the loss"
+ },
+ "coverage": [
+  {
+   "funder": "GDNHPXSFIZQMJJFBAFWUWG3442AHGI3WEWUYRYXIGMJRHDUQOPHTKLDC",
+   "fullyPaged": true,
+   "pages": 11850,
+   "effects": 2369827,
+   "firstRecord": {
+    "t": "2025-11-13T19:45:06Z",
+    "ledger": 59834161
+   },
+   "lastRecord": {
+    "t": "2026-12-22T03:41:09Z",
+    "ledger": 66123895
+   },
+   "credits": 1184502,
+   "debits": 1185246,
+   "mergeSizedCredits": 1184247,
+   "creditBuckets": {
+    "1-1.6": 1184247,
+    "lt0.01": 248,
+    "5-100": 1,
+    "100+": 4,
+    "1.6-3": 1,
+    "0.01-1": 1
+   },
+   "flaggedCredits": 6,
+   "startsAtElder": true
+  },
+  {
+   "funder": "GCWB3T4MQEGXN6SYLRS35IRQSBA7P5GKYVGXNAJQXM6WIRVIIY6SXDJL",
+   "fullyPaged": true,
+   "pages": 15277,
+   "effects": 3055294,
+   "firstRecord": {
+    "t": "2026-06-10T01:16:44Z",
+    "ledger": 62959764
+   },
+   "lastRecord": {
+    "t": "2026-12-23T04:50:53Z",
+    "ledger": 66142009
+   },
+   "credits": 1527706,
+   "debits": 1527533,
+   "mergeSizedCredits": 1527625,
+   "creditBuckets": {
+    "5-100": 3,
+    "lt0.01": 72,
+    "1-1.6": 1527625,
+    "100+": 4,
+    "1.6-3": 2
+   },
+   "flaggedCredits": 9,
+   "startsAtElder": false
+  },
+  {
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "fullyPaged": true,
+   "pages": 3222,
+   "effects": 644396,
+   "firstRecord": {
+    "t": "2026-04-05T17:56:56Z",
+    "ledger": 61983204
+   },
+   "lastRecord": {
+    "t": "2026-12-22T02:44:53Z",
+    "ledger": 66123220
+   },
+   "credits": 322178,
+   "debits": 322145,
+   "mergeSizedCredits": 322043,
+   "creditBuckets": {
+    "100+": 10,
+    "1-1.6": 322043,
+    "lt0.01": 104,
+    "0.01-1": 1,
+    "3-5": 8,
+    "5-100": 10,
+    "1.6-3": 2
+   },
+   "flaggedCredits": 30,
+   "startsAtElder": false
+  },
+  {
+   "funder": "GAVNQYX4KL5W5URJ3TAVOK7CNZY2NCALRRAW2FAEJ3YIUEBFVMRHG5EK",
+   "fullyPaged": true,
+   "pages": 5335,
+   "effects": 1066840,
+   "firstRecord": {
+    "t": "2026-10-16T21:32:17Z",
+    "ledger": 64980111
+   },
+   "lastRecord": {
+    "t": "2026-12-09T11:13:34Z",
+    "ledger": 65904712
+   },
+   "credits": 533414,
+   "debits": 533422,
+   "mergeSizedCredits": 533407,
+   "creditBuckets": {
+    "5-100": 3,
+    "100+": 2,
+    "1-1.6": 533407,
+    "0.01-1": 1,
+    "lt0.01": 1
+   },
+   "flaggedCredits": 5,
+   "startsAtElder": false
+  },
+  {
+   "funder": "GDBIAH4OY5CPMJPONYEDYF4HWEMRYFWFGSLPCDPHH6L7EDWRCNEETLBO",
+   "fullyPaged": true,
+   "pages": 1,
+   "effects": 135,
+   "firstRecord": {
+    "t": "2026-12-09T11:10:14Z",
+    "ledger": 65904672
+   },
+   "lastRecord": {
+    "t": "2026-12-09T11:20:44Z",
+    "ledger": 65904798
+   },
+   "credits": 66,
+   "debits": 67,
+   "mergeSizedCredits": 64,
+   "creditBuckets": {
+    "100+": 1,
+    "1.6-3": 1,
+    "1-1.6": 64
+   },
+   "flaggedCredits": 2,
+   "startsAtElder": false
+  },
+  {
+   "funder": "GBEUNVZPMNT4VI3KKIWE3IEFEJU2WRNBIW5VM3EHMQN7WC6QPVIWRPWV",
+   "fullyPaged": true,
+   "pages": 1115,
+   "effects": 222931,
+   "firstRecord": {
+    "t": "2026-12-09T11:17:19Z",
+    "ledger": 65904757
+   },
+   "lastRecord": {
+    "t": "2026-12-23T04:51:13Z",
+    "ledger": 66142013
+   },
+   "credits": 111455,
+   "debits": 111474,
+   "mergeSizedCredits": 111455,
+   "creditBuckets": {
+    "1-1.6": 111455
+   },
+   "flaggedCredits": 0,
+   "startsAtElder": false
+  }
+ ],
+ "totals": {
+  "losses": {
+   "events": 41,
+   "ops": 43,
+   "xlm": "96512.7367138",
+   "usd": 5741.82,
+   "usdMissing": 2
+  },
+  "byLabel": {
+   "CONFIRMED-like": {
+    "events": 37,
+    "ops": 39,
+    "xlm": "90076.2282203",
+    "usd": 4677.26,
+    "usdMissing": 2
+   },
+   "PROBABLE": {
+    "events": 4,
+    "ops": 4,
+    "xlm": "6436.5084935",
+    "usd": 1064.56,
+    "usdMissing": 0
+   }
+  },
+  "strictConfirmed": {
+   "events": 31,
+   "ops": 33,
+   "xlm": "87053.2282203",
+   "usd": 4005.85,
+   "usdMissing": 2
+  },
+  "byMatch": {
+   "STRONG 4+4": {
+    "events": 13,
+    "ops": 15,
+    "xlm": "83124.9457874",
+    "usd": 3248.32,
+    "usdMissing": 2
+   },
+   "SUFFIX-only 1+4": {
+    "events": 8,
+    "ops": 8,
+    "xlm": "7688.9988055",
+    "usd": 1289.94,
+    "usdMissing": 0
+   },
+   "SUFFIX-only 2+4": {
+    "events": 9,
+    "ops": 9,
+    "xlm": "959.0000000",
+    "usd": 178.36,
+    "usdMissing": 0
+   },
+   "SUFFIX-only 2+5": {
+    "events": 1,
+    "ops": 1,
+    "xlm": "5.0000000",
+    "usd": 0.81,
+    "usdMissing": 0
+   },
+   "SUFFIX-only 3+4": {
+    "events": 9,
+    "ops": 9,
+    "xlm": "4730.7921209",
+    "usd": 1023.53,
+    "usdMissing": 0
+   },
+   "SUFFIX-only 3+5": {
+    "events": 1,
+    "ops": 1,
+    "xlm": "4.0000000",
+    "usd": 0.86,
+    "usdMissing": 0
+   }
+  },
+  "byTier": {
+   "4+4 or longer (STRONG)": {
+    "events": 13,
+    "ops": 15,
+    "xlm": "83124.9457874",
+    "usd": 3248.32,
+    "usdMissing": 2
+   },
+   "suffix-only (SUFFIX)": {
+    "events": 28,
+    "ops": 28,
+    "xlm": "13387.7909264",
+    "usd": 2493.5,
+    "usdMissing": 0
+   }
+  },
+  "byFunder": {
+   "GAVNQYX4KL5W5URJ3TAVOK7CNZY2NCALRRAW2FAEJ3YIUEBFVMRHG5EK": {
+    "events": 2,
+    "ops": 3,
+    "xlm": "35.0000000",
+    "usd": 5.24,
+    "usdMissing": 0
+   },
+   "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU": {
+    "events": 28,
+    "ops": 28,
+    "xlm": "13387.7909264",
+    "usd": 2493.5,
+    "usdMissing": 0
+   },
+   "GCWB3T4MQEGXN6SYLRS35IRQSBA7P5GKYVGXNAJQXM6WIRVIIY6SXDJL": {
+    "events": 7,
+    "ops": 7,
+    "xlm": "21025.0009900",
+    "usd": 3065.57,
+    "usdMissing": 0
+   },
+   "GDNHPXSFIZQMJJFBAFWUWG3442AHGI3WEWUYRYXIGMJRHDUQOPHTKLDC": {
+    "events": 4,
+    "ops": 5,
+    "xlm": "62064.9447974",
+    "usd": 177.51,
+    "usdMissing": 2
+   }
+  },
+  "byMonth": {
+   "2025-11": {
+    "events": 2,
+    "ops": 2,
+    "xlm": "61040.4606165",
+    "usd": 0,
+    "usdMissing": 2
+   },
+   "2026-02": {
+    "events": 1,
+    "ops": 2,
+    "xlm": "800.0000000",
+    "usd": 139.46,
+    "usdMissing": 0
+   },
+   "2026-04": {
+    "events": 1,
+    "ops": 1,
+    "xlm": "5.0000000",
+    "usd": 0.85,
+    "usdMissing": 0
+   },
+   "2026-05": {
+    "events": 3,
+    "ops": 3,
+    "xlm": "557.4841809",
+    "usd": 121.23,
+    "usdMissing": 0
+   },
+   "2026-07": {
+    "events": 4,
+    "ops": 4,
+    "xlm": "8112.0009900",
+    "usd": 1478.97,
+    "usdMissing": 0
+   },
+   "2026-08": {
+    "events": 11,
+    "ops": 11,
+    "xlm": "7598.9988055",
+    "usd": 1253.98,
+    "usdMissing": 0
+   },
+   "2026-09": {
+    "events": 7,
+    "ops": 7,
+    "xlm": "4797.7921209",
+    "usd": 1034.88,
+    "usdMissing": 0
+   },
+   "2026-10": {
+    "events": 6,
+    "ops": 6,
+    "xlm": "60.0000000",
+    "usd": 12.01,
+    "usdMissing": 0
+   },
+   "2026-11": {
+    "events": 4,
+    "ops": 5,
+    "xlm": "7038.0000000",
+    "usd": 897.27,
+    "usdMissing": 0
+   },
+   "2026-12": {
+    "events": 2,
+    "ops": 2,
+    "xlm": "6503.0000000",
+    "usd": 803.17,
+    "usdMissing": 0
+   }
+  },
+  "unclassified": {
+   "events": 4,
+   "ops": 4,
+   "xlm": "10229.1000000",
+   "usd": 42.48,
+   "usdMissing": 1
+  }
+ },
+ "losses": [
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2025-11-18T08:04:36Z",
+   "funder": "GDNHPXSFIZQMJJFBAFWUWG3442AHGI3WEWUYRYXIGMJRHDUQOPHTKLDC",
+   "lookalike": "GDZHXBFYTDWEOAKT5RWLDI4QHVF3UHB6BNKLK6Y2QDLC6EUVP3YUNPSC",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GA4CNRLQ3UU3QPQPRESOADTMEYZ4UHR7QQ6GFAX4DZWL3YXHPHUI3EIA",
+   "amountXLM": "61010.4606165",
+   "xlmUsd": null,
+   "usd": null,
+   "match": {
+    "twin": "GDZHDOITT5W2S35LVJZRLUAUXLU7UEDEAN4R7O4VA5FFGKG7RHC4NPSC",
+    "pre": 4,
+    "suf": 4,
+    "tier": "STRONG"
+   },
+   "ops": [
+    {
+     "tx": "1ef6bb30da8baed62c12c2ddd1d89179dfc5e4121f2d387d15013859f2e4baec",
+     "op": "257278488174706689",
+     "at": "2025-11-18T08:04:36Z",
+     "type": "create_account",
+     "amount": "61010.4606165"
+    }
+   ],
+   "mergeTx": "1aebbfe9345a0d3e93f8ee775f53322737f1ba56335403f070f7f5f0a2e4fd52",
+   "mergeAt": "2025-11-18T14:21:49Z",
+   "mergeCredit": "61010.4606065",
+   "minutesToMerge": 377.2,
+   "evidence": {
+    "paidBefore": 4,
+    "paidAfter": 0,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "2854967870",
+    "scannedBefore": 20,
+    "scannedBeforeUntil": "2025-11-13T21:04:16Z",
+    "scannedAfter": 117,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2025-11-18T08:28:34Z",
+   "funder": "GDNHPXSFIZQMJJFBAFWUWG3442AHGI3WEWUYRYXIGMJRHDUQOPHTKLDC",
+   "lookalike": "GC5K2SZ65EZVDDKXTSP6PT5HLHDERFZIZ72XJN3XKBIQHXA7PE33II3P",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GA4CNRLQ3UU3QPQPRESOADTMEYZ4UHR7QQ6GFAX4DZWL3YXHPHUI3EIA",
+   "amountXLM": "30.0000000",
+   "xlmUsd": null,
+   "usd": null,
+   "match": {
+    "twin": "GC5KRB2X2CAWFTVPG6ZSACYCQT7RBXT4D624RJKPMJE6DCZE4TALII3P",
+    "pre": 4,
+    "suf": 4,
+    "tier": "STRONG"
+   },
+   "ops": [
+    {
+     "tx": "93fcfcdc057455fa4d9a3ba3ce2fe2c9d57cc7c39612c5b25def9ad9cff2492d",
+     "op": "257279574801928193",
+     "at": "2025-11-18T08:28:34Z",
+     "type": "create_account",
+     "amount": "30.0000000"
+    }
+   ],
+   "mergeTx": "0b51cb29fb73a43cb1cb9d39d7b5725b5209ed5a1846ccf10db3ee8033dedd79",
+   "mergeAt": "2025-11-18T12:55:21Z",
+   "mergeCredit": "29.9989800",
+   "minutesToMerge": 266.8,
+   "evidence": {
+    "paidBefore": 1,
+    "paidAfter": 0,
+    "dusted": true,
+    "hotWallet": false,
+    "hotReason": null,
+    "memo": null,
+    "scannedBefore": 22,
+    "scannedBeforeUntil": "2025-11-13T21:04:16Z",
+    "scannedAfter": 115,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-02-15T17:02:23Z",
+   "funder": "GDNHPXSFIZQMJJFBAFWUWG3442AHGI3WEWUYRYXIGMJRHDUQOPHTKLDC",
+   "lookalike": "GD47CJZDMIYL5UATZCFFZUZE5YRBWBZW7N5TZKMGT4EH4HXDQQMFTJGY",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GABBUVF4KUAHIV52BG2JMRE3C6QFICMU37XPUOFK5FM5EQKL4OYIQBAT",
+   "amountXLM": "800.0000000",
+   "xlmUsd": 0.17432330237123328,
+   "usd": 139.46,
+   "match": {
+    "twin": "GD47UOGD4DHRMU353MRK54HCEVL5GQVIOLSF2OVWTI3O7DYHUDNOTJGY",
+    "pre": 4,
+    "suf": 4,
+    "tier": "STRONG"
+   },
+   "ops": [
+    {
+     "tx": "6e0fe42e1e8b7f1ce59a6013f6965537c2fcdfe77319314bc6eed4bcadf7b712",
+     "op": "263051937833148417",
+     "at": "2026-02-15T17:02:23Z",
+     "type": "create_account",
+     "amount": "400.0000000"
+    },
+    {
+     "tx": "220c268462fdc0d89200e9e57a80935fd4be1f673f3ff5970bbff76e62a35af0",
+     "op": "263052217005793281",
+     "at": "2026-02-15T17:08:40Z",
+     "type": "payment",
+     "amount": "400.0000000"
+    }
+   ],
+   "mergeTx": "47784e94e269c3dcaa9978ef4f8f760ca9a0ef8ff6bc887fd306467daf3f23e6",
+   "mergeAt": "2026-02-15T17:09:23Z",
+   "mergeCredit": "799.9989800",
+   "minutesToMerge": 0.7,
+   "evidence": {
+    "paidBefore": 10,
+    "paidAfter": 19,
+    "dusted": true,
+    "hotWallet": false,
+    "hotReason": null,
+    "memo": null,
+    "scannedBefore": 109,
+    "scannedBeforeUntil": "2025-11-13T22:30:31Z",
+    "scannedAfter": 244,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": false,
+   "date": "2026-04-27T23:57:56Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GCDK5KAIWMSIZLLBQLREOLYTWQP3QZ5KT36U7XQ6GW4FYNYHFXSKBBWX",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GD6322FT4WFS3LQUHT3VAC5N2XJPPWZWZFBJJPQ7VX7MCTYEZ5ORYF2Y",
+   "amountXLM": "5.0000000",
+   "xlmUsd": 0.17088416919978736,
+   "usd": 0.85,
+   "match": {
+    "twin": "GCN53ZLABTZ63TMH7YAPA6ACQXYZ7UNQ5R5XUK6B7HS3NTTGKV2LBBWX",
+    "pre": 2,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "a1a00637e9ff822da295e78c870ba93f422c7b6806858e958f27ebe875ef07bc",
+     "op": "267651109072609281",
+     "at": "2026-04-27T23:57:56Z",
+     "type": "create_account",
+     "amount": "5.0000000"
+    }
+   ],
+   "mergeTx": "28570205c0ba03091118a1b6ee455dc6b925585b741383a664adb9d504f44a18",
+   "mergeAt": "2026-04-28T00:02:10Z",
+   "mergeCredit": "4.9999900",
+   "minutesToMerge": 4.2,
+   "evidence": {
+    "paidBefore": 33,
+    "paidAfter": 18,
+    "dusted": false,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "RWAESTATE",
+    "scannedBefore": 411,
+    "scannedBeforeUntil": "2025-11-14T22:49:21Z",
+    "scannedAfter": 261,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-05-01T16:07:36Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GCX6762USISGZIIILVV75NWT5PO5OPKSMMXDAFFGIW3J6JEMOYP2UBTD",
+   "lookalikeCreatedBy": "ring",
+   "sender": "GAG2F2WSAH2CQQU6KNMCDSR3IJQR3TKS475CAWLOVMAJ7PCBVAXKXB5T",
+   "amountXLM": "33.0000000",
+   "xlmUsd": 0.15845157377955815,
+   "usd": 5.23,
+   "match": {
+    "twin": "GCA7JLP62TO2QYLUJBYD5JC6MEUQTNUTMPV4LE52R2KWPAUZ6OXQUBTD",
+    "pre": 2,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "300dfbf687597ce43d7007d27c26fd0c59ffa18fe97ae5e81ece3120e22a8e14",
+     "op": "267886851237380097",
+     "at": "2026-05-01T16:07:36Z",
+     "type": "payment",
+     "amount": "33.0000000"
+    }
+   ],
+   "mergeTx": "7c5c0300aedc531c0adb8d618482943427f3a1d47831418a43cd3f4c93c1473b",
+   "mergeAt": "2026-05-01T16:12:42Z",
+   "mergeCredit": "34.4999800",
+   "minutesToMerge": 5.1,
+   "evidence": {
+    "paidBefore": 40,
+    "paidAfter": 42,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "THESSAR",
+    "scannedBefore": 732,
+    "scannedBeforeUntil": "2025-11-14T14:18:29Z",
+    "scannedAfter": 600,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "PROBABLE",
+   "strictConfirmed": null,
+   "date": "2026-05-11T11:15:15Z",
+   "funder": "GDNHPXSFIZQMJJFBAFWUWG3442AHGI3WEWUYRYXIGMJRHDUQOPHTKLDC",
+   "lookalike": "GAG2S6V5MZBD72E3Q2E23MZSXKAEXAIH3LQC4HEYQGNZ6VAALCA3XB35",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GDIEAV2LB7K7TTN3F67SR3YOZV4MBAP4W6NMOMPTV5JKFLFYBEACOPSX",
+   "amountXLM": "224.4841809",
+   "xlmUsd": 0.16951594314876894,
+   "usd": 38.05,
+   "match": {
+    "twin": "GAG2TQZMIZMZTFPQZ3ACCSAOMMFLF4ITR53Z4X2WTAI62Z3QSPQ5XB35",
+    "pre": 4,
+    "suf": 4,
+    "tier": "STRONG"
+   },
+   "ops": [
+    {
+     "tx": "a1e87952129b5f8ab239de05eea5c17fc9af3d6cd878290eb27e06b03e5a5acf",
+     "op": "268515720349032449",
+     "at": "2026-05-11T11:15:15Z",
+     "type": "create_account",
+     "amount": "224.4841809"
+    }
+   ],
+   "mergeTx": "a8a6a38e484152680d91f5866219a3119b83df2c7de9bd7799892936f39ad2e6",
+   "mergeAt": "2026-05-28T08:39:45Z",
+   "mergeCredit": "224.4841718",
+   "minutesToMerge": 24324.5,
+   "evidence": {
+    "paidBefore": 0,
+    "paidAfter": 0,
+    "dusted": false,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "",
+    "scannedBefore": 3000,
+    "scannedBeforeUntil": "2026-04-21T15:06:01Z",
+    "scannedAfter": 600,
+    "dustTargets": [
+     "GDV7ZOTCHE3NBXO4YUCWBQCVJF6YGWJJ2DMIKWITPGWQ7WL6DOIDUIRJ",
+     "GB7TBCJ2HFG2YJDYNHBKHCX6MVYA3OEKHGG4XWNLGGHYYOYOMUMNP367",
+     "GBIHZFBC5JADZDTDYHD6Y4WRIJ5TG6K2QDRP2N7PTS255TLXJC5GE2WU",
+     "GDSC6A7J5WBGVWJMD4LHNHFA4MQ5RVRQMF2DAJ3KWHYFOVM2EPFJ2NI2",
+     "GCDBX7GTQWJFTAJCJUGV4KXJZE6Q527YRLW75GYDJ2ODSVBOXCS4W7VS",
+     "GCOINSKIBDB7E4YUMZVEATT7JRIWLUPH6CBS63FYIZ4DWDXH3P6U6XIU",
+     "GDUST544JNATIO2VI3L7LXHVJFZXNYRWIKNMGRV2RZFZOOBE635SEI4C",
+     "GCTLX7SVFAN4CJ2D2NPV6IPS5YITG57JPRPWEHBHILNQYBAAZM2VOOP4"
+    ],
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-05-30T20:04:37Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GDA4CV23HVO7NSVCYW7IRL44P2NAKEECWSOTRS2XSV36PU56YJWOM7OH",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GBA3QTAUXQMVSBTESWHTQJNX6KACIK536OPBMNH5ZCDFL3IMLINJ2WPX",
+   "amountXLM": "300.0000000",
+   "xlmUsd": 0.25983153126394143,
+   "usd": 77.95,
+   "match": {
+    "twin": "GBLNGR4BO5FLFVFUPDWCISHSS5COKX4JZ3WQ23BCP3COTZAV7X27M7OH",
+    "pre": 1,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "2ea848f946a2ba63ec154b63b5f9a369a2904fa42933e5d924e4996a72b71bb8",
+     "op": "269759070431748097",
+     "at": "2026-05-30T20:04:37Z",
+     "type": "create_account",
+     "amount": "300.0000000"
+    }
+   ],
+   "mergeTx": "9df0fbefa8bbeae08691f1517caa1a5fb0e8603356518991f6bbec99a05f62cf",
+   "mergeAt": "2026-05-30T20:12:54Z",
+   "mergeCredit": "299.9999900",
+   "minutesToMerge": 8.3,
+   "evidence": {
+    "paidBefore": 17,
+    "paidAfter": 22,
+    "dusted": true,
+    "hotWallet": false,
+    "hotReason": null,
+    "memo": null,
+    "scannedBefore": 84,
+    "scannedBeforeUntil": "2025-11-15T06:26:54Z",
+    "scannedAfter": 120,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-07-03T16:39:49Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GCX6762USISGZIIILVV75NWT5PO5OPKSMMXDAFFGIW3J6JEMOYP2UBTD",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GDMPDX2X2ZTBQ6XLTUIHRHR23OSNZJQW2WZDAMHZ6FTJEK5IBZN65MEO",
+   "amountXLM": "5.0000000",
+   "xlmUsd": 0.198994969633687,
+   "usd": 0.99,
+   "match": {
+    "twin": "GCA7JLP62TO2QYLUJBYD5JC6MEUQTNUTMPV4LE52R2KWPAUZ6OXQUBTD",
+    "pre": 2,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "ff1fcdf15b0a382cc1a3d1cbe0154bdc121a39201786aca83980556ee6e5fc92",
+     "op": "271925005259620353",
+     "at": "2026-07-03T16:39:49Z",
+     "type": "create_account",
+     "amount": "5.0000000"
+    }
+   ],
+   "mergeTx": "ee9c4fcddb9ca6ebf6ea8ceb585751d03b800167ada785798985403065cdaee9",
+   "mergeAt": "2026-07-03T16:56:39Z",
+   "mergeCredit": "4.9999900",
+   "minutesToMerge": 16.8,
+   "evidence": {
+    "paidBefore": 30,
+    "paidAfter": 31,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "THRENOX",
+    "scannedBefore": 766,
+    "scannedBeforeUntil": "2025-11-14T16:36:48Z",
+    "scannedAfter": 600,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-07-09T09:01:12Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GAVGQ5LYMZMQFXENEW6EU6O4BDGV4SGFRIH3JX3DNTVAU4O62TQHJNL6",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GDODKV66TO7CZYNJZWC5PE7LRWAGYD56N2E45S7K54FQ6XHMT5QK23I4",
+   "amountXLM": "500.0000000",
+   "xlmUsd": 0.18112539616926127,
+   "usd": 90.56,
+   "match": {
+    "twin": "GABFQIK63R2NETJM7T673EAMZN4RJLLGP3OFUEJU5SZVTGWUKULZJNL6",
+    "pre": 2,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "cf3111129fcc1546a16c49c3861a23c97c1e4a1495f98a71ef97e706e8a456de",
+     "op": "272286924973019137",
+     "at": "2026-07-09T09:01:12Z",
+     "type": "create_account",
+     "amount": "500.0000000"
+    }
+   ],
+   "mergeTx": "2462d6dffa769e3f32bb5afdc0865f0d70ab05f3435c73c6a84e265e73d2bb53",
+   "mergeAt": "2026-07-09T09:31:34Z",
+   "mergeCredit": "499.9999900",
+   "minutesToMerge": 30.4,
+   "evidence": {
+    "paidBefore": 1,
+    "paidAfter": 2,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "396641641",
+    "scannedBefore": 78,
+    "scannedBeforeUntil": "2025-11-15T05:55:51Z",
+    "scannedAfter": 2,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-07-20T16:05:29Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GBHGFHSXUOCOM237THEGYXJWKBO3D5QMHS6CTGNSVA5P772UCV3IJIWU",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GBXAUHPZLW2KVPAF3JSTG3HWIOFKF3QPW22T4LDG6UXC26O6JOF5BVRE",
+   "amountXLM": "200.0000000",
+   "xlmUsd": 0.18800830598287585,
+   "usd": 37.6,
+   "match": {
+    "twin": "GBOVZNBRN3GZJTVFEDFPZMASDGQJFPL4VNFCQNVSFOUX25MG2B2FJIWU",
+    "pre": 2,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "d8dd25347e0990837c8ecfad0cba5cb2a92893c465a49f2b3de480987b620b56",
+     "op": "273017314226921473",
+     "at": "2026-07-20T16:05:29Z",
+     "type": "create_account",
+     "amount": "200.0000000"
+    }
+   ],
+   "mergeTx": "382d838e260e0137321ae1308b0d4d8424efff94dc593f78b60cb230e73c1e0e",
+   "mergeAt": "2026-07-20T16:36:31Z",
+   "mergeCredit": "199.9999900",
+   "minutesToMerge": 31,
+   "evidence": {
+    "paidBefore": 5,
+    "paidAfter": 1,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "1910405731",
+    "scannedBefore": 87,
+    "scannedBeforeUntil": "2025-11-15T02:49:35Z",
+    "scannedAfter": 1,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-07-24T10:03:21Z",
+   "funder": "GCWB3T4MQEGXN6SYLRS35IRQSBA7P5GKYVGXNAJQXM6WIRVIIY6SXDJL",
+   "lookalike": "GA4WDZ372TKNYLBW6T5Q35AZGDX2WYFNWMEBPCDHRXDVVSMJ7GTGUICZ",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GAAUYMAYU6KL235NUBGKP3XFO2Z55BTBAFVKSWZ2EWZGA7EAMHDRLHZL",
+   "amountXLM": "7407.0009900",
+   "xlmUsd": 0.18223636062066378,
+   "usd": 1349.82,
+   "match": {
+    "twin": "GA4WEW6BMM5COWA6DIJWACWVUW2HUTDWOR5362UESZKJ7PTDUFHUUICZ",
+    "pre": 4,
+    "suf": 4,
+    "tier": "STRONG"
+   },
+   "ops": [
+    {
+     "tx": "8ea016648c29957777319df4442d2448bf7cbc91abe9c953660f003956be5ae0",
+     "op": "273264566904045569",
+     "at": "2026-07-24T10:03:21Z",
+     "type": "create_account",
+     "amount": "7407.0009900"
+    }
+   ],
+   "mergeTx": "154ba6735c5b0b1af9c2867abbc37c4e38761ff1e9048cd1b1143180ff495bb6",
+   "mergeAt": "2026-07-24T11:05:35Z",
+   "mergeCredit": "7407.0009800",
+   "minutesToMerge": 62.2,
+   "evidence": {
+    "paidBefore": 4,
+    "paidAfter": 10,
+    "dusted": true,
+    "hotWallet": false,
+    "hotReason": null,
+    "memo": null,
+    "scannedBefore": 11,
+    "scannedBeforeUntil": "2026-02-18T10:54:08Z",
+    "scannedAfter": 41,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-08-07T01:24:50Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GC2JR5TKWYODJNCXOEACM35XTGGG4BZ7QHHS3ZIU5LXMHA2ACCNGEUIA",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GCUHBDEHTDCB5DGEYUTAWLC6NFITUYZ5QP2ZIE3KREXIU5WTXDKIF5DL",
+   "amountXLM": "1.0000000",
+   "xlmUsd": 0.16123105576448285,
+   "usd": 0.16,
+   "match": {
+    "twin": "GA4QZRNOYTK5AEXPUQWEW7T4B5YQAA7ENTS6JLHLOZA677TPSAKPEUIA",
+    "pre": 1,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "23d2baac0ebf7b27ecc7393464dc43528c36f6515e502065416db11a500def7f",
+     "op": "274165483539136513",
+     "at": "2026-08-07T01:24:50Z",
+     "type": "create_account",
+     "amount": "1.0000000"
+    }
+   ],
+   "mergeTx": "5af7180ecfa80039a1d0bc74ded630b8bfbafba897b8898af19109234909c06a",
+   "mergeAt": "2026-08-16T12:53:51Z",
+   "mergeCredit": "2.0009900",
+   "minutesToMerge": 13649,
+   "evidence": {
+    "paidBefore": 2,
+    "paidAfter": 1,
+    "dusted": true,
+    "hotWallet": false,
+    "hotReason": null,
+    "memo": null,
+    "scannedBefore": 5,
+    "scannedBeforeUntil": "2026-07-03T21:32:17Z",
+    "scannedAfter": 50,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "PROBABLE",
+   "strictConfirmed": null,
+   "date": "2026-08-09T00:18:37Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GC3AK2VMSNWEKY3KVG6G3ZYAUCDJOKB25KL7R6JKE4QCYD3SPLRAQVVJ",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GANZM2JP5ZFHI2UZCFTK5OAPLJJVEWRKCLGJD5RTAI7WRTHX6OB6O6CC",
+   "amountXLM": "3313.9878043",
+   "xlmUsd": 0.16440669052555337,
+   "usd": 544.84,
+   "match": {
+    "twin": "GAIPNXCVSUND6SVH5OUDP5DB2ICLT2EXRDVTHYWXSM2TGMAMEHX2QVVJ",
+    "pre": 1,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "bc9823d04b9f1453e5beda243a4883ec16ee1bda404a4f0f029752f44233c458",
+     "op": "274294835068825601",
+     "at": "2026-08-09T00:18:37Z",
+     "type": "create_account",
+     "amount": "3313.9878043"
+    }
+   ],
+   "mergeTx": "970d2c99a3e6a56b8bd1339bde5e5c15152c4dda739260b677c312180da11e2c",
+   "mergeAt": "2026-08-09T00:43:07Z",
+   "mergeCredit": "6112.0243026",
+   "minutesToMerge": 24.5,
+   "evidence": {
+    "paidBefore": 0,
+    "paidAfter": 0,
+    "dusted": false,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "First Half",
+    "scannedBefore": 3000,
+    "scannedBeforeUntil": "2026-07-24T23:12:05Z",
+    "scannedAfter": 600,
+    "dustTargets": [
+     "GAHZDBODWCINURAX2Y2H3NIAK3UYD2UKTRKW5NGJ5TCIPPVYNLWZNSBB"
+    ],
+    "reason": null
+   }
+  },
+  {
+   "label": "PROBABLE",
+   "strictConfirmed": null,
+   "date": "2026-08-09T00:20:46Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GC3AK2VMSNWEKY3KVG6G3ZYAUCDJOKB25KL7R6JKE4QCYD3SPLRAQVVJ",
+   "lookalikeCreatedBy": "other",
+   "sender": "GDUQXQAR4ECNAYCTGZAS4TH4KJJIZDLXPR5V2YYRFRGGQ3LTXBFTBVW6",
+   "amountXLM": "2798.0365083",
+   "xlmUsd": 0.16440669052555337,
+   "usd": 460.02,
+   "match": {
+    "twin": "GAIPNXCVSUND6SVH5OUDP5DB2ICLT2EXRDVTHYWXSM2TGMAMEHX2QVVJ",
+    "pre": 1,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "d0927ce0a6bf5d541c1319f7947e71705d202193612222b93490f3e100206814",
+     "op": "274294933853655041",
+     "at": "2026-08-09T00:20:46Z",
+     "type": "payment",
+     "amount": "2798.0365083"
+    }
+   ],
+   "mergeTx": "970d2c99a3e6a56b8bd1339bde5e5c15152c4dda739260b677c312180da11e2c",
+   "mergeAt": "2026-08-09T00:43:07Z",
+   "mergeCredit": "6112.0243026",
+   "minutesToMerge": 22.4,
+   "evidence": {
+    "paidBefore": 0,
+    "paidAfter": 0,
+    "dusted": false,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "Second Half",
+    "scannedBefore": 3000,
+    "scannedBeforeUntil": "2026-07-25T18:58:16Z",
+    "scannedAfter": 600,
+    "dustTargets": [
+     "GAHZDBODWCINURAX2Y2H3NIAK3UYD2UKTRKW5NGJ5TCIPPVYNLWZNSBB"
+    ],
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": false,
+   "date": "2026-08-09T23:00:12Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GCX6762USISGZIIILVV75NWT5PO5OPKSMMXDAFFGIW3J6JEMOYP2UBTD",
+   "lookalikeCreatedBy": "ring",
+   "sender": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+   "amountXLM": "5.0000000",
+   "xlmUsd": 0.16440669052555337,
+   "usd": 0.82,
+   "match": {
+    "twin": "GCA7JLP62TO2QYLUJBYD5JC6MEUQTNUTMPV4LE52R2KWPAUZ6OXQUBTD",
+    "pre": 2,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "8a241839ecd259b293191b457d974af4500177d6a8ded1c16cc6d92c5e7e8a32",
+     "op": "274357455692693505",
+     "at": "2026-08-09T23:00:12Z",
+     "type": "payment",
+     "amount": "5.0000000"
+    }
+   ],
+   "mergeTx": "ae346f35fb5e000d3db8d417b45110816175c018a5cfb2d5a3fc5cc127291cf2",
+   "mergeAt": "2026-08-09T23:23:41Z",
+   "mergeCredit": "6.0099800",
+   "minutesToMerge": 23.5,
+   "evidence": {
+    "paidBefore": 4,
+    "paidAfter": 26,
+    "dusted": false,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "VORDEX",
+    "scannedBefore": 63,
+    "scannedBeforeUntil": "2026-07-24T02:18:53Z",
+    "scannedAfter": 326,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": false,
+   "date": "2026-08-10T02:53:28Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GCNRUU2JZ5WRXKPKZ3N6BXMVTWHTJ6LGA5U4NKFNR3RMZE74DX6ZU5RY",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GB2NZJDBKDOGGXE46C2VGJGBTBUXHMKBXP7THGLRU3UT4CVOU6NKX6MJ",
+   "amountXLM": "3.0000000",
+   "xlmUsd": 0.16235929009577824,
+   "usd": 0.49,
+   "match": {
+    "twin": "GDQT375JIAXHG6XYY7UBBAAOIDOOJQ2JGLIYQXJVF2XKWNI353ONU5RY",
+    "pre": 1,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "d900b56590e7914f9921e87090ee8d542788d7f56bc9cfc00ef408d2a18796d3",
+     "op": "274368163045773313",
+     "at": "2026-08-10T02:53:28Z",
+     "type": "create_account",
+     "amount": "3.0000000"
+    }
+   ],
+   "mergeTx": "566dd00c99a714cd7c8e93e5b684f87e2a2c4e3635f128344eaa91faad8fc003",
+   "mergeAt": "2026-08-10T03:35:28Z",
+   "mergeCredit": "2.9999900",
+   "minutesToMerge": 42,
+   "evidence": {
+    "paidBefore": 69,
+    "paidAfter": 33,
+    "dusted": false,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "LEDGER777",
+    "scannedBefore": 792,
+    "scannedBeforeUntil": "2025-11-14T22:23:37Z",
+    "scannedAfter": 344,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": false,
+   "date": "2026-08-11T22:34:39Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GATR4TNTITLGBN6NYKHBEO3NHOYREC7JOAFQIYJLH73V7S55O7SA3D7K",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+   "amountXLM": "5.0000000",
+   "xlmUsd": 0.16132729916259084,
+   "usd": 0.81,
+   "match": {
+    "twin": "GAEJNNXAYFWSHTQOWCWCKCFCGILAMZMRLVFPRUQIIBUDWFRRXL3A3D7K",
+    "pre": 2,
+    "suf": 5,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "7081d2dc5b6ef02fc171b0b559283f67cdac23873f1aebe3d4a38b034aafaa6a",
+     "op": "274488400655265793",
+     "at": "2026-08-11T22:34:39Z",
+     "type": "create_account",
+     "amount": "5.0000000"
+    }
+   ],
+   "mergeTx": "2a7d9fe99963b9d6a30e2b387aa10248f8200cde8f4dd14a7eeca461dbbfcd88",
+   "mergeAt": "2026-08-11T23:19:39Z",
+   "mergeCredit": "4.9999900",
+   "minutesToMerge": 45,
+   "evidence": {
+    "paidBefore": 2,
+    "paidAfter": 7,
+    "dusted": false,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "MEASUREMENT",
+    "scannedBefore": 68,
+    "scannedBeforeUntil": "2026-07-24T02:18:53Z",
+    "scannedAfter": 324,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-08-12T18:22:31Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GAAPNETRUSBZGHKYM77DRRZD4ODCC5FSMYVGT5OCE5IVTERW6CDZ2Q7F",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GCJYFZBG2CSNAVEP7YAENONORXIN66UY35PR7KNQD7KCE2Y7OJBUK22K",
+   "amountXLM": "1253.2192068",
+   "xlmUsd": 0.1619339640008156,
+   "usd": 202.94,
+   "match": {
+    "twin": "GDQ5LZIE57IUFMFVQUSDHJLAW4VP7QCN22GLSZTKEUVVH6DJLVFU2Q7F",
+    "pre": 1,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "47e2a5b4815cc0261ea6d48703bd2e076dc63b73fc179633f547992e2cc0276f",
+     "op": "274542938149965825",
+     "at": "2026-08-12T18:22:31Z",
+     "type": "create_account",
+     "amount": "1253.2192068"
+    }
+   ],
+   "mergeTx": "f5f8c20a18107c1af140e1b39f157ae95ed9b547dc657fcc32988db41a1e910a",
+   "mergeAt": "2026-08-12T19:08:25Z",
+   "mergeCredit": "1253.2191968",
+   "minutesToMerge": 45.9,
+   "evidence": {
+    "paidBefore": 1,
+    "paidAfter": 1,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "3645774424",
+    "scannedBefore": 6,
+    "scannedBeforeUntil": "2026-07-01T21:48:37Z",
+    "scannedAfter": 1,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-08-22T09:41:33Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GBTOV32BBCH3W4TQR3JJ7FMITLT77XB73QMN5UFZXEIVR3CAU4IZX5NT",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GAQF7FF7I6O7KT47XJTINYTXLFKLOH4G7OSVNUXVYHNWV5Y4N5GRLBOP",
+   "amountXLM": "100.0000000",
+   "xlmUsd": 0.20181319711037435,
+   "usd": 20.18,
+   "match": {
+    "twin": "GBCUHRFJRYFVM3PB5OLPWKRUPYY7LMW3X7GDNVWA3RCGOMGXLHBPX5NT",
+    "pre": 2,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "d5f3788bd02a0bd1e2071d1994d0d0c944a2b7378a131e8f288819dde4ee2b08",
+     "op": "275179542497681409",
+     "at": "2026-08-22T09:41:33Z",
+     "type": "create_account",
+     "amount": "100.0000000"
+    }
+   ],
+   "mergeTx": "80f335c1460239a8a86571245a6fe8e761bcc8427b7fb0b27dcb1441db445f7e",
+   "mergeAt": "2026-08-22T09:41:55Z",
+   "mergeCredit": "99.9999900",
+   "minutesToMerge": 0.4,
+   "evidence": {
+    "paidBefore": 2,
+    "paidAfter": 8,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "T3",
+    "scannedBefore": 86,
+    "scannedBeforeUntil": "2025-11-14T21:59:16Z",
+    "scannedAfter": 70,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-08-22T12:32:28Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GBTOV32BBCH3W4TQR3JJ7FMITLT77XB73QMN5UFZXEIVR3CAU4IZX5NT",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GAQF7FF7I6O7KT47XJTINYTXLFKLOH4G7OSVNUXVYHNWV5Y4N5GRLBOP",
+   "amountXLM": "100.0000000",
+   "xlmUsd": 0.20181319711037435,
+   "usd": 20.18,
+   "match": {
+    "twin": "GBCUHRFJRYFVM3PB5OLPWKRUPYY7LMW3X7GDNVWA3RCGOMGXLHBPX5NT",
+    "pre": 2,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "07a1943bcff14acddb277eb25319a22dae650e34bb0fe0d690e704a405e34215",
+     "op": "275187329273196545",
+     "at": "2026-08-22T12:32:28Z",
+     "type": "create_account",
+     "amount": "100.0000000"
+    }
+   ],
+   "mergeTx": "42fe7bf1427d05f9f66ef9e93f006cb7ac13c8e2856bd6883ced4ac613bfe358",
+   "mergeAt": "2026-08-22T12:35:47Z",
+   "mergeCredit": "99.9999900",
+   "minutesToMerge": 3.3,
+   "evidence": {
+    "paidBefore": 2,
+    "paidAfter": 8,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "T4",
+    "scannedBefore": 87,
+    "scannedBeforeUntil": "2025-11-14T21:59:16Z",
+    "scannedAfter": 69,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-08-29T16:51:10Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GCG6J7HBBI4JGDHLFGTGYTZ2U422TCKJTJA37Y7KUFPUV2GOLEY7HHH5",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GCDUISWYLJZCLZAYKETZKKAGZDNJPWV7J2BJJW5RKTEUAS4EGKC4HTB6",
+   "amountXLM": "15.5543187",
+   "xlmUsd": 0.17950824846036317,
+   "usd": 2.79,
+   "match": {
+    "twin": "GAWMC6B2BFGF52WZZB7KJ6CFG2ATXL7YXXSUJAHYG33NBPFY6UD3HHH5",
+    "pre": 1,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "f32b18d25f928e9604bf4c247752fa8e373fae10de86b64aa575473f93e80526",
+     "op": "275656855098286081",
+     "at": "2026-08-29T16:51:10Z",
+     "type": "create_account",
+     "amount": "15.5543187"
+    }
+   ],
+   "mergeTx": "639367bdb2dd5886a8338b85297346492cd48d67183f783dc17e9014e22dbf84",
+   "mergeAt": "2026-08-29T17:08:43Z",
+   "mergeCredit": "15.5543087",
+   "minutesToMerge": 17.6,
+   "evidence": {
+    "paidBefore": 1,
+    "paidAfter": 0,
+    "dusted": true,
+    "hotWallet": false,
+    "hotReason": null,
+    "memo": null,
+    "scannedBefore": 5,
+    "scannedBeforeUntil": "2026-07-21T20:50:12Z",
+    "scannedAfter": 2,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-08-29T22:18:45Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GCG6J7HBBI4JGDHLFGTGYTZ2U422TCKJTJA37Y7KUFPUV2GOLEY7HHH5",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GCDUISWYLJZCLZAYKETZKKAGZDNJPWV7J2BJJW5RKTEUAS4EGKC4HTB6",
+   "amountXLM": "4.2009674",
+   "xlmUsd": 0.17950824846036317,
+   "usd": 0.75,
+   "match": {
+    "twin": "GAWMC6B2BFGF52WZZB7KJ6CFG2ATXL7YXXSUJAHYG33NBPFY6UD3HHH5",
+    "pre": 1,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "ad8f190b010c2acfddc0a68cf21cb777045e70dd90fd7b6b36862c61314d5503",
+     "op": "275671625490690049",
+     "at": "2026-08-29T22:18:45Z",
+     "type": "create_account",
+     "amount": "4.2009674"
+    }
+   ],
+   "mergeTx": "7eae6a5dc006f932ea324ee1cafb48ac4c69ce11bc3cae31fbb24c1bcff2607d",
+   "mergeAt": "2026-08-29T22:23:45Z",
+   "mergeCredit": "4.2009574",
+   "minutesToMerge": 5,
+   "evidence": {
+    "paidBefore": 1,
+    "paidAfter": 0,
+    "dusted": true,
+    "hotWallet": false,
+    "hotReason": null,
+    "memo": null,
+    "scannedBefore": 7,
+    "scannedBeforeUntil": "2026-07-21T20:50:12Z",
+    "scannedAfter": 0,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-09-14T18:29:26Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GAVGQ5LYMZMQFXENEW6EU6O4BDGV4SGFRIH3JX3DNTVAU4O62TQHJNL6",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GDLAWW3QC5GX222WTTD7JHBJ4KRQ4WKEA63EBGZLI3OSM3Y75GOYDRXW",
+   "amountXLM": "11.0000000",
+   "xlmUsd": 0.17723295859902144,
+   "usd": 1.95,
+   "match": {
+    "twin": "GABFQIK63R2NETJM7T673EAMZN4RJLLGP3OFUEJU5SZVTGWUKULZJNL6",
+    "pre": 2,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "4412ec2d33d3cf7fd98fc5a4a41ca8d9dc2b6a58ba9324d112d67769d84f641e",
+     "op": "276718377740443649",
+     "at": "2026-09-14T18:29:26Z",
+     "type": "create_account",
+     "amount": "11.0000000"
+    }
+   ],
+   "mergeTx": "6cfe5504eeb5ddc76670e4c042baa7a55cfbd8daa5b27d4a6775e55eaad2ee4c",
+   "mergeAt": "2026-09-14T19:07:02Z",
+   "mergeCredit": "10.9999900",
+   "minutesToMerge": 37.6,
+   "evidence": {
+    "paidBefore": 2,
+    "paidAfter": 0,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "364024708",
+    "scannedBefore": 80,
+    "scannedBeforeUntil": "2025-11-15T03:44:18Z",
+    "scannedAfter": 48,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-09-17T22:44:58Z",
+   "funder": "GCWB3T4MQEGXN6SYLRS35IRQSBA7P5GKYVGXNAJQXM6WIRVIIY6SXDJL",
+   "lookalike": "GCUBMATLYIKACRUC34B3XWPS3NVSXTOFDFJOBPLZDLMLJAUXM7JPNJFR",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GBWUNNX7CYL6OVHMMRZJUKXLUPKYALSZAXNTN6JX3AWNVUS4UZQZ5BCG",
+   "amountXLM": "100.0000000",
+   "xlmUsd": 0.1837356247700725,
+   "usd": 18.37,
+   "match": {
+    "twin": "GCUB36LCQ7NOUF3UITJVYBPMTLKZ36LA62HK2MXNRYTOM354WU6BNJFR",
+    "pre": 4,
+    "suf": 4,
+    "tier": "STRONG"
+   },
+   "ops": [
+    {
+     "tx": "6c44569ed0f676f94e659c4c8030eeac882832a1c978d338ba53af5da34d662a",
+     "op": "276938907130597377",
+     "at": "2026-09-17T22:44:58Z",
+     "type": "create_account",
+     "amount": "100.0000000"
+    }
+   ],
+   "mergeTx": "bc90e2a86d261c7ce83f33162253ee6f26f3a8ba88e99e6a91051d4103f8e809",
+   "mergeAt": "2026-09-18T00:32:48Z",
+   "mergeCredit": "99.9989800",
+   "minutesToMerge": 107.8,
+   "evidence": {
+    "paidBefore": 2,
+    "paidAfter": 0,
+    "dusted": true,
+    "hotWallet": false,
+    "hotReason": null,
+    "memo": null,
+    "scannedBefore": 39,
+    "scannedBeforeUntil": "2026-09-15T09:34:46Z",
+    "scannedAfter": 29,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-09-19T21:01:43Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GCUNW5Y6SMGRPQA34PTVYXCJT2ZCKASVGZLWQ37CTJ5CFVMQUTVIOPFN",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GD7IORY2ZJF7HT7PF54EL2M5HGSABK3FC6FJQFIJDFZJAVEEZXOFJTV6",
+   "amountXLM": "800.0000000",
+   "xlmUsd": 0.19309802450059962,
+   "usd": 154.48,
+   "match": {
+    "twin": "GCURF72NV4L4PKEJIOEOACJUONARF45I4TTGRHLU7WPAVZWNYNMMOPFN",
+    "pre": 3,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "53898d0099511eac134dff8afcb02e7c5af9ca3998822f1d363beada53a838dd",
+     "op": "277082019736264705",
+     "at": "2026-09-19T21:01:43Z",
+     "type": "create_account",
+     "amount": "800.0000000"
+    }
+   ],
+   "mergeTx": "d0f1f6fa93b0324d66858154e5fcd310a16db8acf2206f96b2d502f579077f66",
+   "mergeAt": "2026-09-19T21:16:43Z",
+   "mergeCredit": "799.9999900",
+   "minutesToMerge": 15,
+   "evidence": {
+    "paidBefore": 4,
+    "paidAfter": 1,
+    "dusted": true,
+    "hotWallet": false,
+    "hotReason": null,
+    "memo": null,
+    "scannedBefore": 817,
+    "scannedBeforeUntil": "2025-11-14T22:18:09Z",
+    "scannedAfter": 130,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-09-25T06:36:54Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GABNTBJI3CAECLVUF7KEQ5QCZ42QGPK6HD4VXWXWHXUX7M2TD3NBF4SL",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GDVWC2IVVTH67F2NLZZKFM6TILGGSITK7GIJWZW7GZ3ADG555U7LHUDM",
+   "amountXLM": "781.7921209",
+   "xlmUsd": 0.217434566669741,
+   "usd": 169.99,
+   "match": {
+    "twin": "GABRNO3RCFT5VS3JZ5K6A5PBVI47BKKNO6SH3XFQQHIPCW5AWIU3F4SL",
+    "pre": 3,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "01da7117b3cda1e6c26dc911efc71258cc0ccbc97ae99e1180d9383966dec5d4",
+     "op": "277482748774920193",
+     "at": "2026-09-25T06:36:54Z",
+     "type": "create_account",
+     "amount": "781.7921209"
+    }
+   ],
+   "mergeTx": "22f5f8c6b80cdcbb4952419050beb5bae84a7850b289f7a78caafb60be8264c6",
+   "mergeAt": "2026-09-25T07:13:29Z",
+   "mergeCredit": "781.7921109",
+   "minutesToMerge": 36.6,
+   "evidence": {
+    "paidBefore": 1,
+    "paidAfter": 4,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "6380793196952811",
+    "scannedBefore": 94,
+    "scannedBeforeUntil": "2025-11-14T22:39:20Z",
+    "scannedAfter": 43,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "PROBABLE",
+   "strictConfirmed": null,
+   "date": "2026-09-27T14:30:41Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GBPWIDLMS23U4CWRZDMR2Q27Y5RXVOZPT73DTWKMHHGSRFEQT5WXY4TF",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GD55HXSJNWWFB7AFY55ZQYT62V5PXHDNSRUBZAXKG7A2C6Y4ENGP26VZ",
+   "amountXLM": "100.0000000",
+   "xlmUsd": 0.21646512885499122,
+   "usd": 21.65,
+   "match": {
+    "twin": "GBPNKXOQYUATOT2PSKR7QJS4Q7EOQAMSIO6RJCUOE4KWOFJ634FEY4TF",
+    "pre": 3,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "21957a4d08623afce4bdbc3433f7f8bf07e42f5a50c5f562aef980a98d92bd7a",
+     "op": "277655599734018049",
+     "at": "2026-09-27T14:30:41Z",
+     "type": "create_account",
+     "amount": "100.0000000"
+    }
+   ],
+   "mergeTx": "6b5e1230b2f2a6b3e54d3feafda4b8688a6f6cb33fce49e855c3a9ca9d26681a",
+   "mergeAt": "2026-09-27T14:47:26Z",
+   "mergeCredit": "99.9999900",
+   "minutesToMerge": 16.8,
+   "evidence": {
+    "paidBefore": 0,
+    "paidAfter": 0,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "thanks",
+    "scannedBefore": 3000,
+    "scannedBeforeUntil": "2026-06-22T11:27:23Z",
+    "scannedAfter": 600,
+    "dustTargets": [
+     "GB7MZAW7FEUBQ7526Y5ABI6Z5BNXQGUFUOK2PQVRWLOM4TI7TBHCMABU",
+     "GAHGENKG2OHVEVOY5QEFMS7ODDREVSZ6JO4KHCXVYNU32UVAZN5RWC5L"
+    ],
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": false,
+   "date": "2026-09-30T01:28:17Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GAEFBGMSW5E5373HKB63MW3RP6DSRT567FNVIRXVHZRA7O4V4KV43D7K",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GDIBGKRVDLT77SXGEM2LVJFRMQOTKBNIXH3VSJO76LLVDDRBHTRRL5HE",
+   "amountXLM": "5.0000000",
+   "xlmUsd": 0.22244186807532176,
+   "usd": 1.11,
+   "match": {
+    "twin": "GAEJNNXAYFWSHTQOWCWCKCFCGILAMZMRLVFPRUQIIBUDWFRRXL3A3D7K",
+    "pre": 3,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "30ff8294f1867b720ed5f5e9cb5711a80316be5264b4d50f42df3a2b5cae1b31",
+     "op": "277837925390319617",
+     "at": "2026-09-30T01:28:17Z",
+     "type": "create_account",
+     "amount": "5.0000000"
+    }
+   ],
+   "mergeTx": "ab71d1193457ba700f06e29021980f2d32fdb3c305b4fb21273b8c1b1ca72a0b",
+   "mergeAt": "2026-09-30T01:56:37Z",
+   "mergeCredit": "4.9999900",
+   "minutesToMerge": 28.3,
+   "evidence": {
+    "paidBefore": 5,
+    "paidAfter": 4,
+    "dusted": false,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "ANOMALY",
+    "scannedBefore": 208,
+    "scannedBeforeUntil": "2026-07-24T02:18:53Z",
+    "scannedAfter": 184,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": false,
+   "date": "2026-09-30T16:15:42Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GAEFBGMSW5E5373HKB63MW3RP6DSRT567FNVIRXVHZRA7O4V4KV43D7K",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GAGERDII35UYIVGISZ7QZIWOFAW4KKHF2GQFKTA2TRLCOBLSY4IDOUYO",
+   "amountXLM": "3000.0000000",
+   "xlmUsd": 0.22244186807532176,
+   "usd": 667.33,
+   "match": {
+    "twin": "GAEJNNXAYFWSHTQOWCWCKCFCGILAMZMRLVFPRUQIIBUDWFRRXL3A3D7K",
+    "pre": 3,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "e3b033a1ce99e84a1f0182fff370cce9d39301b17308bdcd8e7d133f566d6c8c",
+     "op": "277883662497492993",
+     "at": "2026-09-30T16:15:42Z",
+     "type": "create_account",
+     "amount": "3000.0000000"
+    }
+   ],
+   "mergeTx": "2a82e5788c34a6e2263f5d12bce60e4ea0161abe1bb27c35bc924d6587b9e992",
+   "mergeAt": "2026-09-30T16:32:32Z",
+   "mergeCredit": "2999.9999900",
+   "minutesToMerge": 16.8,
+   "evidence": {
+    "paidBefore": 31,
+    "paidAfter": 6,
+    "dusted": false,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "ANOMALY",
+    "scannedBefore": 1638,
+    "scannedBeforeUntil": "2025-11-14T16:36:25Z",
+    "scannedAfter": 458,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-10-03T03:48:42Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GABZ5OL4EMWTNXI6H6KAKBL464NRZY4LJWL2XMOA3POSGUCUIXI4CDRH",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GDJT5QEMYWDCIIW4AOGBB5LMDGEX5MSURRSJOYZZI3PV7EWHRIVMPLYR",
+   "amountXLM": "4.0000000",
+   "xlmUsd": 0.2154148602527381,
+   "usd": 0.86,
+   "match": {
+    "twin": "GABW4NGFOLUK7DB4UCRLZATFWLQQNPLQU6TDP5PHYG632WW3JHB4CDRH",
+    "pre": 3,
+    "suf": 5,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "d33f27307ca0eca4b0f4bb63e9481fddb46d7af1d82c51dea3f0ac8628f0b49a",
+     "op": "278067813515128833",
+     "at": "2026-10-03T03:48:42Z",
+     "type": "create_account",
+     "amount": "4.0000000"
+    }
+   ],
+   "mergeTx": "00b2143aceac17c63f242981beb275f639957b7ad585c8c2d9e5c3ad233e13e5",
+   "mergeAt": "2026-10-03T03:49:27Z",
+   "mergeCredit": "3.9999799",
+   "minutesToMerge": 0.8,
+   "evidence": {
+    "paidBefore": 59,
+    "paidAfter": 15,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "BROADRIDGE",
+    "scannedBefore": 860,
+    "scannedBeforeUntil": "2025-11-17T16:47:51Z",
+    "scannedAfter": 485,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-10-05T17:59:37Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GCADNDQTI5DJI34SOFPE6AZZBPO2YCITB7RDOE73R6WOYMCMYZPMUBTD",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GDMPDX2X2ZTBQ6XLTUIHRHR23OSNZJQW2WZDAMHZ6FTJEK5IBZN65MEO",
+   "amountXLM": "5.0000000",
+   "xlmUsd": 0.22393667860387395,
+   "usd": 1.12,
+   "match": {
+    "twin": "GCA7JLP62TO2QYLUJBYD5JC6MEUQTNUTMPV4LE52R2KWPAUZ6OXQUBTD",
+    "pre": 3,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "005a8eefe56cf5da9ba7d7c30dbf6379ae6f2b1e60a65a79fed5e80261e0e56d",
+     "op": "278260103495307265",
+     "at": "2026-10-05T17:59:37Z",
+     "type": "create_account",
+     "amount": "5.0000000"
+    }
+   ],
+   "mergeTx": "4adeb7e60c84fb2758527e7d29be2f773bd5e6373856733180c8e4c842c8a24e",
+   "mergeAt": "2026-10-05T18:04:02Z",
+   "mergeCredit": "4.9999799",
+   "minutesToMerge": 4.4,
+   "evidence": {
+    "paidBefore": 52,
+    "paidAfter": 16,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "VOLNEX",
+    "scannedBefore": 1093,
+    "scannedBeforeUntil": "2025-11-14T16:36:48Z",
+    "scannedAfter": 419,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-10-05T18:01:57Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GCNVJVA3KB5ZE5WBPOGIVV4LNIGFT4DTLUGWINIA6446GSVL5HRWBBWX",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GDMPDX2X2ZTBQ6XLTUIHRHR23OSNZJQW2WZDAMHZ6FTJEK5IBZN65MEO",
+   "amountXLM": "10.0000000",
+   "xlmUsd": 0.22393667860387395,
+   "usd": 2.24,
+   "match": {
+    "twin": "GCN53ZLABTZ63TMH7YAPA6ACQXYZ7UNQ5R5XUK6B7HS3NTTGKV2LBBWX",
+    "pre": 3,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "22d45c3ebace442084761c4aeecd2a4deafab6dac12aeee55abeee4cd88f2fd2",
+     "op": "278260223754674177",
+     "at": "2026-10-05T18:01:57Z",
+     "type": "create_account",
+     "amount": "10.0000000"
+    }
+   ],
+   "mergeTx": "00a516a666334817c5c72eef88cf0dc77d15177a4f3a7f7d2d84a6c5a8b5d507",
+   "mergeAt": "2026-10-05T18:03:22Z",
+   "mergeCredit": "9.9999799",
+   "minutesToMerge": 1.4,
+   "evidence": {
+    "paidBefore": 41,
+    "paidAfter": 14,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "SOPHIA",
+    "scannedBefore": 1094,
+    "scannedBeforeUntil": "2025-11-14T16:36:48Z",
+    "scannedAfter": 418,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-10-07T05:54:52Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GAEFBGMSW5E5373HKB63MW3RP6DSRT567FNVIRXVHZRA7O4V4KV43D7K",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GDJT5QEMYWDCIIW4AOGBB5LMDGEX5MSURRSJOYZZI3PV7EWHRIVMPLYR",
+   "amountXLM": "4.0000000",
+   "xlmUsd": 0.21212710052848419,
+   "usd": 0.85,
+   "match": {
+    "twin": "GAEJNNXAYFWSHTQOWCWCKCFCGILAMZMRLVFPRUQIIBUDWFRRXL3A3D7K",
+    "pre": 3,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "3c14522520cfb62186947f621103c1a9ee0c5991f18e8e0b50cc8941e883d40d",
+     "op": "278371184234930177",
+     "at": "2026-10-07T05:54:52Z",
+     "type": "create_account",
+     "amount": "4.0000000"
+    }
+   ],
+   "mergeTx": "ea233f8bc88626647943d3ca715d8f34bbce9ed2cb78366ba7009d0215ad190e",
+   "mergeAt": "2026-10-07T05:56:42Z",
+   "mergeCredit": "3.9999799",
+   "minutesToMerge": 1.8,
+   "evidence": {
+    "paidBefore": 23,
+    "paidAfter": 6,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "FIRSTQ",
+    "scannedBefore": 883,
+    "scannedBeforeUntil": "2025-11-17T16:47:51Z",
+    "scannedAfter": 462,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-10-13T16:21:12Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GCNVJVA3KB5ZE5WBPOGIVV4LNIGFT4DTLUGWINIA6446GSVL5HRWBBWX",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GCJLI36SYGQXTSZAWTLBA63XL3I3F7DTNM54ZPMAJ6FE4J2KEBWDVI4P",
+   "amountXLM": "25.0000000",
+   "xlmUsd": 0.19033962073851313,
+   "usd": 4.76,
+   "match": {
+    "twin": "GCN53ZLABTZ63TMH7YAPA6ACQXYZ7UNQ5R5XUK6B7HS3NTTGKV2LBBWX",
+    "pre": 3,
+    "suf": 4,
+    "tier": "SUFFIX"
+   },
+   "ops": [
+    {
+     "tx": "eac271801c99e6aa394c9114e983b9ef648d43e8f5ddd6f5d09cf9925d389339",
+     "op": "278848767418130433",
+     "at": "2026-10-13T16:21:12Z",
+     "type": "create_account",
+     "amount": "25.0000000"
+    }
+   ],
+   "mergeTx": "2cd2fe0ce91360515e646147925f75fb230e9dadec206d8dcc9a1e61b1fd86d8",
+   "mergeAt": "2026-10-13T16:23:42Z",
+   "mergeCredit": "24.9998800",
+   "minutesToMerge": 2.5,
+   "evidence": {
+    "paidBefore": 116,
+    "paidAfter": 20,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "JUBILEE",
+    "scannedBefore": 1501,
+    "scannedBeforeUntil": "2025-11-14T17:38:38Z",
+    "scannedAfter": 356,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-10-17T03:33:32Z",
+   "funder": "GCWB3T4MQEGXN6SYLRS35IRQSBA7P5GKYVGXNAJQXM6WIRVIIY6SXDJL",
+   "lookalike": "GAFQCIVRCNBITKZGUPNI24JKNMECUSQE6FY4JM6CRIM4WE37KBAQWOEC",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GAQTHKPENTA7G4ZJXAHBO7WO7NNPKWRNKKQDZQK4F6K6H6TPYDDVKHJJ",
+   "amountXLM": "12.0000000",
+   "xlmUsd": 0.18128197985980693,
+   "usd": 2.18,
+   "match": {
+    "twin": "GAFQBCA4JSNKGQU5QL5RPIKHI5LOPKU2QSVR7G4AR3J7B5DV35ZUWOEC",
+    "pre": 4,
+    "suf": 4,
+    "tier": "STRONG"
+   },
+   "ops": [
+    {
+     "tx": "f28e6071c44e7254dfaa2addd347aa37eeafa3d4aa2e9112b23a8256773b83e8",
+     "op": "279106070318899201",
+     "at": "2026-10-17T03:33:32Z",
+     "type": "create_account",
+     "amount": "12.0000000"
+    }
+   ],
+   "mergeTx": "a27ef7e7e9cee4254eb37c5a2fd4021806fcc95f63d7dba6c6e9249aa2dc5d4d",
+   "mergeAt": "2026-10-17T03:39:42Z",
+   "mergeCredit": "11.9990800",
+   "minutesToMerge": 6.2,
+   "evidence": {
+    "paidBefore": 51,
+    "paidAfter": 11,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "VELCARISSEVR",
+    "scannedBefore": 904,
+    "scannedBeforeUntil": "2025-12-14T06:05:45Z",
+    "scannedAfter": 264,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-11-08T02:24:02Z",
+   "funder": "GAVNQYX4KL5W5URJ3TAVOK7CNZY2NCALRRAW2FAEJ3YIUEBFVMRHG5EK",
+   "lookalike": "GDIKGNSQBA2WEF547XEG5MZHNRLMPURBDZTSJMB3QFGTMVCOCYGHFOXG",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GA4JGKBOT3C5GWZ5HMSRMNHFSXUNZXTP4F45MQQC2E4XG5HCRHKEOZTF",
+   "amountXLM": "21.0000000",
+   "xlmUsd": 0.15120816959834193,
+   "usd": 3.18,
+   "match": {
+    "twin": "GDIKMIUVR5D2RTPXS2KFKD3VMQQ3AFSCYYEATKYWFXJUZSMSEZ3OFOXG",
+    "pre": 4,
+    "suf": 4,
+    "tier": "STRONG"
+   },
+   "ops": [
+    {
+     "tx": "8b3d085efedac39c0a2a6dde524f61fdbd31429f794e7e5b8659b7dcf3b6d9d0",
+     "op": "280735039745150977",
+     "at": "2026-11-08T02:24:02Z",
+     "type": "create_account",
+     "amount": "21.0000000"
+    }
+   ],
+   "mergeTx": "d489bf0ee3c2a5785d3f78c501bba2b2dfd46ea59624bdf4645ad313b0d16c49",
+   "mergeAt": "2026-11-08T02:26:17Z",
+   "mergeCredit": "20.9999800",
+   "minutesToMerge": 2.3,
+   "evidence": {
+    "paidBefore": 66,
+    "paidAfter": 10,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "UNBURN",
+    "scannedBefore": 1062,
+    "scannedBeforeUntil": "2025-11-14T20:36:58Z",
+    "scannedAfter": 111,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-11-10T02:39:57Z",
+   "funder": "GAVNQYX4KL5W5URJ3TAVOK7CNZY2NCALRRAW2FAEJ3YIUEBFVMRHG5EK",
+   "lookalike": "GDIKGNSQBA2WEF547XEG5MZHNRLMPURBDZTSJMB3QFGTMVCOCYGHFOXG",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GA4JGKBOT3C5GWZ5HMSRMNHFSXUNZXTP4F45MQQC2E4XG5HCRHKEOZTF",
+   "amountXLM": "14.0000000",
+   "xlmUsd": 0.14742296391773058,
+   "usd": 2.06,
+   "match": {
+    "twin": "GDIKMIUVR5D2RTPXS2KFKD3VMQQ3AFSCYYEATKYWFXJUZSMSEZ3OFOXG",
+    "pre": 4,
+    "suf": 4,
+    "tier": "STRONG"
+   },
+   "ops": [
+    {
+     "tx": "ba6ca6f6f365e6faa8aaf966e634a52e2a5c82e158d03ae6e68c3b320fe1a680",
+     "op": "280884294153822209",
+     "at": "2026-11-10T02:39:57Z",
+     "type": "create_account",
+     "amount": "7.0000000"
+    },
+    {
+     "tx": "9d36cc0eb73259d2c4dfbd22606d00d7a723102d56ddebb2194b7d3dcb3dcabc",
+     "op": "280884637751111681",
+     "at": "2026-11-10T02:46:37Z",
+     "type": "payment",
+     "amount": "7.0000000"
+    }
+   ],
+   "mergeTx": "4a700d6bb7797bda6cf977b4e366ca97097968ec4baf548095668ab53ea76fd7",
+   "mergeAt": "2026-11-10T02:47:32Z",
+   "mergeCredit": "14.0000800",
+   "minutesToMerge": 0.9,
+   "evidence": {
+    "paidBefore": 66,
+    "paidAfter": 10,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "UNIVERSE",
+    "scannedBefore": 1066,
+    "scannedBeforeUntil": "2025-11-14T20:36:58Z",
+    "scannedAfter": 107,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-11-21T17:56:41Z",
+   "funder": "GCWB3T4MQEGXN6SYLRS35IRQSBA7P5GKYVGXNAJQXM6WIRVIIY6SXDJL",
+   "lookalike": "GCN5IHFHMBFPKQZSQRD4L34OLEXATS6LLXSM2CS4JMWJVPEHUR2ZBBWX",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GBENZ2QMWHICV5K3EBBVAA6Y3IDKHMQ3VY7DV5WWWABM727AQI4LNYH6",
+   "amountXLM": "7000.0000000",
+   "xlmUsd": 0.12738070803485407,
+   "usd": 891.66,
+   "match": {
+    "twin": "GCN53ZLABTZ63TMH7YAPA6ACQXYZ7UNQ5R5XUK6B7HS3NTTGKV2LBBWX",
+    "pre": 4,
+    "suf": 4,
+    "tier": "STRONG"
+   },
+   "ops": [
+    {
+     "tx": "1bdb7f0115ecb8b530640569eca60dc881e03ab7710ef76ba6f46698cef2e74c",
+     "op": "281747926177705985",
+     "at": "2026-11-21T17:56:41Z",
+     "type": "create_account",
+     "amount": "7000.0000000"
+    }
+   ],
+   "mergeTx": "2764c063dbde4d43e30d75adeab21e89911c7834160030cf153f433f4b7be767",
+   "mergeAt": "2026-11-21T18:00:01Z",
+   "mergeCredit": "6999.9990800",
+   "minutesToMerge": 3.3,
+   "evidence": {
+    "paidBefore": 209,
+    "paidAfter": 21,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "OFFER",
+    "scannedBefore": 2520,
+    "scannedBeforeUntil": "2025-12-25T14:28:42Z",
+    "scannedAfter": 262,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-11-25T11:50:43Z",
+   "funder": "GCWB3T4MQEGXN6SYLRS35IRQSBA7P5GKYVGXNAJQXM6WIRVIIY6SXDJL",
+   "lookalike": "GBDZUXVXPM2PAXD7QFIDN2SDQXYIEYTLTCPBQPCYERUC3QGNLYHODCMC",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GDJOCOHQ2ETKGOIQ4WJ76GR4ZE2E5RU2IEVTWZ26PJODTUKOHWUAPPSX",
+   "amountXLM": "3.0000000",
+   "xlmUsd": 0.12416163568745471,
+   "usd": 0.37,
+   "match": {
+    "twin": "GBDZ4GYA6LSYMEWPJKGNF7XIEGPIDM5HA2MCQFAAKFC3XAYGTSB3DCMC",
+    "pre": 4,
+    "suf": 4,
+    "tier": "STRONG"
+   },
+   "ops": [
+    {
+     "tx": "7ec309d7c7aca56fe19a8b436ca6420288259e68f68d8689ec08a76858bd0f5b",
+     "op": "282025922230525953",
+     "at": "2026-11-25T11:50:43Z",
+     "type": "create_account",
+     "amount": "3.0000000"
+    }
+   ],
+   "mergeTx": "d843cd4e64a17749ffd51c4ff0c2789a0ae217943b86a8424fbb78ad321befd9",
+   "mergeAt": "2026-11-25T14:34:30Z",
+   "mergeCredit": "2.9990800",
+   "minutesToMerge": 163.8,
+   "evidence": {
+    "paidBefore": 49,
+    "paidAfter": 3,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "AEVIGENIA",
+    "scannedBefore": 1413,
+    "scannedBeforeUntil": "2025-11-14T12:57:58Z",
+    "scannedAfter": 98,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-12-02T12:40:34Z",
+   "funder": "GCWB3T4MQEGXN6SYLRS35IRQSBA7P5GKYVGXNAJQXM6WIRVIIY6SXDJL",
+   "lookalike": "GBDZUXVXPM2PAXD7QFIDN2SDQXYIEYTLTCPBQPCYERUC3QGNLYHODCMC",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GDJOCOHQ2ETKGOIQ4WJ76GR4ZE2E5RU2IEVTWZ26PJODTUKOHWUAPPSX",
+   "amountXLM": "3.0000000",
+   "xlmUsd": 0.12353839934991621,
+   "usd": 0.37,
+   "match": {
+    "twin": "GBDZ4GYA6LSYMEWPJKGNF7XIEGPIDM5HA2MCQFAAKFC3XAYGTSB3DCMC",
+    "pre": 4,
+    "suf": 4,
+    "tier": "STRONG"
+   },
+   "ops": [
+    {
+     "tx": "2037a435d1f8ce8c48f197c1a181de75bfa07c12f239b5bdda28aa82d9483cb9",
+     "op": "282547962620854273",
+     "at": "2026-12-02T12:40:34Z",
+     "type": "create_account",
+     "amount": "3.0000000"
+    }
+   ],
+   "mergeTx": "755ab700d12e782601fd857f5766549fea39c00c35be479aee0e02507fb2dc37",
+   "mergeAt": "2026-12-02T13:54:15Z",
+   "mergeCredit": "2.9990800",
+   "minutesToMerge": 73.7,
+   "evidence": {
+    "paidBefore": 49,
+    "paidAfter": 3,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "MERIGENIA",
+    "scannedBefore": 1428,
+    "scannedBeforeUntil": "2025-11-14T12:57:58Z",
+    "scannedAfter": 83,
+    "dustTargets": null,
+    "reason": null
+   }
+  },
+  {
+   "label": "CONFIRMED-like",
+   "strictConfirmed": true,
+   "date": "2026-12-08T20:24:18Z",
+   "funder": "GCWB3T4MQEGXN6SYLRS35IRQSBA7P5GKYVGXNAJQXM6WIRVIIY6SXDJL",
+   "lookalike": "GB52XPE3JTITMRYUFFBPNZYEKMTAB4DM7H7R54SIPQ2KOSPKOWLR3CFL",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GC6FZZTDDBA5QRTK6URKLUA5Q5GV6VSUA6JVDL6ELGJN7ZPDMOZ24HZY",
+   "amountXLM": "6500.0000000",
+   "xlmUsd": 0.12350715338189036,
+   "usd": 802.8,
+   "match": {
+    "twin": "GB52T27T2TDW6MGLIBEFB5JKZPOCQNKEIE3SJJLPN5FBPIXZNJ363CFL",
+    "pre": 4,
+    "suf": 4,
+    "tier": "STRONG"
+   },
+   "ops": [
+    {
+     "tx": "f7a45415e1bbc04dbf2314e3a4f9417c53de56b2c3a239af48077ef2545cc05b",
+     "op": "283012755392933889",
+     "at": "2026-12-08T20:24:18Z",
+     "type": "create_account",
+     "amount": "6500.0000000"
+    }
+   ],
+   "mergeTx": "4e49b00a05805bbbd8061a7f7a7d4fe377f15449291a0cbbb2141d47b9bae4ac",
+   "mergeAt": "2026-12-09T04:11:38Z",
+   "mergeCredit": "6500.0000900",
+   "minutesToMerge": 467.3,
+   "evidence": {
+    "paidBefore": 28,
+    "paidAfter": 8,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "Transfer",
+    "scannedBefore": 132,
+    "scannedBeforeUntil": "2025-11-14T22:54:01Z",
+    "scannedAfter": 22,
+    "dustTargets": null,
+    "reason": null
+   }
+  }
+ ],
+ "unclassified": [
+  {
+   "label": "UNCLASSIFIED",
+   "strictConfirmed": null,
+   "date": "2025-11-29T22:31:22Z",
+   "funder": "GDNHPXSFIZQMJJFBAFWUWG3442AHGI3WEWUYRYXIGMJRHDUQOPHTKLDC",
+   "lookalike": "GCI5OC3MTLM4P2UYUATAXKZIFBW5DZMAH6BZTD3VHVJBPC7ZTGALPRIY",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GB5FUSCVVV7ZLKJVL7FRCSBQHZXYLMSWWXXYC7NH35GV57S5XWKEVA4V",
+   "amountXLM": "9999.9000000",
+   "xlmUsd": null,
+   "usd": null,
+   "match": null,
+   "ops": [
+    {
+     "tx": "fd2a2ed65613090e4cb2c9497c2c1c6c333d3e98aef685df1dcbe82cf59e3b0b",
+     "op": "258031249913094145",
+     "at": "2025-11-29T22:31:22Z",
+     "type": "create_account",
+     "amount": "9999.9000000"
+    }
+   ],
+   "mergeTx": "c6ef26a55c4eb7ca498b39eb57262c8e623d5c22c3c867373cbd4384ce087c0c",
+   "mergeAt": "2025-11-30T00:30:44Z",
+   "mergeCredit": "9999.8999900",
+   "minutesToMerge": 119.4,
+   "evidence": {
+    "paidBefore": 0,
+    "paidAfter": 0,
+    "dusted": false,
+    "hotWallet": true,
+    "hotReason": "3000 payments in 10.3 days",
+    "memo": null,
+    "scannedBefore": 3000,
+    "scannedBeforeUntil": "2025-11-19T15:28:08Z",
+    "scannedAfter": 600,
+    "dustTargets": [],
+    "reason": "no twin evidence"
+   }
+  },
+  {
+   "label": "UNCLASSIFIED",
+   "strictConfirmed": null,
+   "date": "2025-12-28T00:36:22Z",
+   "funder": "GDNHPXSFIZQMJJFBAFWUWG3442AHGI3WEWUYRYXIGMJRHDUQOPHTKLDC",
+   "lookalike": "GCDBGSAJKINKZCSKJKVRCXIKE4XCZGXJWSQTHMFFL5XXJTTY3MUHW7VS",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GDT6RNX6EWVVUJWVD6U624K4CVBW6DM76YPUG7ZLQRGPRXTC3BEXPCPC",
+   "amountXLM": "2.2000000",
+   "xlmUsd": 0.22073090608962775,
+   "usd": 0.49,
+   "match": {
+    "twin": "GCDBX7GTQWJFTAJCJUGV4KXJZE6Q527YRLW75GYDJ2ODSVBOXCS4W7VS",
+    "pre": 4,
+    "suf": 4,
+    "tier": "STRONG"
+   },
+   "ops": [
+    {
+     "tx": "162e68ad56c7c8529a4f1cc121571e5f720c940af173affaf2ce2dba96678782",
+     "op": "259844451961184257",
+     "at": "2025-12-28T00:36:22Z",
+     "type": "create_account",
+     "amount": "2.2000000"
+    }
+   ],
+   "mergeTx": "595a8ebd39becf75c2b0d96a9834d55900ca2490c449725e58680c43da8d0a5c",
+   "mergeAt": "2025-12-28T00:39:55Z",
+   "mergeCredit": "2.1989800",
+   "minutesToMerge": 3.5,
+   "evidence": {
+    "paidBefore": 0,
+    "paidAfter": 0,
+    "dusted": false,
+    "hotWallet": false,
+    "hotReason": null,
+    "memo": null,
+    "scannedBefore": 487,
+    "scannedBeforeUntil": "2025-12-25T09:57:51Z",
+    "scannedAfter": 600,
+    "dustTargets": [
+     "GASQQXGII2Q6KWYFQCRNEJVYA5H32J2SNBGX6JFQAP77KLM44L6ZYFSB",
+     "GAQZU7Y7GB3E4XOA3ZXEZDOTIEIWQRYOAIVJ6STY2YTUQAGZL3GYJCXG",
+     "GDQLY4XL65E6PT2KGZGBGTZIUR365CFTXLQTLJQRNZMDZEVRVWRKLQFK",
+     "GDFPCR2JQBBVPA3REJMR6TEPDLICUE5JJHLN7M3QDVLUHE7WBY6S54W2",
+     "GD6OZZ3VEOQFDGQUJ2DEJUZGSGZTF7ROCVNYSGSAKULTIAIPAYHIZPND",
+     "GBCHGWDOGKVWOJ35NOKBUGVYH436CRA3XLEKE4HRRY2WIQGBNQJM6MXB",
+     "GBT7GLY55M4F7XHFAOGWASPL43E7BX4KSX4D6AGPGY2F5CPQYRSOCFUZ",
+     "GAV6J5L473K4H6226IFNCAL7E5A2PR63YRCZDYJPTQH3S35YODXUUADV"
+    ],
+    "reason": "twin found via dusted accounts but sender is not hot-wallet-like"
+   }
+  },
+  {
+   "label": "UNCLASSIFIED",
+   "strictConfirmed": null,
+   "date": "2026-09-28T21:39:21Z",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "lookalike": "GBA6KWHB2WOLSEULTOPHH25XRNJ4C3ONG7SMF5SF4BCF7KTGRWV4GBRP",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GDJDUVHMGB4RMLVHF5RA26RZ5LGFBDSEU7AXLCY4MT5GX74S333HIQVB",
+   "amountXLM": "20.0000000",
+   "xlmUsd": 0.21574381289974903,
+   "usd": 4.31,
+   "match": null,
+   "ops": [
+    {
+     "tx": "73db7d8d7dd9c8ff46704925512a3d6c062af5e5c3d2092f5eb8b092bb07d305",
+     "op": "277751910080880641",
+     "at": "2026-09-28T21:39:21Z",
+     "type": "create_account",
+     "amount": "20.0000000"
+    }
+   ],
+   "mergeTx": "64ecc20aa1cb21c4ea50efce0e4335a8f9190bc99b2ff6e92a42077f5df4fc05",
+   "mergeAt": "2026-09-28T21:51:26Z",
+   "mergeCredit": "19.9999900",
+   "minutesToMerge": 12.1,
+   "evidence": {
+    "paidBefore": 0,
+    "paidAfter": 0,
+    "dusted": true,
+    "hotWallet": false,
+    "hotReason": null,
+    "memo": null,
+    "scannedBefore": 83,
+    "scannedBeforeUntil": "2025-11-15T05:04:41Z",
+    "scannedAfter": 72,
+    "dustTargets": [],
+    "reason": "no twin evidence"
+   }
+  },
+  {
+   "label": "UNCLASSIFIED",
+   "strictConfirmed": null,
+   "date": "2026-10-21T05:18:13Z",
+   "funder": "GAVNQYX4KL5W5URJ3TAVOK7CNZY2NCALRRAW2FAEJ3YIUEBFVMRHG5EK",
+   "lookalike": "GCYB2VYY4DITGO4V2PPCYU6H6Z5R7Q6BPY52E7DPAIL5T5W44BNEWV2R",
+   "lookalikeCreatedBy": "sender",
+   "sender": "GCXR7UXV3GK2KW74NUKOU3WVXHV344FPZF3EARS374XRVGKNE5URTVUM",
+   "amountXLM": "207.0000000",
+   "xlmUsd": 0.18201787868532326,
+   "usd": 37.68,
+   "match": null,
+   "ops": [
+    {
+     "tx": "59726c26898f50f3dc7304f09fb70e64946fd13b4cc8a7957fde62e89196a83e",
+     "op": "279408332937363457",
+     "at": "2026-10-21T05:18:13Z",
+     "type": "create_account",
+     "amount": "207.0000000"
+    }
+   ],
+   "mergeTx": "ebf42859a9a542bdfb0ed13be3a73d2b652a0860d24b423767ddf6bf861f97e0",
+   "mergeAt": "2026-10-21T05:19:03Z",
+   "mergeCredit": "206.9999900",
+   "minutesToMerge": 0.8,
+   "evidence": {
+    "paidBefore": 0,
+    "paidAfter": 0,
+    "dusted": true,
+    "hotWallet": true,
+    "hotReason": "memo",
+    "memo": "2110260117QURVILOVEYOU",
+    "scannedBefore": 3000,
+    "scannedBeforeUntil": "2026-10-12T18:41:52Z",
+    "scannedAfter": 600,
+    "dustTargets": [],
+    "reason": "no twin evidence"
+   }
+  }
+ ],
+ "directInflowsToFunders": [
+  {
+   "op": "271515484422246401",
+   "kind": "direct",
+   "funder": "GCWB3T4MQEGXN6SYLRS35IRQSBA7P5GKYVGXNAJQXM6WIRVIIY6SXDJL",
+   "type": "payment",
+   "amount": "500.0000000",
+   "at": "2026-06-27T06:06:57Z",
+   "tx": "63d1104e9915fe6f6ae1f72ce283bdb19d1a22c98e1d2401c4f3857c509b749f",
+   "from": "GC5SJ5AWKVOQBMVEAYY4FVHSNFGJRNBK3AUXTLD675MHGTOANYQ5XCYE",
+   "to": "GCWB3T4MQEGXN6SYLRS35IRQSBA7P5GKYVGXNAJQXM6WIRVIIY6SXDJL"
+  },
+  {
+   "op": "266216392427397121",
+   "kind": "direct",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "type": "payment",
+   "amount": "203.9839800",
+   "at": "2026-04-05T18:09:20Z",
+   "tx": "cf56ba3ffbc3013fcc344b2464bca6a04752856680927eba5656116b05f774e3",
+   "from": "GC2XJKN5VZEMM35F5LRSUP5CWVDZJVM37YKR7UYYXGN3TGKZXMP5FZIB",
+   "to": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU"
+  },
+  {
+   "op": "266220713164619777",
+   "kind": "direct",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "type": "payment",
+   "amount": "3142.6689800",
+   "at": "2026-04-05T19:44:56Z",
+   "tx": "79e12a5046eaff8acead22601d4b46477f52e6ce916342f21caff4480f30a46b",
+   "from": "GC2XJKN5VZEMM35F5LRSUP5CWVDZJVM37YKR7UYYXGN3TGKZXMP5FZIB",
+   "to": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU"
+  },
+  {
+   "op": "279087477405872129",
+   "kind": "direct",
+   "funder": "GAVNQYX4KL5W5URJ3TAVOK7CNZY2NCALRRAW2FAEJ3YIUEBFVMRHG5EK",
+   "type": "payment",
+   "amount": "10.0000000",
+   "at": "2026-10-16T21:32:47Z",
+   "tx": "3b33f706dd210522f8e0450cca2c33133765b6fd1a5f1c0644f310abc088d7bc",
+   "from": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "to": "GAVNQYX4KL5W5URJ3TAVOK7CNZY2NCALRRAW2FAEJ3YIUEBFVMRHG5EK"
+  },
+  {
+   "op": "283058513973129217",
+   "kind": "direct",
+   "funder": "GDBIAH4OY5CPMJPONYEDYF4HWEMRYFWFGSLPCDPHH6L7EDWRCNEETLBO",
+   "type": "payment",
+   "amount": "2.0000000",
+   "at": "2026-12-09T11:12:14Z",
+   "tx": "df35286b0d3cd050c94a9e830e09951c103a19b88126b51fbac16f5f349594d5",
+   "from": "GAVNQYX4KL5W5URJ3TAVOK7CNZY2NCALRRAW2FAEJ3YIUEBFVMRHG5EK",
+   "to": "GDBIAH4OY5CPMJPONYEDYF4HWEMRYFWFGSLPCDPHH6L7EDWRCNEETLBO"
+  }
+ ],
+ "largeFunderOutflows": [
+  {
+   "op": "270410234718433281",
+   "kind": "outflow",
+   "funder": "GDNHPXSFIZQMJJFBAFWUWG3442AHGI3WEWUYRYXIGMJRHDUQOPHTKLDC",
+   "type": "payment",
+   "amount": "100.0000000",
+   "at": "2026-06-10T01:19:10Z",
+   "tx": "2bd00cc098f7d347d78f4c75cc31bf1814933690838dac2b0b2240cb4da6a75e",
+   "from": "GDNHPXSFIZQMJJFBAFWUWG3442AHGI3WEWUYRYXIGMJRHDUQOPHTKLDC",
+   "to": "GCWB3T4MQEGXN6SYLRS35IRQSBA7P5GKYVGXNAJQXM6WIRVIIY6SXDJL"
+  },
+  {
+   "op": "270410926208331777",
+   "kind": "outflow",
+   "funder": "GDNHPXSFIZQMJJFBAFWUWG3442AHGI3WEWUYRYXIGMJRHDUQOPHTKLDC",
+   "type": "create_account",
+   "amount": "82005.0000000",
+   "at": "2026-06-10T01:34:45Z",
+   "tx": "be36dc8a6c683ab6e31f43904cd3e47b10228e6f3bfee41f19426b9e81399751",
+   "from": "GDNHPXSFIZQMJJFBAFWUWG3442AHGI3WEWUYRYXIGMJRHDUQOPHTKLDC",
+   "to": "GC5SJ5AWKVOQBMVEAYY4FVHSNFGJRNBK3AUXTLD675MHGTOANYQ5XCYE"
+  },
+  {
+   "op": "266282187031773185",
+   "kind": "outflow",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "type": "payment",
+   "amount": "1840.0000000",
+   "at": "2026-04-06T18:26:18Z",
+   "tx": "25d7cf6e9318fe309e59c814f16cd874598a10ffe1bba7ac2cc6ec3c12c72d78",
+   "from": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "to": "GANW56DYUHEOQHRXQSO3S7SUYB3ATXRDYHM3X2EWPJ7GYHHSVAK726EW"
+  },
+  {
+   "op": "274325204782940161",
+   "kind": "outflow",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "type": "payment",
+   "amount": "6000.0000000",
+   "at": "2026-08-09T11:19:22Z",
+   "tx": "06220cce82a5e7f13cb3788985f69c416a63f710384b700a33a48bda96fcecdf",
+   "from": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "to": "GANW56DYUHEOQHRXQSO3S7SUYB3ATXRDYHM3X2EWPJ7GYHHSVAK726EW"
+  },
+  {
+   "op": "274545875907260417",
+   "kind": "outflow",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "type": "payment",
+   "amount": "3000.0000000",
+   "at": "2026-08-12T19:26:18Z",
+   "tx": "e6aa4581a264154df42733164e8d5c2ea7ff3e99b3b9fbc0ebf14f5db1998811",
+   "from": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "to": "GANW56DYUHEOQHRXQSO3S7SUYB3ATXRDYHM3X2EWPJ7GYHHSVAK726EW"
+  },
+  {
+   "op": "276707154990755841",
+   "kind": "outflow",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "type": "payment",
+   "amount": "600.0000000",
+   "at": "2026-09-14T14:25:16Z",
+   "tx": "6860672424e2533537cab3a2d642ef3f2b90ef7769248a44baa899a3303ff822",
+   "from": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "to": "GANW56DYUHEOQHRXQSO3S7SUYB3ATXRDYHM3X2EWPJ7GYHHSVAK726EW"
+  },
+  {
+   "op": "277089686252851201",
+   "kind": "outflow",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "type": "payment",
+   "amount": "600.0000000",
+   "at": "2026-09-19T23:30:28Z",
+   "tx": "56396b607b1831c229e24f49f3607eed9aefab2a21d532e07f4cca81d02ae56c",
+   "from": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "to": "GANW56DYUHEOQHRXQSO3S7SUYB3ATXRDYHM3X2EWPJ7GYHHSVAK726EW"
+  },
+  {
+   "op": "277521575279435777",
+   "kind": "outflow",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "type": "payment",
+   "amount": "1100.0000000",
+   "at": "2026-09-25T19:10:14Z",
+   "tx": "998f88bc4938cc47aba5b0cc2aaea836fd51028a58047907f10b80fb53d781c6",
+   "from": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "to": "GANW56DYUHEOQHRXQSO3S7SUYB3ATXRDYHM3X2EWPJ7GYHHSVAK726EW"
+  },
+  {
+   "op": "277884667519221761",
+   "kind": "outflow",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "type": "payment",
+   "amount": "3000.0000000",
+   "at": "2026-09-30T16:35:12Z",
+   "tx": "dde0902c861846497d3f0c9b06799e0558938e40b3cfb08bdeeb56addad5812c",
+   "from": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "to": "GANW56DYUHEOQHRXQSO3S7SUYB3ATXRDYHM3X2EWPJ7GYHHSVAK726EW"
+  },
+  {
+   "op": "279087546124771329",
+   "kind": "outflow",
+   "funder": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "type": "payment",
+   "amount": "325.0000000",
+   "at": "2026-10-16T21:34:07Z",
+   "tx": "84609f7d0a7389927945aef16b5d96d4eef97e46aa158e1e860ab6467c801852",
+   "from": "GBC7NMD7UZBEEV2ONYQ73X3J6PBOCE57W574F5GIRFM7XX4L6BVGQQLU",
+   "to": "GAVNQYX4KL5W5URJ3TAVOK7CNZY2NCALRRAW2FAEJ3YIUEBFVMRHG5EK"
+  },
+  {
+   "op": "283058492498100225",
+   "kind": "outflow",
+   "funder": "GAVNQYX4KL5W5URJ3TAVOK7CNZY2NCALRRAW2FAEJ3YIUEBFVMRHG5EK",
+   "type": "payment",
+   "amount": "490.0000000",
+   "at": "2026-12-09T11:11:49Z",
+   "tx": "6b42494c3c479766165ed2f4f9c6ca6472d3a6e1cdf1c6cbfb99e6128f473f14",
+   "from": "GAVNQYX4KL5W5URJ3TAVOK7CNZY2NCALRRAW2FAEJ3YIUEBFVMRHG5EK",
+   "to": "GDBIAH4OY5CPMJPONYEDYF4HWEMRYFWFGSLPCDPHH6L7EDWRCNEETLBO"
+  },
+  {
+   "op": "283058775966240769",
+   "kind": "outflow",
+   "funder": "GDBIAH4OY5CPMJPONYEDYF4HWEMRYFWFGSLPCDPHH6L7EDWRCNEETLBO",
+   "type": "create_account",
+   "amount": "490.0000000",
+   "at": "2026-12-09T11:17:19Z",
+   "tx": "6eab206a1e2de37bed93c71a9dc7a9729e7029f4f900c5bb19db05ebdaf63eef",
+   "from": "GDBIAH4OY5CPMJPONYEDYF4HWEMRYFWFGSLPCDPHH6L7EDWRCNEETLBO",
+   "to": "GBEUNVZPMNT4VI3KKIWE3IEFEJU2WRNBIW5VM3EHMQN7WC6QPVIWRPWV"
+  }
+ ],
+ "truncatedLifecycles": []
+}
