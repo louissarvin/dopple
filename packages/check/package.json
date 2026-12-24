@@ -1,0 +1,41 @@
+{
+  "name": "@doppel/check",
+  "version": "0.1.0",
+  "description": "Address-poisoning lookalike matcher and recipient check for Stellar",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./errors": "./src/contract-errors.ts",
+    "./vectors.json": "./vectors.json"
+  },
+  "files": [
+    "src",
+    "vectors.json"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@stellar/stellar-sdk": "^17.5.0",
+    "smart-account-kit": "0.11.1"
+  },
+  "peerDependenciesMeta": {
+    "@stellar/stellar-sdk": {
+      "optional": true
+    },
+    "smart-account-kit": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@stellar/stellar-sdk": "17.5.0",
+    "@types/bun": "1.5.0",
+    "smart-account-kit": "0.11.1",
+    "typescript": "6.0.3"
+  }
+}
