@@ -1,0 +1,478 @@
+{
+ "version": 1,
+ "note": "Live mainnet pairs from doppel census (evidence/census). pre/suf = shared leading/trailing strkey chars. STRONG: pre>=4&&suf>=4, SUFFIX: suf>=4.",
+ "pairs": [
+  {
+   "real": "GA22MHPWUODDYFSQMQ3I6BJAHEJCDLEPOIYG5RP47LLIO3YV3KPSIVXV",
+   "lookalike": "GA22STCZGYT74ZAVFG2RCQP2MVAXZTGLW27VUY4JK3CDWYXJUOVDIVXV",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GDNHPX"
+  },
+  {
+   "real": "GAAD7D4QG37MADVPJV37E2FIKL6RQ563M3IXZ4ALOIS7FQWIFISOCPLX",
+   "lookalike": "GAAD7VDCBPU4OYUYMIRXRZQOCAYTAINPKVSWT7S5MWJORT6CXHNGCPLX",
+   "pre": 5,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GDNHPX"
+  },
+  {
+   "real": "GBA6DFKPSZQXNWVRQ6J5TEWHK4CZOI3MRVF7BRSTWLP2N7HGQYELHCO6",
+   "lookalike": "GBA6ROKAS6BPBYXL5BKPGXYKMMRFGXTLP2S6V2D27ON7M45AYEWUHCO6",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GDNHPX"
+  },
+  {
+   "real": "GBYXNPNBVVLGWXE6M3VTHOUF4QNKBA4F4BXAWJIH56B5NXJ54XBSSSZD",
+   "lookalike": "GBYXTJGL56JKI2MJKV22W5WHSEZ4L2KXY4C4JOCT6EQ2YRXPAUV7SSZD",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GDNHPX"
+  },
+  {
+   "real": "GCSHY2XF4QFVZNNZLTMMF7D4WFAN6VWJGYYXXRNPI4RXLXV4OI5Z4GJG",
+   "lookalike": "GCSHUXJGCC5A3PHR24DU4MZQEDABQ4WZ55KYBTRNDBLJE2XI5QS34GJG",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GDNHPX"
+  },
+  {
+   "real": "GDT6BNCLMYUDOIFBBTUHTNRUMBWNSNK4ADIV4VDYUYPPW7YESFJOUUEN",
+   "lookalike": "GDT6S537S5XAROM7HALWNAGGKE7KZTTIKFLTVXRTR4EZS352SIJBUUEN",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GDNHPX"
+  },
+  {
+   "real": "GDMJBC63KLWOEPQMINUCASCGO3JDUBPI3MGSCOCIAH6XCEZKFAPG7HU3",
+   "lookalike": "GDMJEAMC22ZLHBH66EVLZQCQ4SJQJKMEILDREPDS267EXFB5BKSW7HU3",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GCWB3T"
+  },
+  {
+   "real": "GA22EMKZBZHJTJEMDN4IZ5OS4VQDJUTOR7BMFNVC6WGW3D4FRWUQK4MG",
+   "lookalike": "GA22762HBCNMAXAOOV2VPIP5AVAFQ3EJEWYYHGKOI3QKJPVI7QBCK4MG",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GAVNQY"
+  },
+  {
+   "real": "GAA3CEJZ47LIGBQO67UJYEP7D35UNLHFWS4IS5QVL6MRO6TB6FIRAZV3",
+   "lookalike": "GAA34HFGVIBLR2TAE4Y7WG2BPRXCUJ5RWDOW2TOG2KAW2ELUBGBFAZV3",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GAVNQY"
+  },
+  {
+   "real": "GAGIQR4FAROT7GNF3BR6HINOBW52LAG3PYCWHDNBZBUZ2UTUY3AQH4KT",
+   "lookalike": "GAGINBPS3MYCB3OJIJTMNN7XBFZQHXZ6U4JPHWZDTTTHBNHMLOK3H4KT",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GAVNQY"
+  },
+  {
+   "real": "GAMZ4SN6QBLDXPGIBRWAKKPXEA44X2TJ7YW7WUVAKSXXCQCHBLUERTVP",
+   "lookalike": "GAMZRFD3WMPDGADCZBK7DXUDME74CMZLDHLNZ2XEYPXGSKO3JJGORTVP",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GAVNQY"
+  },
+  {
+   "real": "GATC4DLMSHWZGPM3E3L2NTWFWZMPHTYYASYMGINPVEZSWJENPHAK67TY",
+   "lookalike": "GATCAS3RVU3B6YGV7TR723IZPGX4JUN2BVIQ4J34VJM7BUH2OXK667TY",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GAVNQY"
+  },
+  {
+   "real": "GAZOBAB22EUJBDLBZOVPIDUGEB7G5CIARPBJ7PUMUFPIOLVR7RYQYOO4",
+   "lookalike": "GAZOETCEECLG7MQ4TJ3YNH35K373UCQXFFQ3T4UUCPAVEIWM3GMCYOO4",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GAVNQY"
+  },
+  {
+   "real": "GB7T4B6FQETY6HWGGYDUZAAYAKTHAU4PFRT2LEJDUNBCYMKITGCONAX5",
+   "lookalike": "GB7T4BOM6X4MP5XNWIHW3W6RPPQLR25PEYIT5NHGI3XZWNX4J44NNAX5",
+   "pre": 6,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GAVNQY"
+  },
+  {
+   "real": "GBELCIZBL55FJ3AIKV2DHTQJ6E7FAH6FTQUVHNTG6RBZBJG44NKCJ2IG",
+   "lookalike": "GBELTUERIWLFQI3P2K4TL4NPZUB3C2QAFHHMSQWWRFHVORA37Y3RJ2IG",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GAVNQY"
+  },
+  {
+   "real": "GBQEBERBRW6D4YZIPW4OY7B7V6RYRHAEN3WTCS7OWW2MUEXZSEAK2DWH",
+   "lookalike": "GBQESWEEDSR4IEHQ6LSBCRHZFH7FDXNCRWQ76O7PODSXQZ5S3XCJ2DWH",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GAVNQY"
+  },
+  {
+   "real": "GBX3NOKRGJ2ZCM3X2W6E3PHUCYZACDHYSPYNK7HZ4PC72XYITOZST6NF",
+   "lookalike": "GBX3G4U7EBJH5P4OP4NF73ZGL6XS5CVEKL3DMSLWTNBJPFWK5ZEOT6NF",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GAVNQY"
+  },
+  {
+   "real": "GCCQH4HACMRAD56EZZZ4TOIDQQRVNADMJ35QOFWF4B2VQGODMA2WVQ22",
+   "lookalike": "GCCQQ6IJRBEFQQGPXXXDKZGEJICL5LMVGQG6K3KDZP4RN2IDIM5WVQ22",
+   "pre": 4,
+   "suf": 5,
+   "expect": "STRONG",
+   "source": "census-matchlen:GAVNQY"
+  },
+  {
+   "real": "GCJBIXID3XUPNK52PVB2TXQ26BXU7OOYN45B6ZD2NOLCMXROK2QBMYOY",
+   "lookalike": "GCJB2AV4APABRFUZLO7ZRSTAPRDL6H2HKMGHFTYZ6ZKNHAQ3E7EBMYOY",
+   "pre": 4,
+   "suf": 5,
+   "expect": "STRONG",
+   "source": "census-matchlen:GAVNQY"
+  },
+  {
+   "real": "GCQCNWT22JDLENQAVIE6DRJGHWAQ6EX2H5ABGPV55EJUPPZM5UA7KHZR",
+   "lookalike": "GCQC7MU5N477LCOYBLKRG6T5LH5FAIK44IP64WKIRLDNXJSNPDAMKHZR",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GAVNQY"
+  },
+  {
+   "real": "GCXLIATSXEMPRI66ZM6SJAM4RY6VEKWVBXXX3BHBRI32YU5HSV2EYVUW",
+   "lookalike": "GCXLNTTWRDUOR7XMWQMUSEO3WAJWEY2BO6MYEHGM27PVV5OK5MLJYVUW",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GAVNQY"
+  },
+  {
+   "real": "GD5VTAAG7DOFGOBNXXXFWJD5HRPZXGVJTF5NQXHTSPJQUAIDJB5ZPO2P",
+   "lookalike": "GD5VYK3Y7NQVNHKFU3ZMRVQHZ2JQS74SXYM62LKLDUKDXK6CKIXZPO2P",
+   "pre": 4,
+   "suf": 5,
+   "expect": "STRONG",
+   "source": "census-matchlen:GAVNQY"
+  },
+  {
+   "real": "GDFDJ5J77UQD2W6REQYIC5YIP73P7IEC5IKBPCT3DSGCMCDRDZFHWVUC",
+   "lookalike": "GDFDUOQWCCBLLR67SJM2SUPYOMRHJ6EAXFWCJ44YKVVLYOVZLIO7WVUC",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GAVNQY"
+  },
+  {
+   "real": "GDMNYSH3ARWN5IJXFRGDA4LX5VR662GN3BFZN6CWR7VPWAOTEUNNNI2Y",
+   "lookalike": "GDMNL6LZK6CN4BMCV2FQYAE7B25SGWD2LZMKNW2WWLZZRUM37GN4NI2Y",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GAVNQY"
+  },
+  {
+   "real": "GDTHR4W4XTNP5X33HCFN5RB2B2TCAT3TZE4SLQMU2EFBED2TK4KSA35M",
+   "lookalike": "GDTHKAPB4RBOO3OX5PYKYH7I22ZVZLPQ4ANZRBHULEAADGTZ24W3A35M",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GAVNQY"
+  },
+  {
+   "real": "GAO4A2IEFQCEVR5EF7JLRR5TONZXZNGK2IVQSXHFDGHWPUQW3HMBRAA7",
+   "lookalike": "GAARSZPZ5NOXIKFRKLXPXBGP2AJ3XLDWWMGYPSAUUE2C3FAYXN5URAA7",
+   "pre": 2,
+   "suf": 4,
+   "expect": "SUFFIX",
+   "source": "census-matchlen:GBC7NM"
+  },
+  {
+   "real": "GB2QTPKTCNY37ENT2L3UPQD3SR3MXBVNGMJ26ZY6V624FAOVWE6YIOIB",
+   "lookalike": "GAHDIE5JVYXXK4U5AS7BQAEJZPSM7JLMT7DICYP2NMUQ7Z3TOEFAIOIB",
+   "pre": 1,
+   "suf": 4,
+   "expect": "SUFFIX",
+   "source": "census-matchlen:GBC7NM"
+  },
+  {
+   "real": "GAK6VJA4HW4Z6I7E3LVWBMBKOTY2UF5SO6G62MBGGFFW36VNST7BNX7D",
+   "lookalike": "GB2EL6JX3YGXA5GUEGYHHJMRBJA3IYSTWWU77FAYQ4DE7XQ26DT4NX7D",
+   "pre": 1,
+   "suf": 4,
+   "expect": "SUFFIX",
+   "source": "census-matchlen:GBC7NM"
+  },
+  {
+   "real": "GBGK73PEGUCML3ATKWIAYL4MHM3MFKLPJARJBGWLVHOHE4QUVVQQWLW7",
+   "lookalike": "GBGKR3V57UYS2XSMI2QFQJ2FVGLS7QBOMTTXCYJ7PLBE5K6YSDKUWLW7",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBC7NM"
+  },
+  {
+   "real": "GBTZZAIS7Y3RWHQYECHB5L2CDKGIXHMFVTJSZQTDO47CHMZY26I66D5E",
+   "lookalike": "GBTF5RPNNJWO22OKQTLN3ADNPAO4OFITGCBXW6ZAU7INSY54BEEH6D5E",
+   "pre": 3,
+   "suf": 4,
+   "expect": "SUFFIX",
+   "source": "census-matchlen:GBC7NM"
+  },
+  {
+   "real": "GCGXQQRYPX5RKAGDXXFM26LVAU5UYBA334LIYRFT455HYEOZWN4TLG3W",
+   "lookalike": "GCGKUUKCLORWV63667CRT4BGTRV2LZP43WL7AHH23CERH63EK5T6LG3W",
+   "pre": 3,
+   "suf": 4,
+   "expect": "SUFFIX",
+   "source": "census-matchlen:GBC7NM"
+  },
+  {
+   "real": "GCNSAB4OR7MBVTROCF4IDP7YHZZRNXRRDO2OTLCCMTFC6P327SA3YJHP",
+   "lookalike": "GCN2YYRGQCLUIZHZ3ZLTBHRVJZ7324FJELN4KJZJOR4IFLGST2CEYJHP",
+   "pre": 3,
+   "suf": 4,
+   "expect": "SUFFIX",
+   "source": "census-matchlen:GBC7NM"
+  },
+  {
+   "real": "GDA43MJEQSSUUO75XDYKUK5DWPKGN6PDMQF6LOMCQMFE7RFL3Z7CDIAW",
+   "lookalike": "GCTJNVF37YRGY4LRURDYOI32TTDCTASL6I3AMKYISJKWNJHXESS4DIAW",
+   "pre": 1,
+   "suf": 4,
+   "expect": "SUFFIX",
+   "source": "census-matchlen:GBC7NM"
+  },
+  {
+   "real": "GAQ6KSJNJUH4SCQPWWLUAYCCE7D5ZPZT4ZKWNJNDPWVLOEPKCU4QZVF2",
+   "lookalike": "GCZU5O2FAYZ4AKZHW5J54FNOR7EUAU5NFAZLW6QPVCOEU2NF4X2GZVF2",
+   "pre": 1,
+   "suf": 4,
+   "expect": "SUFFIX",
+   "source": "census-matchlen:GBC7NM"
+  },
+  {
+   "real": "GDVDFDHZJCMOUD6DOUBI6L6O2GICH5E74QVQ4PDOTMUWXOPAXKNVS2G6",
+   "lookalike": "GDG56ZQORHX6WUP6Q7E4PGWVVBPKMMNV422KGEYXVD56CM2NKTXHS2G6",
+   "pre": 2,
+   "suf": 4,
+   "expect": "SUFFIX",
+   "source": "census-matchlen:GBC7NM"
+  },
+  {
+   "real": "GANXBPAE5VGPN4QSIFIL4FA3BROQ2SQC2N4SKDPINNQ7KHUGQ573TLBZ",
+   "lookalike": "GDSPTYVA5CDHK6OYQFMUOGURTPWILK3AVHMEUEL5KLK3PDIUOUK7TLBZ",
+   "pre": 1,
+   "suf": 4,
+   "expect": "SUFFIX",
+   "source": "census-matchlen:GBC7NM"
+  },
+  {
+   "real": "GA2TXDQ56KKZCCDRVCP4YXCR7RILBM5C6DWW3EYH27QYVNI4V6BW7EVR",
+   "lookalike": "GA2T6OLPXADJSSFJD54WEIYYDX7S5PRJKG5UEUIB72SHCMZEDVR57EVR",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBEUNV"
+  },
+  {
+   "real": "GACL6RUFA7UY2VCRGFVD4Q7DRFBT66SHO45UZ4WRKTL4A2CKNPDITDPD",
+   "lookalike": "GACL7T26EYUIXLTFLRVCYXBZBRRM4UU5RGUC6JBV3FCBSXK63O3HTDPD",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBEUNV"
+  },
+  {
+   "real": "GAIAEEGU2BQ2WL6XPFMSAYHNXKP5IE7HDXS3PZNSN33BRQVAUR5AJLXR",
+   "lookalike": "GAIAXT4NBFFHIXKBVABH7PDDBKIPSIRVHSH4WNL76MPGNEOO5H4YJLXR",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBEUNV"
+  },
+  {
+   "real": "GAOKXJR5SO2OWDKQ4WXQKMVROEX7U4PQPZKTQJAB3WHAY6ZTFHJV3BON",
+   "lookalike": "GAOKSI67MUQZP65XGEORFUJLRY73GHDFBCYRL5AB4HPIWGJ2IN2N3BON",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBEUNV"
+  },
+  {
+   "real": "GASZP6B3N7Z7HWS3RLTPCBHFC2HALY2ZXAJJXZGDG6NWVMAWSK62GH55",
+   "lookalike": "GASZRJ6WD2ZW2X2AZQQ7ERYWLVLQB24LWK6H3U5FJOBXEMD4Y2OGGH55",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBEUNV"
+  },
+  {
+   "real": "GAZXPXNIPANC75DI3IXDNJALOBK6RGHY3KQB2GXNDRA7C4V6A2W2ENRJ",
+   "lookalike": "GAZXEVNUQQAITWNB7XJFAP7RPEZILKXOQROB5ZERDTRI3X277T52ENRJ",
+   "pre": 4,
+   "suf": 5,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBEUNV"
+  },
+  {
+   "real": "GBFVU7QY6EMTYSF3WKH54CO5CE46BC72HOKZBBXH5YBJBLDVT3RNSNM2",
+   "lookalike": "GBFV6QOIBG3KXK22WTK5XHNFUUWYHXHPRYYHAMV4AVLDULEB5A7RSNM2",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBEUNV"
+  },
+  {
+   "real": "GBTTKA6GV5VK65YJVN32QTEHJ4RCV4PUV7C56MVIHNDX75FCJRWDHK43",
+   "lookalike": "GBTTJVGWFSAXRQMIW5GWON4OX2OPGUSQ5OQKDIWJTWRJNQM627ZOHK43",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBEUNV"
+  },
+  {
+   "real": "GBZMDWO56JHB2J2HHNZMT5A7DEB36SXPR2WIAP7BNWF7ZXBN56BAHU7J",
+   "lookalike": "GBZMA3N36QGHLNW37ZP2AYP4KEVACZPN4VC4A6EQX6VFPCBDEMXIHU7J",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBEUNV"
+  },
+  {
+   "real": "GC7DMW6ZA5HTN64PCVFE7L2ZUVV2RXNMNCG47TYYSVRXG5FJX5PMN4W5",
+   "lookalike": "GC7DVVZHURMILG5UN36P4IUJ76JM7Q7OMJZY3P4DPEMXN3UWBZETN4W5",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBEUNV"
+  },
+  {
+   "real": "GCKEZBUIRM6AFOSP6D3WQPVES7BTRSWA63B25XGXTW2CP22ZBMU7ZHOS",
+   "lookalike": "GCKEENBB52QYY3YUK66CBBKNBVZQT2VJLNUEMQPW4TRIDZVIIJHZZHOS",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBEUNV"
+  },
+  {
+   "real": "GCPG3UR7A2BFYA4Z7JR6REG2YAQSF7E3BIUHTT7IPDKEC3AMU3NZHB4Y",
+   "lookalike": "GCPGAQZZH3XGCMUEKAIJPB2O5SUJGZUWX634RFSU36QZNKLIYUHVHB4Y",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBEUNV"
+  },
+  {
+   "real": "GCVDG6ASDFEEQKAPM4PIJ63HKY2HQAUXGQ6XV6QFBG6GDXWO4CAFETAH",
+   "lookalike": "GCVDIYCEK23KLZL6C3I25RV56O54DFP5LCLITU6P3VBZ5BL66JVOETAH",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBEUNV"
+  },
+  {
+   "real": "GCZGJ3HH74ITP67FXUMA6PMLAEB557SNU76WZOY7QDPZQCJI7LJFHILO",
+   "lookalike": "GCZGDPRH4IISU5DGXHALOHISM3UUZZ5XUXL52VEYPH7CWKSHS7MZHILO",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBEUNV"
+  },
+  {
+   "real": "GD5N37GEV7BIBC5RE2NN7QANUGH3PMWSTRHW4TWTGBYIGNJLA63I6U2O",
+   "lookalike": "GD5NNQPNMUOXCIO7FFIOYSUX5O5J7XSWNAMRQOFZXIFFQ4DWQ6XW6U2O",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBEUNV"
+  },
+  {
+   "real": "GDDJOYEQL2B6OMOSL7BA6RSDA2KN5KTGIDETKUOJHAEP76XDIKFWDEP5",
+   "lookalike": "GDDJZX5IQIOURUCVZUBBXFN644RBAZPGUFJ6RCESBNPIBAQPRD2DDEP5",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBEUNV"
+  },
+  {
+   "real": "GDL2SW75SO24Z6N2LJBNEB3BBV5MC6PD5P4K4A4XLKMFDS4JRHEJANWF",
+   "lookalike": "GDL25DNFHZW4PYQ4BRFDJXFSGFGN2AKIIGR7Q7FBA2WVRG3ETB55ANWF",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBEUNV"
+  },
+  {
+   "real": "GDQHZWWWZ3AQOB7JLTYGOQNTNAPAIMXLJ6UPAB56RZMP2WW5EMQ5MEAR",
+   "lookalike": "GDQHSBIMQWRIO23G5XQ6EEXGEX3NETJ2C3EOZPF2XDPMPQXQXUZ6MEAR",
+   "pre": 4,
+   "suf": 4,
+   "expect": "STRONG",
+   "source": "census-matchlen:GBEUNV"
+  },
+  {
+   "real": "GBCUHRFJRYFVM3PB5OLPWKRUPYY7LMW3X7GDNVWA3RCGOMGXLHBPX5NT",
+   "lookalike": "GBTOV32BBCH3W4TQR3JJ7FMITLT77XB73QMN5UFZXEIVR3CAU4IZX5NT",
+   "pre": 2,
+   "suf": 4,
+   "expect": "SUFFIX",
+   "source": "census-loss:d5f3788bd02a0bd1e2071d1994d0d0c944a2b7378a131e8f288819dde4ee2b08"
+  },
+  {
+   "real": "GCA7JLP62TO2QYLUJBYD5JC6MEUQTNUTMPV4LE52R2KWPAUZ6OXQUBTD",
+   "lookalike": "GCX6762USISGZIIILVV75NWT5PO5OPKSMMXDAFFGIW3J6JEMOYP2UBTD",
+   "pre": 2,
+   "suf": 4,
+   "expect": "SUFFIX",
+   "source": "census-loss:8a241839ecd259b293191b457d974af4500177d6a8ded1c16cc6d92c5e7e8a32"
+  },
+  {
+   "real": "GAWMC6B2BFGF52WZZB7KJ6CFG2ATXL7YXXSUJAHYG33NBPFY6UD3HHH5",
+   "lookalike": "GCG6J7HBBI4JGDHLFGTGYTZ2U422TCKJTJA37Y7KUFPUV2GOLEY7HHH5",
+   "pre": 1,
+   "suf": 4,
+   "expect": "SUFFIX",
+   "source": "census-loss:f32b18d25f928e9604bf4c247752fa8e373fae10de86b64aa575473f93e80526"
+  },
+  {
+   "real": "GBOVZNBRN3GZJTVFEDFPZMASDGQJFPL4VNFCQNVSFOUX25MG2B2FJIWU",
+   "lookalike": "GBHGFHSXUOCOM237THEGYXJWKBO3D5QMHS6CTGNSVA5P772UCV3IJIWU",
+   "pre": 2,
+   "suf": 4,
+   "expect": "SUFFIX",
+   "source": "census-loss:d8dd25347e0990837c8ecfad0cba5cb2a92893c465a49f2b3de480987b620b56"
+  },
+  {
+   "real": "GBCUHRFJRYFVM3PB5OLPWKRUPYY7LMW3X7GDNVWA3RCGOMGXLHBPX5NT",
+   "lookalike": "GBTOV32BBCH3W4TQR3JJ7FMITLT77XB73QMN5UFZXEIVR3CAU4IZX5NT",
+   "pre": 2,
+   "suf": 4,
+   "expect": "SUFFIX",
+   "source": "census-loss:07a1943bcff14acddb277eb25319a22dae650e34bb0fe0d690e704a405e34215"
+  }
+ ]
+}
