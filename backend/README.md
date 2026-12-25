@@ -52,14 +52,14 @@ Without Docker: `cp backend/.env.example backend/.env`, set `DATABASE_URL`, then
 Tests, captured 2026-12-24:
 
 ```
-$ bun run test     # repo root, 09:50 UTC; the backend part of the output
-@doppel/backend test:  162 pass
-@doppel/backend test:  32 skip
-@doppel/backend test:  0 fail
-@doppel/backend test: Ran 194 tests across 11 files. [3.46s]
+$ bun run test     # backend/, 16:10 UTC (same command the root runner uses)
+ 179 pass
+ 35 skip
+ 0 fail
+Ran 214 tests across 13 files. [5.70s]
 ```
 
-The 32 skips are opt-in suites: `pipeline.db.test.ts` needs `TEST_DATABASE_URL` pointing at a database whose name contains `test`, and `registry.testnet.test.ts` needs `RUN_TESTNET_TESTS=1` because it writes a real report to the testnet registry with the attestor key.
+The skips are opt-in suites: `pipeline.db.test.ts` and `registry-replay.db.test.ts` need `TEST_DATABASE_URL` pointing at a database whose name contains `test`, and `registry.testnet.test.ts` needs `RUN_TESTNET_TESTS=1` because it writes a real report to the testnet registry with the attestor key.
 
 ## API
 
@@ -71,10 +71,19 @@ The 32 skips are opt-in suites: `pipeline.db.test.ts` needs `TEST_DATABASE_URL` 
 | `GET /v1/poisoners`, `/v1/poisoners/:address` | Poisoners, with funder, merge target, events and registry status | [feedRoutes.ts#L92](src/routes/feedRoutes.ts#L92), [#L109](src/routes/feedRoutes.ts#L109) |
 | `GET /v1/campaigns`, `/v1/campaigns/:id` | Funder rings | [feedRoutes.ts#L172](src/routes/feedRoutes.ts#L172), [#L194](src/routes/feedRoutes.ts#L194) |
 | `GET /v1/evidence/:tx` | The stored edges of one transaction | [feedRoutes.ts#L234](src/routes/feedRoutes.ts#L234) |
-| `POST /v1/check` | `{sender, destination, memo?}` to GO, WARN or BLOCK with reasons | [checkRoutes.ts#L17](src/routes/checkRoutes.ts#L17), [check.ts#L65](src/services/check.ts#L65) |
+| `POST /v1/check` | `{sender, destination, memo?, asset?}` to GO, WARN or BLOCK with reasons | [checkRoutes.ts](src/routes/checkRoutes.ts), [check.ts](src/services/check.ts) |
+| `POST /v1/paid/check` | The same check, sold over x402 (exact scheme, Stellar). 503 `PAID_CHECK_DISABLED` unless `X402_PAY_TO` is set | [paidCheckRoutes.ts](src/routes/paidCheckRoutes.ts), [config/x402.ts](src/config/x402.ts) |
 | `POST /wallet/relay` | Allowlisted Smart Account Kit transactions to OZ Channels (testnet) | [walletRoutes.ts#L55](src/routes/walletRoutes.ts#L55) |
 
-**The registry decides "listed".** For every recipient, `/v1/check` also asks the canonical testnet registry's `is_listed` (a free simulation), and an on-chain listing wins over the local gate. So a fresh node with an empty database still answers BLOCK for a listed poisoner. If the registry cannot be asked in time, the check fails open to local data and says so: `signals.registry.checked: false`. `signals.listedSource` is `"registry"`, `"local"` or `null`. Settings in [`.env.example`](.env.example): `REGISTRY_CHECK_ENABLED` (default on, off in tests), `REGISTRY_CHECK_TIMEOUT_MS` (default 1,500), `REGISTRY_CHECK_CACHE_MS` (default 60,000). `/v1/stats` reports the registry's own count under `registry.onChain` (`listed`, `exact`, `paused`, `ledger`).
+**The registry decides "listed".** For every recipient, `/v1/check` also asks the canonical testnet registry's `is_listed` (a free simulation), and an on-chain listing wins over the local gate. So a fresh node with an empty database still answers BLOCK for a listed poisoner. If the registry cannot be asked in time, the check fails open to local data and says so: `signals.registry.checked: false`. `signals.listedSource` is `"registry"`, `"local"` or `null`. Settings in [`.env.example`](.env.example): `REGISTRY_CHECK_ENABLED` (default on, off in tests), `REGISTRY_CHECK_TIMEOUT_MS` (default 1,500), `REGISTRY_CHECK_CACHE_MS` (default 60,000). `/v1/stats` reports the registry's own count under `registry.onChain` (`listed`, `exact`, `reason`, `gap`, `paused`, `ledger`).
+
+**Directory signals.** `/v1/check` uses the Stellar Expert directory (`/explorer/directory/<G>`) in two ways ([directorySignal.ts](src/services/directorySignal.ts)). When the database has no cached entry for the destination (a fresh node has none), it reads the entry live and feeds the tags into the shared `DIRECTORY_FLAG` (BLOCK on `malicious` or `unsafe`, unchanged). It also looks up the account that created the destination (the latest create_account the indexer stored, else the first creation Horizon knows). If that creator carries the `malicious` tag, it adds `CREATOR_FLAGGED`: WARN alone and BLOCK next to a lookalike reason (`LOOKALIKE`, `SUFFIX_LOOKALIKE`, `MUXED_LOOKALIKE`), because many `malicious` entries are scam token issuers, not poisoners. `signals.directoryCheck` is `{checked, role: "destination" | "creator" | null, name, creator}`; `checked: false` means the destination's entry could not be read and the verdict does without it (fails open). `signals.directory` keeps its `{name, tags}` shape. Requests carry only the address being checked, and a creator from Horizon is used only if it is a valid account id. The guards match the registry check: 1,500 ms per lookup, a 1 h LRU (404s included), at most 8 lookups in flight (beyond that the signal is missing), off in tests, and the request path never writes the DB cache. Settings: `DIRECTORY_CHECK_ENABLED`, `DIRECTORY_CHECK_TIMEOUT_MS`, `DIRECTORY_CHECK_CACHE_MS`.
+
+**Counterfeit assets.** An optional `asset` (`native` or `CODE:ISSUER`, validated; anything else is 400 `VALIDATION_ERROR`) adds `COUNTERFEIT_ASSET` when a well-known code (USDC, EURC, AQUA, yUSDC, yXLM, case-insensitive) comes from an issuer other than the real one. WARN alone; BLOCK when the issuer is a lookalike of the real issuer (same first-4 or last-4 rule as recipients) or is listed in the registry or tagged `malicious`/`unsafe` in the Stellar Expert directory. The issuer lookup runs only for counterfeit assets, in parallel with the other signals, and fails open (`issuerFlagged: null`). `signals.asset` is `null` without an asset, else `{given, imitates, issuerFlagged}`. Real issuers come from each issuer's `stellar.toml` (source and read date in [`packages/check/src/asset.ts`](../packages/check/src/asset.ts)), mainnet only. Calls without an asset are unchanged. In this backend's indexed mainnet payments from 2026-12-17 to 2026-12-25, 17,908 were "USDC" not issued by Circle (64 issuers, 3,151 recipients, a lower bound), mostly spam with lure memos; no counterfeit issuer was a lookalike of the real one.
+
+**The x402 paid check.** `POST /v1/paid/check` puts the `/v1/check` handler behind `@x402/fastify` 2.35.0. Paid requests are rate-limited before any facilitator call; the verdict is sent only after settlement, and a 4xx from the handler cancels settlement, so the payer is not charged for a bad request. Settings, validated at start (an invalid value stops the API with `FATAL: <variable> ...`): `X402_PAY_TO` (G or C address, muxed refused; empty turns the route off), `X402_PRICE` (default `$0.001`, USDC; atomic units when `X402_ASSET` is set), `X402_ASSET` (SEP-41 contract, for example the native XLM SAC), `X402_NETWORK` (`stellar:testnet` default, or `stellar:pubnet`), `X402_FACILITATOR_URL` (default `https://x402.org/facilitator`, https only except loopback). The route is not CORS-enabled for browsers. A facilitator failure reaches the client as a 502 carrying the facilitator's message, not a stack. One paid call settled on testnet: [`proofs/x402-paid-api.json`](../proofs/x402-paid-api.json).
+
+**The on-chain count survives restarts and RPC retention.** It is replayed from the registry's own `reported`/`revoked`/`configured` events ([registryCount.ts](src/services/registryCount.ts)), and every page is saved with its cursor in one transaction: `RegistryReplay` holds the position, `RegistryListing` each address's expiry (a revoke is stored as 0). On start the API serves the saved count at once, then resumes from the saved cursor. Testnet RPC keeps about 7 days while a listing lives 30, so after the deployment leaves retention only a saved replay can stay exact. `exact` is true only when the replay applied the `configured` event and every ledger after it. Otherwise `reason` says why: `deploy_outside_retention` (the first scan started after the deployment, as on a fresh database after about 2026-12-30) or `retention_gap` (the saved cursor fell behind retention, for example after more than 7 days down; `gap` gives the lost ledgers, kept until a redeploy). An "out of range" from a provider whose retention still covers the cursor is retried, not counted as a gap. RPC `queryEvents` (beta, deeper history) would allow a backfill, but the public testnet RPC answers `method not found` (checked 2026-12-24), so it is not used.
 
 Every input is validated with zod at the route (`zAddress` checks the strkey checksum). Errors are `{ success: false, error: { code, message }, data: null }`, never a stack. `GET /v1` is open CORS; browser `POST`s need an origin in `CORS_ORIGINS`.
 
@@ -100,6 +109,8 @@ The same sender to the real address it paid answers `GO` with `KNOWN_COUNTERPART
 | A page that ends partway through an operation is trimmed and resumed from the last whole op | [ingest.ts#L126](src/services/ingest.ts#L126) |
 | Dust matching (pure) | [detect.ts#L78](src/services/detect.ts#L78) |
 | Live tail and retention handling | [indexer.ts#L29](src/workers/indexer.ts#L29), [indexer.ts#L138](src/workers/indexer.ts#L138) |
+| On-chain listed count, persisted replay and gap detection | [registryCount.ts](src/services/registryCount.ts) |
+| Directory signals in `/v1/check` (live read on a cache miss, `CREATOR_FLAGGED`, fails open) | [directorySignal.ts](src/services/directorySignal.ts), [check.ts](src/services/check.ts) |
 | On-chain registry check in `/v1/check` (cached, fails open) | [check.ts#L109](src/services/check.ts#L109), [registryListing.ts#L52](src/services/registryListing.ts#L52) |
 | Reporting gate (one SQL predicate used by the attestor and `/v1/check`) | [attestation.ts#L114](src/services/attestation.ts#L114) |
 | Vetting: known services and issuers are held, unreachable directory fails closed | [vetting.ts#L22](src/services/vetting.ts#L22), [vetting.ts#L91](src/services/vetting.ts#L91) |
@@ -138,6 +149,7 @@ SUFFIX-only and MUXED-only addresses stay in the feed and answer WARN (`DETECTED
 
 - **Live detections are all STRONG so far.** The census found suffix-only losses on mainnet, but the live feed has recorded 0 SUFFIX events in its window (`byTier24h` shows only STRONG). The SUFFIX path is covered by tests and a recorded loss fixture.
 - **MUXED cannot come from the event stream** (CAP-67 encodes a muxed id and a MEMO_ID identically); only `getTransaction` tells them apart.
+- **A fresh database after about 2026-12-30 gets an inexact on-chain count** (`exact: false`, `reason: deploy_outside_retention`): the registry's deployment is then outside testnet RPC retention, and only listings reported in the last 7 days are counted. A node that saved its replay before then stays exact.
 - **Public RPC keeps 7 days**, so history starts at most 7 days back, and backfill is slow on keyless providers. Set `RPC_URLS` to a keyed provider for speed.
 - **The relay's daily cap is per process**, so several backend instances multiply it.
 - AI-reviewed only, no professional audit. The review found 3 high, 10 medium and 9 low; the highs (listing after one event, framing, no corrections) are addressed by the gate above.
