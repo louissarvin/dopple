@@ -8,10 +8,12 @@
 
 `doppel-policy` is an [OpenZeppelin stellar-accounts v0.8](https://github.com/OpenZeppelin/stellar-contracts) policy. Any OZ v0.8 smart account, including Smart Account Kit passkey wallets, installs it with one `add_policy` call next to a signer policy such as OZ simple threshold. From then on the wallet refuses transfers to lookalikes of addresses it paid before, and to destinations listed in `doppel-registry`. It can only block. It never authorizes anything on its own.
 
+`doppel-allowlist` is a second, separate OZ v0.8 policy for agent keys: on a `CallContract(token)` rule it lets the key pay only recipients the owner approved, at most 32 per rule. OZ v0.8.0 ships no recipient allowlist; see [Agent allowlist](#agent-allowlist-doppel-allowlist).
+
 ![soroban-sdk](https://img.shields.io/badge/soroban--sdk-30.0.0-111111)
 ![target](https://img.shields.io/badge/target-wasm32v1--none-111111)
 ![OZ](https://img.shields.io/badge/OZ%20smart%20accounts-v0.8.0-111111)
-![tests](https://img.shields.io/badge/cargo%20test-132%20passing-111111)
+![tests](https://img.shields.io/badge/cargo%20test-144%20passing-111111)
 ![network](https://img.shields.io/badge/network-testnet%20only-111111)
 
 </div>
@@ -30,7 +32,8 @@
 - [Error codes](#error-codes)
 - [Variant codes](#variant-codes)
 - [Build metadata](#build-metadata)
-- [Tests (132)](#tests-132)
+- [Agent allowlist](#agent-allowlist-doppel-allowlist)
+- [Tests (144)](#tests-144)
 - [Budget and limits](#budget-and-limits)
 - [Fuzzing](#fuzzing-fuzz)
 - [Lookalike grinder](#lookalike-grinder-toolsgrind)
@@ -62,28 +65,34 @@ Works with OZ v0.8.0 accounts (the wasm the SAK testnet and mainnet wallets run)
 |---|---|---|---|
 | `doppel-policy` 0.2.0 | [`CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF`](https://stellar.expert/explorer/testnet/contract/CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF) | `ac17fb93...546286a` | 17,280 ledgers |
 | `doppel-registry` 0.2.0 | [`CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE`](https://stellar.expert/explorer/testnet/contract/CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE) | `efd895ee...3f0ffc` | 17,280 ledgers |
+| `doppel-allowlist` 0.1.0 | [`CAKHK5I3RBCZKSWZ2GVBGH2Y6KRGO2XDR5623XYIMWAR4BK2D3LDE7D3`](https://stellar.expert/explorer/testnet/contract/CAKHK5I3RBCZKSWZ2GVBGH2Y6KRGO2XDR5623XYIMWAR4BK2D3LDE7D3) | `c6fe550e...454924` | none: no admin, not upgradeable |
 
-Admin of both: `GCPMPPLQ7SMWCMAFIGTHBCNLM2RWXXBQDY6EVKFORKLKSVHJIJKRSLFH`. Attestor: `GD4CLERVAN7NS2ITNXTBXBHBDOHRN7NHWJIO5OTJAJ4D5ZAZJXHZFVRA`. Both are published in the Stellar Registry as `unverified/doppel-policy` and `unverified/doppel-registry`. Full record, including the three superseded pairs and why each was replaced: [`../deployments/testnet.json`](../deployments/testnet.json).
+Admin of both: `GCPMPPLQ7SMWCMAFIGTHBCNLM2RWXXBQDY6EVKFORKLKSVHJIJKRSLFH`. Attestor: `GD4CLERVAN7NS2ITNXTBXBHBDOHRN7NHWJIO5OTJAJ4D5ZAZJXHZFVRA`. Both are published in the Stellar Registry as `unverified/doppel-policy` and `unverified/doppel-registry`. The allowlist has no admin; it was deployed on 2026-12-25 from a local `stellar contract build` (upload [`ce918a9f`](https://stellar.expert/explorer/testnet/tx/ce918a9f5627cc8d6600301f4c14a752493037d10caa1b0940f5967d0b757a15), deploy [`63656603`](https://stellar.expert/explorer/testnet/tx/636566031200de67fadfa7b33051ef6d8de1d70ed304a7a7dcf2218a51ceec28)). Full record, including the three superseded pairs and why each was replaced: [`../deployments/testnet.json`](../deployments/testnet.json).
+
+**Source-verified.** The [Soroban Verifier](https://sv.blocksmith.co/query) (57Blocks) rebuilt all three deployed wasm files from uploaded source in its pinned environment (Stellar CLI 30.1.0, Rust 1.100.1) and published a byte-for-byte match on 2026-12-25: policy and registry from commit `57267a7`, the allowlist from this directory as of 2026-12-25. Reports and job ids are in `deployments/testnet.json` under `.contracts.*.sourceVerification`. A verdict means the source rebuilds to the deployed bytes; it is not an audit. Stellar Expert still shows no badge.
+
+**Pending policy upgrade (0.2.0 to 0.2.1).** Proposed through the policy's own timelock on 2026-12-25 (upload [`c79f8a6d`](https://stellar.expert/explorer/testnet/tx/c79f8a6d1a8e57103b4cf5b28b288d6143c2bfcdc7b697bf6492319d28873812), proposal [`7304d2e7`](https://stellar.expert/explorer/testnet/tx/7304d2e786bf9e1d59f391aba0239f0a5d3f383826aaa149d831bfbf416e0d16), published as `unverified/doppel-policy@0.2.1` in [`c6403810`](https://stellar.expert/explorer/testnet/tx/c64038105c6b9025fb2f362a9daa7fe5aa8a99d40f71307d71efce18a8c9b5ab)). Only `binver` changes. The new wasm `89072c7f...755ad0` was built with `scripts/ci/contracts-build.sh` in the pinned image and records `bldimg`, `bldopt` and `source_repo=github:louissarvin/dopple`, but no `source_sha256` or `source_uri`, because no release archive exists yet. `execute_upgrade` is accepted from ledger 6,449,096 to 6,466,376 (about 2026-12-26 07:12 to 2026-12-27 07:12 UTC); `pending_upgrade` returns the eta and hash. Until it runs, the live wasm is `ac17fb93`. Record: [`../proofs/policy-upgrade.json`](../proofs/policy-upgrade.json).
 
 ## Run and test
 
 ```bash
 cd contracts
-stellar contract build   # target/wasm32v1-none/release/doppel_{policy,registry}.wasm
+stellar contract build   # target/wasm32v1-none/release/doppel_{policy,registry,allowlist}.wasm
 cargo test
 ```
 
-Result on 2026-12-24 (Stellar CLI 30.1.0, rustc 1.100.1):
+Result on 2026-12-25 (Stellar CLI 30.1.0, rustc 1.100.1):
 
 ```
+test result: ok. 12 passed; 0 failed   (doppel-allowlist tests/allowlist.rs)
 test result: ok. 41 passed; 0 failed   (doppel-policy tests/policy.rs)
 test result: ok. 20 passed; 0 failed   (doppel-policy tests/guarantees.rs)
 test result: ok. 30 passed; 0 failed   (doppel-registry)
 ...
-passed 132 failed 0 ignored 0          (sum of every "test result" line)
+passed 144 failed 0 ignored 0          (sum of every "test result" line)
 ```
 
-`cargo test` works on a fresh clone without building first. The test-only crate `test-wasm` runs `stellar contract build` from its `build.rs` (into `target/test-wasm`), so the policy tests load the same optimized wasm that gets deployed. You need `stellar` 30.x on `PATH` and `rustup target add wasm32v1-none`.
+`cargo test` works on a fresh clone without building first. The test-only crate `test-wasm` runs `stellar contract build` from its `build.rs` (into `target/test-wasm`), so the policy and allowlist tests load the same optimized wasm that gets deployed. You need `stellar` 30.x on `PATH` and `rustup target add wasm32v1-none`.
 
 Demo "v1" policy without the muxed rule (cargo feature `muxed`, on by default), in its own target dir so it does not overwrite the default artifact:
 
@@ -101,6 +110,7 @@ CARGO_TARGET_DIR=target/v1 stellar contract build --package doppel-policy --no-d
 | Error enum | [lib.rs#L143](doppel-policy/src/lib.rs#L143) |
 | Enforce logic: signers, recipient decode, history, registry | [check.rs#L28](doppel-policy/src/check.rs#L28), [check.rs#L74](doppel-policy/src/check.rs#L74), [check.rs#L151](doppel-policy/src/check.rs#L151), [check.rs#L220](doppel-policy/src/check.rs#L220), [check.rs#L234](doppel-policy/src/check.rs#L234), [check.rs#L347](doppel-policy/src/check.rs#L347) |
 | Matching rule (STRONG, SUFFIX, fingerprints) | [doppel-match/src/lib.rs#L45](doppel-match/src/lib.rs#L45), [lib.rs#L105](doppel-match/src/lib.rs#L105) |
+| Allowlist: `enforce`, `install`, `add_recipient`, `remove_recipient`, error enum | [lib.rs#L114](doppel-allowlist/src/lib.rs#L114), [lib.rs#L146](doppel-allowlist/src/lib.rs#L146), [lib.rs#L193](doppel-allowlist/src/lib.rs#L193), [lib.rs#L214](doppel-allowlist/src/lib.rs#L214), [lib.rs#L51](doppel-allowlist/src/lib.rs#L51) |
 | Registry: `report`, `revoke_batch`, `pause`, `is_listed`, `threat` | [lib.rs#L187](doppel-registry/src/lib.rs#L187), [lib.rs#L249](doppel-registry/src/lib.rs#L249), [lib.rs#L271](doppel-registry/src/lib.rs#L271), [lib.rs#L286](doppel-registry/src/lib.rs#L286), [lib.rs#L291](doppel-registry/src/lib.rs#L291) |
 
 ## Claims and how to check them
@@ -114,7 +124,7 @@ Run the `stellar` commands from a directory without a project `.env`. Any funded
 | The registry is live and not paused | `... --id CDT4WYV3...COGE ... -- is_paused` | `false` |
 | A mainnet poisoner is listed | `... -- is_listed --addr GDEH7BILQDTZNMWPB6YYFZICYJMYK2RFADBZQU5F2TNTBUIKEUO7GKNI` | `true`; its real twin `GDEHTVGU...GKNI` gives `false` |
 | Listings expire | `... -- threat --addr GDEH7BIL...GKNI` | `{"expires":6933413,"first_seen":6415013,"last_seen":6415013,"variant":1}` |
-| 132 tests pass | `cargo test` | 132 passed, 0 failed |
+| 144 tests pass | `cargo test` | 144 passed, 0 failed (2026-12-25) |
 | A full guarded transfer fits mainnet limits | `cargo test -p doppel-policy --test policy mainnet_limits -- --nocapture` | worst case 4,602,476 CPU instructions, 3,924,892 bytes |
 
 The on-chain behavior (each `#39xx` refusal landing as a FAILED testnet transaction) is in [`../proofs`](../proofs/README.md).
@@ -126,7 +136,8 @@ The on-chain behavior (each `#39xx` refusal landing as a FAILED testnet transact
 | `doppel-match` | `no_std` lib | Lookalike rule shared with `packages/check`. `fp` = first 4 + last 4 strkey chars, `suf` = last 4, plus muxed (`M`/`W`) variants that use `MuxedAddress::to_strkey()`. STRONG = same kind, not equal, shared prefix >= 4 and suffix >= 4. SUFFIX = same kind, not equal, shared suffix >= 4. |
 | `doppel-registry` | contract | Threat registry. The attestor `report`s addresses with a lifetime. The admin can `revoke`/`revoke_batch` them, instantly `pause` the whole registry (while paused, nothing is listed), and rotate the attestor or hand over admin after a fixed delay. Entries live in **temporary** storage, so an expired threat can never be auto-restored, and each carries an explicit `expires` ledger because anyone can extend a temporary entry's TTL. The lifetime is clamped to `max_ttl()`, since temporary `extend_ttl` traps above the max. `is_listed` never calls `require_auth`. |
 | `doppel-policy` | contract | The OZ policy (`install`, `uninstall`, `enforce`). It refuses to be a rule's only policy, so a signer policy always sits next to it, and policies are ANDed. See "What the code guarantees". |
-| `test-wasm` | test-only lib | Exposes the policy and registry wasm built by `stellar contract build` to the tests. |
+| `doppel-allowlist` | contract | OZ policy for agent rules: only a `transfer` to an approved recipient passes. See [Agent allowlist](#agent-allowlist-doppel-allowlist). |
+| `test-wasm` | test-only lib | Exposes the policy, registry and allowlist wasm built by `stellar contract build` to the tests. |
 
 ## What the code guarantees
 
@@ -203,7 +214,7 @@ OZ #1039 caveats for owners and wallet builders:
 - Never create a `CallContract(DOPPEL)` rule, or any rule that can reach `execute(policy, ..)`, with weaker signers than rule 0. That rule controls overrides (`allow`) and history (`remember`) for every rule.
 - Keep agent keys on `CallContract(token)` rules with [threshold, Doppel].
 - Do not put Doppel on a social-recovery rule. Recovery completes with an empty signer set, which Doppel refuses (`#3901`).
-- OZ `recipient_guard` composes with Doppel on an agent rule (a fixed payee list plus lookalike checks, within OZ's limit of 5 policies per rule).
+- A payee list composes with Doppel on an agent rule (a fixed list plus lookalike checks, within OZ's limit of 5 policies per rule): `doppel-allowlist` for v0.8 accounts today, or OZ `recipient_guard`, which is on OZ `main` and `v0.9.0-rc.1` but not in v0.8.0.
 
 ## Error codes
 
@@ -233,6 +244,20 @@ OZ reserves 3900 to 3999 for third-party policies. Callers see an auth failure, 
 
 Registry errors: `1 EmptyBatch`, `2 BatchTooLarge` (over 50), `3 BadLifetime` (0), `4 NotListed`, `5 NoPendingAdmin`, `6 NoPendingChange`, `7 Timelocked`, `8 ProposalExpired`, `9 DelayTooShort`, `10 DelayTooLong`. The registry constructor is `(admin, attestor, delay)`, with `delay` in `MIN_DELAY..=MAX_DELAY` (10 to 535,680).
 
+Allowlist errors (`doppel-allowlist`, also in the third-party range):
+
+| Code | Name | Meaning |
+|---|---|---|
+| 3930 | `RecipientNotApproved` | The transfer's recipient (muxed resolved to its base) is not on the rule's list |
+| 3931 | `NotTransfer` | A call on the rule other than `transfer`, or a non-contract context |
+| 3932 | `OnlyCallContract` | Install on a rule type other than `CallContract` |
+| 3933 | `TooManyRecipients` | More than 32 approved recipients for one rule |
+| 3934 | `NotInstalled` | No list for this account and rule |
+| 3935 | `AlreadyInstalled` | Install where a list already exists |
+| 3936 | `NoSigner` | No authenticated rule signer |
+| 3937 | `NeedsSignerPolicy` | The allowlist would be the rule's only policy |
+| 3938 | `BadArgs` | The transfer's recipient argument is missing or not an address |
+
 ## Variant codes
 
 `report(addrs, lifetime, variant)` stores `variant: u32` on each listing, `threat(addr)` returns it, and the `reported` event carries it. The contract stores the value opaquely and never interprets it. The backend attestor writes bit flags, ORed together:
@@ -248,22 +273,33 @@ For example, `9` means `STRONG` + `MEMO_COPY`.
 
 ## Build metadata
 
-Both contracts embed SEP-49 `binver` = `0.2.0` (`contractmeta!`), so watchers can read the version of a proposed wasm during its delay. SEP-46/SEP-58 source metadata is added at build time, so it always names the commit that was actually built:
+The deployed policy and registry embed SEP-49 `binver` = `0.2.0` (`contractmeta!`; the policy source is now `0.2.1`, see the pending upgrade above), so watchers can read the version of a proposed wasm during its delay. Release builds run `scripts/ci/contracts-build.sh` in the digest-pinned `stellar/stellar-cli` image. They embed `bldimg`, `bldopt`, `source_sha256` and `source_uri` (SEP-58) and `source_repo` (SEP-55), and `scripts/ci/sep58-verify.sh` rebuilds each wasm from only its own metadata and compares bytes. See [docs/RELEASE.md](../docs/RELEASE.md).
 
-```bash
-stellar contract build \
-  --meta source_repo=<public repo URL> \
-  --meta source_rev=$(git rev-parse HEAD) \
-  --meta bldimg=<pinned stellar-cli image digest>
-```
+The pinned image rebuilds the deployed testnet wasm byte for byte (policy `ac17fb93...286a`, registry `efd895ee...0ffc`); `scripts/ci/check-deployed.sh` checks it against the chain.
 
-`source_repo` is blank in the deployed wasm because the repository is not public yet. Every `DoppelError` and `RegistryError` variant has a doc comment, which the contract spec carries (`SCSpecUDTErrorEnumCaseV0.doc`). SAK and generated bindings decode names from it.
+`source_repo` is blank in the deployed wasm; the pending 0.2.1 policy wasm records it. Every `DoppelError` and `RegistryError` variant has a doc comment, which the contract spec carries (`SCSpecUDTErrorEnumCaseV0.doc`). SAK and generated bindings decode names from it.
+
+`doppel-allowlist` embeds `binver` = `0.1.0` and a doc comment on every error variant. Its deployed wasm (`c6fe550e...4924`) came from a local `stellar contract build`, not the pinned release image, and carries no SEP-58 source metadata; a local rebuild on 2026-12-25 gave the same hash, and so did the Soroban Verifier's.
 
 ### Demo v1
 
 v1 still records muxed history but does not enforce `#3904`. Demo proof 5 deploys v1 with `upgrade_delay` = 10 (the minimum, labeled), lets a muxed lookalike through, then calls `propose_upgrade` and, after the delay (and before it expires, 10 ledgers later), `execute_upgrade` with the default build's hash. The same payment then fails on every installed wallet, which `v1_passes_muxed_lookalike_until_one_upgrade_blocks_it_on_three_wallets` runs on the real artifacts.
 
-## Tests (132)
+## Agent allowlist (`doppel-allowlist`)
+
+For an agent key on a `CallContract(token)` rule, OZ v0.8.0 offers a budget (spending limit) but no way to say "only these payees". `doppel-allowlist` adds that, with the OZ v0.8 `Policy` shape (`install`, `enforce`, `uninstall`) and the same hand-copied `ContextRule` types as `doppel-policy` ([`oz.rs`](doppel-allowlist/src/oz.rs)).
+
+- Install params `AllowlistParams { recipients: Vec<Address> }`, duplicates dropped, at most `MAX_RECIPIENTS` = 32 (`#3933`). State is one persistent entry per (account, rule id).
+- `install`, `enforce`, `uninstall`, `add_recipient` and `remove_recipient` all call `require_auth` on the account.
+- `install` accepts only a `CallContract` rule (`#3932`) that lists another policy (`#3937`). On a `Default` rule it would refuse the account's own governance calls.
+- `enforce` passes only `transfer` (`#3931` otherwise, as OZ spending limit does), reads `to` as a `MuxedAddress`, resolves M/W to the base, and refuses a base that is not approved (`#3930`). It also refuses an empty authenticated-signer set (`#3936`), because OZ v0.8 skips its own signer check once a rule has policies.
+- `add_recipient` / `remove_recipient` take `(account, rule_id, recipient)` and emit `recipient_added` / `recipient_removed`. The owner calls them directly; the account's `__check_auth` then matches the call against its rules, and a `CallContract(token)` agent rule never matches a call into the allowlist, so the agent cannot widen its own list (tested, and refused at simulation on testnet with OZ `#3002`).
+- Views: `recipients(account, rule_id)` and `is_approved(account, rule_id, recipient)`, no auth.
+- No admin, no upgrade, no constructor.
+
+Limits: muxed recipients resolve to their base, so approving an exchange's `G...` approves every deposit id at it (OZ `recipient_guard` on `main` matches muxed addresses exactly). Removing the allowlist from a rule that holds Doppel follows Doppel's rule: remove Doppel first, then the allowlist, then add Doppel back. AI-written and tested, not audited. Testnet proofs: [`../proofs/agent-allowlist.json`](../proofs/agent-allowlist.json).
+
+## Tests (144)
 
 The test token is a real Stellar Asset Contract. G recipients get a classic account and trustline in the test ledger (through the SDK host, as the SDK's own SAC tests do). Test amounts are whole units of the 7-decimal asset.
 
@@ -276,6 +312,8 @@ Shared vectors: `packages/check/vectors.json` holds 59 live mainnet pairs (44 ST
 **doppel-match (15)**: `all_census_pairs_classify_as_labeled`, `census_pairs_through_host_strkeys_match_fingerprints`, `loss_pairs_are_suffix_only_and_rejected_by_suffix_tier`, `equal_addresses_never_match`, `kind_mismatch_never_matches`, `length_mismatch_never_matches`, `unrelated_random_pairs_do_not_match`, `muxed_m_lookalikes_classify`, `muxed_prints_use_full_strkey_and_base`, `plain_destination_has_no_muxed_prints`, `w_muxed_contract_prints_and_kind`, `muxed_w_lookalikes_classify_and_parse_as_muxed_address`. Properties (proptest): `middle_changes_keep_a_strong_match` (valid strkeys, middle changed with the checksum compensated), `an_address_never_matches_itself`, `short_suffix_is_never_a_match`.
 
 **doppel-registry (30)**: `reported_address_is_listed_with_metadata`, `unreported_address_is_not_listed`, `is_listed_requires_no_auth`, `listing_ends_after_expires_ledger`, `lifetime_is_clamped_to_max_ttl_instead_of_trapping`, `third_party_ttl_extension_does_not_extend_listing`, `expired_entry_is_gone_after_ttl_and_cannot_be_restored`, `rereport_keeps_first_seen_and_never_shortens_expiry`, `batch_report_lists_every_address`, `report_by_non_attestor_is_rejected`, `report_rejects_empty_oversized_and_zero_lifetime`, `admin_revoke_delists`, `revoke_by_non_admin_is_rejected`, `revoke_of_unlisted_address_fails`, `attestor_rotation_waits_for_delay_then_applies`, `attestor_rotation_by_non_admin_is_rejected`, `proposals_expire_after_their_window`, `constructor_rejects_delay_above_maximum`, `constructor_rejects_delay_below_minimum`, `extend_keeps_instance_alive_without_auth`, `privileged_actions_emit_events`, `admin_transfer_is_two_step`, `transfer_admin_by_non_admin_is_rejected`, `accept_admin_needs_the_nominee`, `current_admin_can_cancel_a_stolen_key_handover`, `pause_hides_every_listing_until_unpause`, `pause_by_non_admin_is_rejected`, `revoke_batch_delists_listed_addresses_and_skips_others`, `revoke_batch_is_admin_only_and_bounded`. Property (proptest): `expires_never_decreases_on_rereport`.
+
+**doppel-allowlist (12)**, in `doppel-allowlist/tests/allowlist.rs`, on the same real OZ account, verifier and threshold wasm through doppel-policy's test world. Account auth is real ed25519 throughout; two tests call the policy directly with narrow `mock_auths` for the account to reach its internal guards: `approved_recipient_is_paid_and_unapproved_is_refused`, `muxed_recipients_resolve_to_their_base`, `install_caps_recipients_after_dropping_duplicates`, `cap_error_code_is_too_many_recipients`, `owner_edits_the_list_and_the_agent_cannot` (the agent's own `add_recipient` fails `__check_auth` with OZ `3002` UnvalidatedContext), `only_transfer_passes_on_the_rule`, `install_needs_a_call_contract_rule_and_a_signer_policy`, `enforce_refuses_without_a_signer_or_a_list`, `removing_the_rule_or_the_policy_drops_the_list`, `two_rules_and_two_wallets_keep_separate_lists`, `doppel_still_blocks_an_approved_but_listed_recipient`. Property (proptest): `passes_iff_approved`.
 
 **doppel-policy (87)**, against the real OZ account and threshold wasm, with a real SAC.
 
@@ -353,7 +391,7 @@ cargo +nightly fuzz run --sanitizer=thread --build-std --fuzz-dir fuzz match_str
 cargo +nightly fuzz run --sanitizer=thread --build-std --fuzz-dir fuzz policy_recipient -- -max_total_time=60
 ```
 
-`--sanitizer=thread --build-std` is the guide's macOS workaround (rs-soroban-sdk#1056); the contract crates' `cdylib` does not link under the default sanitizer there. The fuzz runs were done on 2026-12-23 during development and were not rerun for this README; they found no crash. Nothing runs them in CI yet.
+`--sanitizer=thread --build-std` is the guide's macOS workaround (rs-soroban-sdk#1056); the contract crates' `cdylib` does not link under the default sanitizer there. Rerun on 2026-12-24 for 300 seconds per target on an Apple Silicon laptop: `match_strkey` ran 174,503 inputs and `policy_recipient` ran 23,937 inputs (5,177 coverage edges), with no crash, panic or artifact. Nothing runs them in CI yet.
 
 - `match_strkey`: for raw bytes and for valid G and M strkeys, `classify` is total and symmetric, fingerprints are exact strkey slices, and equal fingerprints of distinct keys are exactly STRONG.
 - `policy_recipient`: for any call shape and argument values (any built-in name, `execute`, removals, unknown calls, strict or not), `enforce` either passes or fails with a Doppel error from 3901 to 3918, never with a host trap or a panic. Auth is mocked there; account auth is covered by the test suite.
