@@ -57,6 +57,9 @@ describe('input validation', () => {
     [{ sender: G, destination: G, memo: { type: 'id', value: 'x'.repeat(200) } }, 'memo too long'],
     [{ sender: G, destination: G, memo: { type: 'evil', value: '1' } }, 'unknown memo type'],
     [{ sender: G, destination: G, extra: true }, 'unknown key'],
+    [{ sender: G, destination: G, asset: 'USDC' }, 'asset without issuer'],
+    [{ sender: G, destination: G, asset: `USDC:${BAD_CHECKSUM}` }, 'asset issuer bad checksum'],
+    [{ sender: G, destination: G, asset: 'XLM:native' }, 'malformed asset'],
     [[G, G], 'array body'],
   ];
   for (const [payload, why] of bodies) {

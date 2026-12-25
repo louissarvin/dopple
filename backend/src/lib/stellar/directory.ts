@@ -11,9 +11,10 @@ export interface DirectoryInfo {
 
 const inflight = new Map<string, Promise<DirectoryInfo | null>>();
 
-async function fetchEntry(address: string): Promise<DirectoryInfo | null> {
+/** One directory read; the URL carries only the address. Throws on network errors and non-404 failures. */
+export async function fetchDirectoryEntry(address: string, timeoutMs = 5000): Promise<DirectoryInfo> {
   const res = await fetch(`${STELLAR_EXPERT_URL}/explorer/directory/${address}`, {
-    signal: AbortSignal.timeout(5000),
+    signal: AbortSignal.timeout(timeoutMs),
     headers: { accept: 'application/json' },
   });
   if (res.status === 404) return { found: false, name: null, domain: null, tags: [] };
@@ -50,11 +51,9 @@ export async function getDirectory(address: string): Promise<DirectoryInfo | nul
 
   const p = (async () => {
     try {
-      const info = await fetchEntry(address);
-      if (info) {
-        const data = { ...info, fetchedAt: new Date() };
-        await prismaQuery.directoryEntry.upsert({ where: { address }, create: { address, ...data }, update: data });
-      }
+      const info = await fetchDirectoryEntry(address);
+      const data = { ...info, fetchedAt: new Date() };
+      await prismaQuery.directoryEntry.upsert({ where: { address }, create: { address, ...data }, update: data });
       return info;
     } catch (err) {
       logger.warn({ address, err: (err as Error).message }, 'directory lookup failed');

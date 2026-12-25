@@ -79,3 +79,15 @@ export async function lookupCreator(account: string): Promise<string | null> {
   const op = page?._embedded.records[0];
   return op?.type === 'create_account' && op.account === account ? (op.funder ?? null) : null;
 }
+
+/** Request-path variant of lookupCreator: one attempt, short timeout. Throws on failure; null when there is no creator. */
+export async function fetchCreatorOnce(account: string, timeoutMs: number): Promise<string | null> {
+  const res = await fetch(`${HORIZON_URL}/accounts/${account}/operations?order=asc&limit=1`, {
+    signal: AbortSignal.timeout(timeoutMs),
+    headers: { accept: 'application/json' },
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`Horizon HTTP ${res.status}`);
+  const op = ((await res.json()) as Page)._embedded?.records?.[0];
+  return op?.type === 'create_account' && op.account === account ? (op.funder ?? null) : null;
+}

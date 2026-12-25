@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { FastifyReply } from 'fastify';
-import { parseAddress } from '@doppel/check';
+import { parseAddress, parseAsset } from '@doppel/check';
 import { handleValidationError } from './errorHandler.ts';
 
 /** Any payable strkey (G, M, C, W) with a valid checksum. */
@@ -24,6 +24,12 @@ export const zTxHash = z.string().regex(/^[0-9a-f]{64}$/, 'must be a 64-char low
 export const zEventCursor = z.string().regex(/^[0-9a-f]{64}:\d{1,5}:\d{1,5}$/, 'invalid cursor');
 
 export const zLimit = z.coerce.number().int().min(1).max(100).default(50);
+
+/** SEP-11 asset: `native` or `CODE:ISSUER` with a G issuer. */
+export const zAsset = z
+  .string()
+  .max(69)
+  .refine((s) => parseAsset(s) !== null, 'must be native or CODE:ISSUER (1 to 12 alphanumerics, a G issuer)');
 
 export const zMemo = z.union([
   z.string().max(64),
