@@ -1,4 +1,5 @@
 /** Centralized env config. Import from here instead of reading process.env elsewhere. */
+import { parseX402Config, type X402Config } from './x402.ts';
 
 const requiredEnvVars: string[] = ['DATABASE_URL'];
 
@@ -85,6 +86,10 @@ export const RPC_URLS: string[] = list('RPC_URLS', [
 ]);
 export const HORIZON_URL: string = process.env.HORIZON_URL || 'https://horizon.stellar.org';
 export const STELLAR_EXPERT_URL: string = process.env.STELLAR_EXPERT_URL || 'https://api.stellar.expert';
+/** /v1/check reads the Stellar Expert directory for the destination and its creator (malicious tag). */
+export const DIRECTORY_CHECK_ENABLED: boolean = bool('DIRECTORY_CHECK_ENABLED', !IS_TEST);
+export const DIRECTORY_CHECK_TIMEOUT_MS: number = num('DIRECTORY_CHECK_TIMEOUT_MS', 1500, 200, 10_000);
+export const DIRECTORY_CHECK_CACHE_MS: number = num('DIRECTORY_CHECK_CACHE_MS', 3_600_000, 0, 86_400_000);
 export const RPC_TIMEOUT_MS: number = num('RPC_TIMEOUT_MS', 20_000, 1000, 120_000);
 
 // Indexer
@@ -159,6 +164,16 @@ export const RELAY_RATE_LIMIT_MAX: number = num('RELAY_RATE_LIMIT_MAX', 5, 1, 10
 /** Relayed transactions per UTC day across all clients, so a leaked origin cannot drain the Channels budget. */
 export const RELAY_DAILY_CAP: number = num('RELAY_DAILY_CAP', 200, 1, 1_000_000);
 export const RELAY_BODY_LIMIT_BYTES: number = num('RELAY_BODY_LIMIT_BYTES', 65_536, 1024, 1_048_576);
+
+// Paid check (POST /v1/paid/check) sold over x402. Off unless X402_PAY_TO is set; the free /v1/check is unchanged.
+export const X402: X402Config | null = (() => {
+  try {
+    return parseX402Config(process.env);
+  } catch (e) {
+    process.stderr.write(`FATAL: ${(e as Error).message}\n`);
+    process.exit(1);
+  }
+})();
 
 // Retention
 export const EDGE_RETENTION_DAYS: number = num('EDGE_RETENTION_DAYS', 30, 1, 365);

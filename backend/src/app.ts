@@ -9,6 +9,7 @@ import { feedRoutes } from './routes/feedRoutes.ts';
 import { checkRoutes } from './routes/checkRoutes.ts';
 import { healthRoutes } from './routes/healthRoutes.ts';
 import { walletRoutes, type WalletRouteOptions } from './routes/walletRoutes.ts';
+import { paidCheckRoutes, type PaidCheckRouteOptions } from './routes/paidCheckRoutes.ts';
 
 class RateLimitError extends Error {
   statusCode = 429;
@@ -26,7 +27,7 @@ function corsFor(req: FastifyRequest): { origin: boolean | string | string[]; me
   return { origin: false, methods: [] };
 }
 
-export async function buildApp(opts: { wallet?: WalletRouteOptions } = {}): Promise<FastifyInstance> {
+export async function buildApp(opts: { wallet?: WalletRouteOptions; paidCheck?: PaidCheckRouteOptions } = {}): Promise<FastifyInstance> {
   const app = Fastify({
     loggerInstance: logger as FastifyBaseLogger,
     // Fastify accepts a hop count at runtime; its typings only list the other forms.
@@ -77,6 +78,7 @@ export async function buildApp(opts: { wallet?: WalletRouteOptions } = {}): Prom
   await app.register(healthRoutes);
   await app.register(feedRoutes, { prefix: '/v1' });
   await app.register(checkRoutes, { prefix: '/v1' });
+  await app.register(paidCheckRoutes, { prefix: '/v1/paid', ...opts.paidCheck });
   await app.register(walletRoutes, { prefix: '/wallet', ...opts.wallet });
 
   return app;
