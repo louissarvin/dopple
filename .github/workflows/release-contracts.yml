@@ -1,0 +1,196 @@
+# Verified-source release of doppel-policy and doppel-registry. See docs/RELEASE.md.
+#
+# SEP-58: built in the digest-pinned stellar/stellar-cli image with bldimg, bldopt, source_sha256
+#         and source_uri meta, then independently rebuilt by stellar-contract-verify before release.
+# SEP-55: source_repo=github:<owner>/<repo> meta plus a GitHub build-provenance attestation.
+name: Release contracts
+
+on:
+  push:
+    tags: ["contracts-v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to release, e.g. contracts-v0.3.0 (its version must equal the contracts' binver)"
+        required: true
+        type: string
+      publish_testnet:
+        description: "Publish the release wasm to the Stellar Registry on testnet (needs the testnet-registry environment)"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: release-contracts-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  STELLAR_CLI_VERSION: "30.1.0"
+  # stellar-cli 30.1.0, rust 1.100.1, linux/amd64 single-arch manifest (tag 30.1.0-rust1.100.1-slim-trixie-amd64).
+  BLDIMG: docker.io/stellar/stellar-cli@sha256:e52b73bd1ddd4509663ce0ce9f962801361076af62e6a474dab2f271f49c6ca5
+
+jobs:
+  build:
+    name: Build in pinned image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.ref.outputs.tag }}
+      version: ${{ steps.ref.outputs.version }}
+    steps:
+      - name: Resolve tag
+        id: ref
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          [[ "$TAG" =~ ^contracts-v([0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?)$ ]] || { echo "::error::tag '$TAG' is not contracts-v<semver>"; exit 1; }
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ steps.ref.outputs.tag }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Tag must be on the default branch
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: git merge-base --is-ancestor HEAD "origin/$DEFAULT_BRANCH" || { echo "::error::tag is not on $DEFAULT_BRANCH"; exit 1; }
+      # Host CLI only writes the source archive and reads meta; the build runs in the image.
+      - uses: stellar/stellar-cli@91ab0ef30cfe5c01264433970f496d54fac70b7a # v30.1.0
+        with:
+          version: ${{ env.STELLAR_CLI_VERSION }}
+      - name: Build with SEP-55 and SEP-58 meta
+        env:
+          VERSION: ${{ steps.ref.outputs.version }}
+          TAG: ${{ steps.ref.outputs.tag }}
+          SOURCE_REPO: github:${{ github.repository }}
+          HOME_DOMAIN: ${{ vars.CONTRACTS_HOME_DOMAIN }}
+        run: |
+          export ARCHIVE_NAME="doppel-contracts-src-v$VERSION.tar.gz"
+          export SOURCE_URI="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$TAG/$ARCHIVE_NAME"
+          scripts/ci/contracts-build.sh dist
+      - name: binver must equal the tag version
+        env:
+          VERSION: ${{ steps.ref.outputs.version }}
+        run: |
+          for w in dist/*.wasm; do
+            binver="$(stellar contract info meta --wasm "$w" --output json | jq -r '[.[].sc_meta_v0 | select(.key == "binver") | .val][0]')"
+            [[ "$binver" == "$VERSION" ]] || { echo "::error::$w has binver '$binver', tag says '$VERSION'; bump contractmeta binver first"; exit 1; }
+          done
+      - name: Summary
+        run: |
+          {
+            echo '### Contract wasm'
+            echo '```'
+            cat dist/SHA256SUMS
+            echo '```'
+            for w in dist/*.wasm; do
+              echo "#### $(basename "$w") meta"
+              echo '```'
+              stellar contract info meta --wasm "$w" 2>/dev/null | grep '•'
+              echo '```'
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: contracts-release
+          path: dist
+          if-no-files-found: error
+
+  reproduce:
+    name: Independent SEP-58 rebuild
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    steps:
+      # Only scripts/ is needed; the source under test comes from the archive artifact.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ needs.build.outputs.tag }}
+          persist-credentials: false
+          sparse-checkout: scripts/ci
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: contracts-release
+          path: ${{ runner.temp }}/dist
+      - uses: stellar/stellar-cli@91ab0ef30cfe5c01264433970f496d54fac70b7a # v30.1.0
+        with:
+          version: ${{ env.STELLAR_CLI_VERSION }}
+      # Rebuilds each wasm from only its recorded meta and the archive, then byte-compares.
+      - name: Verify every wasm
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+          DIST: ${{ runner.temp }}/dist
+        run: |
+          for w in "$DIST"/*.wasm; do
+            bldimg="$(stellar contract info meta --wasm "$w" --output json | jq -r '[.[].sc_meta_v0 | select(.key == "bldimg") | .val][0]')"
+            [[ "$bldimg" == "$BLDIMG" ]] || { echo "::error::$w records bldimg '$bldimg', expected $BLDIMG"; exit 1; }
+            scripts/ci/sep58-verify.sh "$w" "$DIST/doppel-contracts-src-v$VERSION.tar.gz"
+          done
+
+  release:
+    name: Attest and publish GitHub release
+    needs: [build, reproduce]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: contracts-release
+          path: dist
+      - name: Attest build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.wasm
+            dist/*.tar.gz
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::release $TAG already exists; delete it to rebuild (assets must not change under a published source_uri)"
+            exit 1
+          fi
+          {
+            echo "Verified-source build of doppel-policy and doppel-registry $VERSION."
+            echo
+            echo '```'
+            cat dist/SHA256SUMS
+            echo '```'
+            echo
+            echo "Built in \`$BLDIMG\`. Check provenance with \`gh attestation verify <file> --repo $GITHUB_REPOSITORY\`,"
+            echo "or rebuild from the recorded meta with \`stellar contract verify --wasm <file>\` (stellar-contract-verify plugin)."
+          } > notes.md
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Contracts $VERSION" --notes-file notes.md dist/*
+
+  publish-testnet:
+    name: Publish to Stellar Registry (testnet)
+    needs: [build, release]
+    if: inputs.publish_testnet
+    permissions:
+      contents: write
+    uses: stellar-registry/actions/.github/workflows/registry-publish-assets.yml@eb672094714b4e67c722e02b083631ce91f76180 # main 2026-12-24
+    with:
+      release_tag: ${{ needs.build.outputs.tag }}
+      name_prefix: "unverified/"
+      packages: doppel-policy doppel-registry
+      network: testnet
+      environment: testnet-registry
+    secrets:
+      # Must be the author bound to the unverified/doppel-* names. Never a repo-wide secret; see docs/RELEASE.md.
+      signing_key: ${{ secrets.REGISTRY_PUBLISH_SECRET_KEY }}
+      release_token: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,162 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Daily: re-check the on-chain proofs against testnet (keyless, read only).
+    - cron: "17 6 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BUN_VERSION: "1.4.4"
+  RUST_VERSION: "1.100.1"
+  STELLAR_CLI_VERSION: "30.1.0"
+
+jobs:
+  workflows:
+    name: Lint workflows
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: actionlint
+        run: docker run --rm -v "$PWD:/repo" -w /repo docker.io/rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color
+
+  js:
+    name: Typecheck, lint, test
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+        env:
+          POSTGRES_USER: doppel
+          # Throwaway CI database on a private service network, not a secret.
+          POSTGRES_PASSWORD: doppel-ci
+          POSTGRES_DB: doppel_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U doppel -d doppel_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # Turns on the backend's opt-in DB suite; the name must contain "test".
+      TEST_DATABASE_URL: postgresql://doppel:doppel-ci@127.0.0.1:5432/doppel_test?schema=public
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      - name: Migrate test database
+        run: bun run db:migrate
+        env:
+          DATABASE_URL: ${{ env.TEST_DATABASE_URL }}
+      - run: bun run typecheck
+      - run: bun run lint
+      - name: Test (8 suites; network and funds suites stay opt-in)
+        run: bun run test
+      - name: Web typecheck
+        working-directory: web
+        run: bun run typecheck
+      - name: Web lint
+        working-directory: web
+        run: bun run lint
+      - name: Web unit tests
+        working-directory: web
+        run: bun run test
+
+  contracts:
+    name: Contracts (cargo test)
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      # Also reaches the nested `stellar contract build` that test-wasm/build.rs runs.
+      RUSTUP_TOOLCHAIN: "1.100.1"
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --target wasm32v1-none
+          rustc --version
+      # Pinned by sha, so the action cannot read the version from its ref; pass it explicitly.
+      - uses: stellar/stellar-cli@91ab0ef30cfe5c01264433970f496d54fac70b7a # v30.1.0
+        with:
+          version: ${{ env.STELLAR_CLI_VERSION }}
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            contracts/target
+          key: cargo-${{ runner.os }}-${{ env.RUST_VERSION }}-${{ env.STELLAR_CLI_VERSION }}-${{ hashFiles('contracts/Cargo.lock') }}
+          restore-keys: cargo-${{ runner.os }}-${{ env.RUST_VERSION }}-${{ env.STELLAR_CLI_VERSION }}-
+      - run: cargo test --locked
+
+  wasm-repro:
+    name: Reproducible wasm (pinned stellar-cli image)
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Host CLI only writes the source archive; the build runs in the image.
+      - uses: stellar/stellar-cli@91ab0ef30cfe5c01264433970f496d54fac70b7a # v30.1.0
+        with:
+          version: ${{ env.STELLAR_CLI_VERSION }}
+      - name: Build from the source archive in the pinned image
+        run: scripts/ci/contracts-build.sh "$RUNNER_TEMP/wasm"
+      # Fetches the canonical testnet wasm and checks it against deployments/testnet.json and this
+      # commit (plain build today; SEP-58 rebuild from its archive once it carries source meta).
+      - name: Deployed contracts match this repository
+        run: scripts/ci/check-deployed.sh "$RUNNER_TEMP/wasm"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wasm-repro
+          path: ${{ runner.temp }}/wasm
+          retention-days: 7
+
+  proofs:
+    name: On-chain proofs still verify
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile
+      - run: bun run verify
