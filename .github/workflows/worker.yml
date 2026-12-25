@@ -1,0 +1,65 @@
+name: Hosted worker
+
+# The hosted demo's indexer as a batch: every ~15 minutes, catch up from the saved cursor to the
+# mainnet tip, enrich, replay the registry count and prune, then exit. It reads public chain data
+# and never signs anything (no ATTESTOR_SECRET here). Without the DATABASE_URL secret (forks) it skips.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosted-worker
+  # Never cut a batch in half; a late run simply waits for the current one.
+  cancel-in-progress: false
+
+env:
+  BUN_VERSION: "1.4.4"
+
+jobs:
+  batch:
+    name: Index one batch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      # Neon's direct (non-pooled) URL: migrations need a session, not a transaction pooler.
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      # Optional keyed provider; empty uses the backend's keyless public mainnet RPCs.
+      RPC_URLS: ${{ secrets.RPC_URLS }}
+      ROLE: worker
+      NODE_ENV: production
+      # Neon Free is 1 GB: keep 12 hours of payment edges (the matcher needs 1).
+      EDGE_RETENTION_HOURS: ${{ vars.EDGE_RETENTION_HOURS || '12' }}
+      ONCE_BUDGET_SEC: "480"
+    steps:
+      - name: Check configuration
+        id: cfg
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::notice::DATABASE_URL secret not set; skipping the hosted worker."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.cfg.outputs.enabled == 'true'
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        if: steps.cfg.outputs.enabled == 'true'
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - name: Install
+        if: steps.cfg.outputs.enabled == 'true'
+        run: bun install --frozen-lockfile
+      - name: Migrate
+        if: steps.cfg.outputs.enabled == 'true'
+        working-directory: backend
+        run: bunx --bun prisma migrate deploy --config prisma/prisma.config.ts
+      - name: Run one batch
+        if: steps.cfg.outputs.enabled == 'true'
+        working-directory: backend
+        run: bun run worker:once
