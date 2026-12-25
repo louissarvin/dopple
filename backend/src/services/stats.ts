@@ -1,11 +1,17 @@
 import { prismaQuery } from '../lib/prisma.ts';
 import { currentLiveLag, type LiveLag } from '../workers/liveLag.ts';
-import { REGISTRY_CONTRACT_ID } from '../config/main-config.ts';
+import { REGISTRY_CONTRACT_ID, STATS_TTL_MS } from '../config/main-config.ts';
 import { registryCounter, type OnChainListed } from './registryCount.ts';
 
 /** Latest snapshot from the stats worker; the endpoint never runs the aggregates itself once one exists. */
 let snapshot: { at: Date; value: Stats } | null = null;
 let inflight: Promise<Stats> | null = null;
+/** True where the stats worker refreshes the snapshot; otherwise (a serverless API) requests refresh it past STATS_TTL_MS. */
+let workerRefreshes = false;
+
+export function statsWorkerRunning(): void {
+  workerRefreshes = true;
+}
 
 export interface Stats {
   events: { total: number; last24h: number; byVariant24h: Record<string, number>; byTier24h: Record<string, number> };
@@ -91,9 +97,11 @@ export function refreshStats(): Promise<Stats> {
  * into aggregate queries on the request path (doppel/07 L5). Before the first snapshot, wait for one.
  */
 export async function getStats(): Promise<Stats & { computedAt: Date; live: LiveLag }> {
-  if (!snapshot) await refreshStats();
+  if (!snapshot || (!workerRefreshes && Date.now() - snapshot.at.getTime() > STATS_TTL_MS)) await refreshStats();
   // The snapshot is up to a minute old; the live tail position is read fresh (tip minus live ledger).
   const live = await currentLiveLag();
   const value = snapshot!.value;
-  return { ...value, registry: { ...value.registry, onChain: registryCounter.value }, computedAt: snapshot!.at, live };
+  // Without the stats worker, the registry count is the one the batch worker last saved.
+  const onChain = workerRefreshes ? registryCounter.value : await registryCounter.savedValue(STATS_TTL_MS).catch(() => null);
+  return { ...value, registry: { ...value.registry, onChain }, computedAt: snapshot!.at, live };
 }

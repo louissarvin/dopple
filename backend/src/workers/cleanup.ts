@@ -1,7 +1,7 @@
 import cron from 'node-cron';
 import { prismaQuery } from '../lib/prisma.ts';
 import { logger } from '../lib/logger.ts';
-import { EDGE_RETENTION_DAYS } from '../config/main-config.ts';
+import { EDGE_RETENTION_MS } from '../config/main-config.ts';
 import { isStopping } from './lifecycle.ts';
 
 const log = logger.child({ worker: 'cleanup' });
@@ -31,24 +31,31 @@ async function prune(table: 'PaymentEdge' | 'AccountOrigin' | 'AccountMerge', be
   }
 }
 
-const cleanup = async (): Promise<void> => {
-  if (isRunning) return;
+/** One retention prune; false when it failed (the batch runner exits nonzero). */
+export const runCleanup = async (retentionMs: number = EDGE_RETENTION_MS, now: number = Date.now()): Promise<boolean> => {
+  if (isRunning) return true;
   isRunning = true;
   try {
-    const before = new Date(Date.now() - EDGE_RETENTION_DAYS * 86_400_000);
+    const before = new Date(now - retentionMs);
     const edges = await prune('PaymentEdge', before);
     const origins = await prune('AccountOrigin', before);
     const merges = await prune('AccountMerge', before);
     log.info({ before, edges, origins, merges }, 'retention prune');
+    return true;
   } catch (error) {
     log.error({ err: error }, 'retention prune failed');
+    return false;
   } finally {
     isRunning = false;
   }
 };
 
+const cleanup = async (): Promise<void> => {
+  await runCleanup();
+};
+
 export const startCleanupWorker = (): void => {
-  log.info({ retentionDays: EDGE_RETENTION_DAYS }, 'scheduled hourly');
+  log.info({ retentionHours: EDGE_RETENTION_MS / 3_600_000 }, 'scheduled hourly');
   cron.schedule('17 * * * *', cleanup, { name: 'cleanup' });
   void cleanup();
 };

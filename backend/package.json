@@ -4,11 +4,9 @@
   "private": true,
   "type": "module",
   "main": "index.ts",
-  "engines": {
-    "node": ">=22.12"
-  },
   "scripts": {
     "start": "bun index.ts",
+    "worker:once": "bun worker-once.ts",
     "dev": "NODE_ENV=development bun --watch index.ts",
     "test": "bun test --timeout 30000",
     "typecheck": "tsc --noEmit",

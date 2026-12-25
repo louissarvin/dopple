@@ -177,6 +177,18 @@ export const X402: X402Config | null = (() => {
 
 // Retention
 export const EDGE_RETENTION_DAYS: number = num('EDGE_RETENTION_DAYS', 30, 1, 365);
+/** Hour-level override for small hosted databases (Neon Free is 1 GB); must cover STRONG_WINDOW_SEC. */
+export const EDGE_RETENTION_HOURS: number = num('EDGE_RETENTION_HOURS', 0, 0, 8760);
+export const EDGE_RETENTION_MS: number = (() => {
+  if (!EDGE_RETENTION_HOURS) return EDGE_RETENTION_DAYS * 86_400_000;
+  if (EDGE_RETENTION_HOURS * 3600 < STRONG_WINDOW_SEC) {
+    process.stderr.write('FATAL: EDGE_RETENTION_HOURS must cover STRONG_WINDOW_SEC, or the matcher loses its payments\n');
+    process.exit(1);
+  }
+  return EDGE_RETENTION_HOURS * 3_600_000;
+})();
+/** /v1/stats snapshot age at which a request recomputes it, in a process without the stats worker (serverless API). */
+export const STATS_TTL_MS: number = num('STATS_TTL_MS', 60_000, 5_000, 3_600_000);
 export const DIRECTORY_TTL_HOURS: number = num('DIRECTORY_TTL_HOURS', 24, 1, 24 * 30);
 export const ERROR_LOG_MAX_RECORDS: number = 10000;
 export const ERROR_LOG_CLEANUP_INTERVAL: string = '0 * * * *';

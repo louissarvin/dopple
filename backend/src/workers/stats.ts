@@ -1,6 +1,6 @@
 import cron from 'node-cron';
 import { logger } from '../lib/logger.ts';
-import { refreshStats } from '../services/stats.ts';
+import { refreshStats, statsWorkerRunning } from '../services/stats.ts';
 import { registryCounter } from '../services/registryCount.ts';
 import { currentLiveLag, liveIsLagging } from './liveLag.ts';
 
@@ -37,6 +37,7 @@ const refresh = async (): Promise<void> => {
 
 /** Refresh the /v1/stats snapshot every minute. */
 export const startStatsWorker = (): void => {
+  statsWorkerRunning();
   // Serve the persisted registry count at once; the first refresh waits behind the stats aggregates.
   registryCounter.load().catch((error: unknown) => log.warn({ err: (error as Error).message }, 'registry replay load failed; will retry'));
   cron.schedule('20 * * * * *', refresh, { name: 'stats' });

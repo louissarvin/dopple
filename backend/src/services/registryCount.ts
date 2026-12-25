@@ -52,6 +52,8 @@ export interface SavedReplay extends ReplayState {
 export interface ReplayStore {
   load(contractId: string): Promise<SavedReplay | null>;
   save(contractId: string, state: ReplayState, changes: Map<string, number>): Promise<void>;
+  /** The last saved count with one query, for a process that serves it without replaying. */
+  summary?(contractId: string): Promise<OnChainListed | null>;
 }
 
 export const prismaReplayStore: ReplayStore = {
@@ -71,6 +73,24 @@ export const prismaReplayStore: ReplayStore = {
       paused: row.paused,
       gap: row.gapFrom !== null && row.gapTo !== null ? { fromLedger: row.gapFrom, toLedger: row.gapTo } : null,
       listings: new Map(rows.map((r) => [r.address, r.expires])),
+      updatedAt: row.updatedAt,
+    };
+  },
+
+  async summary(contractId) {
+    const row = await prismaQuery.registryReplay.findUnique({ where: { contractId } });
+    if (!row) return null;
+    const gap = row.gapFrom !== null && row.gapTo !== null ? { fromLedger: row.gapFrom, toLedger: row.gapTo } : null;
+    // Same rule as RegistryListingTracker.live: listed while ledger <= expires (revoked rows store 0).
+    const listed = row.paused ? 0 : await prismaQuery.registryListing.count({ where: { contractId, expires: { gte: row.ledger } } });
+    const exact = row.sawDeploy && !gap;
+    return {
+      listed,
+      exact,
+      reason: exact ? null : gap ? 'retention_gap' : 'deploy_outside_retention',
+      gap,
+      paused: row.paused,
+      ledger: row.ledger,
       updatedAt: row.updatedAt,
     };
   },
@@ -224,6 +244,20 @@ export class RegistryCounter {
 
   get value(): OnChainListed | null {
     return this.latest;
+  }
+
+  private stored: { at: number; value: Promise<OnChainListed | null> } | null = null;
+
+  /** The count a separate worker last saved, cached for `ttlMs`; null when nothing is saved yet. */
+  savedValue(ttlMs = 60_000): Promise<OnChainListed | null> {
+    const now = Date.now();
+    if (this.stored && now - this.stored.at < ttlMs) return this.stored.value;
+    const value = this.store.summary ? this.store.summary(this.contractId) : Promise.resolve(null);
+    this.stored = { at: now, value };
+    value.catch(() => {
+      if (this.stored?.value === value) this.stored = null;
+    });
+    return value;
   }
 
   /** Loads the persisted replay once (retried after a failure) and serves its last count right away. */

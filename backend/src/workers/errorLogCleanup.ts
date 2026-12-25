@@ -7,7 +7,7 @@ const log = logger.child({ worker: 'errorLogCleanup' });
 
 let isRunning = false;
 
-const cleanupErrorLogs = async (): Promise<void> => {
+export const cleanupErrorLogs = async (): Promise<void> => {
   if (isRunning) return;
   isRunning = true;
   try {

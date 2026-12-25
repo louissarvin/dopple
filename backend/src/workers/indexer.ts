@@ -1,7 +1,7 @@
 import cron from 'node-cron';
 import { prismaQuery } from '../lib/prisma.ts';
 import { logger } from '../lib/logger.ts';
-import { rpc, isEventsCursor, type EventsPage } from '../lib/stellar/rpc.ts';
+import { rpc, isEventsCursor, type EventsPage, type StellarRpc } from '../lib/stellar/rpc.ts';
 import { ingestEvents, trimPartialOp } from '../services/ingest.ts';
 import { readMaxLoopStall } from '../lib/loopLag.ts';
 import {
@@ -35,12 +35,25 @@ interface State {
   cursor: string | null;
 }
 
+/** The RPC calls the tail needs; injectable so the batch runner and tests can drive it. */
+export type TailSource = Pick<StellarRpc, 'getHealth' | 'getTransferEvents' | 'currentHost'>;
+
+/** One tail run: `caughtUp` when the last page was short (at the tip); `failed` when the run threw. */
+export interface TailResult {
+  pages: number;
+  events: number;
+  ledger: number | null;
+  latest: number | null;
+  caughtUp: boolean;
+  failed: boolean;
+}
+
 /** First live ledger: a little behind the tip so the matcher has recent payments to compare against. */
-async function ensureCursor(): Promise<State> {
+async function ensureCursor(source: TailSource): Promise<State> {
   const existing = await prismaQuery.indexerCursor.findUnique({ where: { id: LIVE_CURSOR } });
   // Cursors from the earlier getTransactions indexer are not valid getEvents cursors: resume by ledger.
   if (existing) return { ledger: existing.ledger, cursor: isEventsCursor(existing.cursor) ? existing.cursor : null };
-  const health = await rpc.getHealth();
+  const health = await source.getHealth();
   const ledger = Math.max(health.oldestLedger, health.latestLedger - INDEXER_START_LAG);
   // The backfill walks down from exactly where the live tail starts, so the two never leave a gap.
   await prismaQuery.$transaction([
@@ -55,23 +68,25 @@ async function ensureCursor(): Promise<State> {
   return { ledger, cursor: null };
 }
 
-function fetchPage(state: State): Promise<EventsPage> {
-  const p = rpc.getTransferEvents(state.cursor ? { cursor: state.cursor } : { startLedger: state.ledger }, EVENTS_PAGE_LIMIT);
+function fetchPage(source: TailSource, state: State): Promise<EventsPage> {
+  const p = source.getTransferEvents(state.cursor ? { cursor: state.cursor } : { startLedger: state.ledger }, EVENTS_PAGE_LIMIT);
   p.catch(() => undefined); // an abandoned prefetch must not surface as an unhandled rejection
   return p;
 }
 
-const tailChain = async (): Promise<void> => {
+/** Tail up to INDEXER_MAX_PAGES_PER_RUN pages from the saved cursor; every page commits with its cursor. */
+export const runTail = async (source: TailSource = rpc): Promise<TailResult> => {
+  const result: TailResult = { pages: 0, events: 0, ledger: null, latest: null, caughtUp: false, failed: false };
   if (isRunning) {
     log.debug('previous run still active, skipping');
-    return;
+    return result;
   }
   isRunning = true;
   try {
-    let state = await ensureCursor();
+    let state = await ensureCursor(source);
     let events = 0;
     let pages = 0;
-    let next = fetchPage(state);
+    let next = fetchPage(source, state);
     for (; pages < INDEXER_MAX_PAGES_PER_RUN && !isStopping(); pages++) {
       let page: EventsPage;
       const waitStart = performance.now();
@@ -79,27 +94,27 @@ const tailChain = async (): Promise<void> => {
         page = await next;
       } catch (err) {
         if (!/must be between|out of range/i.test((err as Error).message)) throw err;
-        const health = await rpc.getHealth();
+        const health = await source.getHealth();
         if (retentionAction(state.ledger, health.oldestLedger) === 'retry') {
           // Ahead of a lagging provider, not behind retention: wait for it rather than re-ingesting 7 days.
-          log.warn({ ledger: state.ledger, provider: rpc.currentHost(), latest: health.latestLedger }, 'cursor ahead of provider, retrying later');
+          log.warn({ ledger: state.ledger, provider: source.currentHost(), latest: health.latestLedger }, 'cursor ahead of provider, retrying later');
           break;
         }
         log.error({ from: state.ledger, to: health.oldestLedger }, 'live cursor fell out of RPC retention, gap recorded');
         state = { ledger: health.oldestLedger, cursor: null };
         recent.reset(); // the window no longer continues from what is in memory
-        next = fetchPage(state);
+        next = fetchPage(source, state);
         continue;
       }
       if (lastLatest !== null && page.latestLedger < lastLatest) {
-        log.warn({ latest: page.latestLedger, previous: lastLatest, provider: rpc.currentHost() }, 'provider latestLedger went backwards');
+        log.warn({ latest: page.latestLedger, previous: lastLatest, provider: source.currentHost() }, 'provider latestLedger went backwards');
       }
       lastLatest = page.latestLedger;
       const full = page.events.length === EVENTS_PAGE_LIMIT;
       const { kept, cursor } = full ? trimPartialOp(page.events) : { kept: page.events, cursor: null };
       const after: State = { ledger: kept.at(-1)?.ledger ?? state.ledger, cursor: cursor ?? (page.cursor || state.cursor) };
       // Fetch the next page while this one is written; RPC and Postgres latency overlap.
-      if (full) next = fetchPage(after);
+      if (full) next = fetchPage(source, after);
       const rpcWaitMs = Math.round(performance.now() - waitStart);
       const writeStart = performance.now();
       const stats = await ingestEvents(kept, { id: LIVE_CURSOR, ...after }, undefined, recent);
@@ -125,14 +140,26 @@ const tailChain = async (): Promise<void> => {
       else log.debug(timing, 'tail page');
       events += stats.events;
       state = after;
-      if (!full) break;
+      result.latest = page.latestLedger;
+      if (!full) {
+        result.caughtUp = true;
+        pages++;
+        break;
+      }
     }
+    Object.assign(result, { pages, events, ledger: state.ledger });
     log.debug({ pages, events, ledger: state.ledger }, 'tail run finished');
   } catch (error) {
+    result.failed = true;
     log.error({ err: error }, 'tail run failed');
   } finally {
     isRunning = false;
   }
+  return result;
+};
+
+const tailChain = async (): Promise<void> => {
+  await runTail();
 };
 
 export const startIndexerWorker = (): void => {

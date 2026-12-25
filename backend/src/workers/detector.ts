@@ -13,17 +13,18 @@ let lastCampaignRefresh = 0;
  * Lookalike matching runs inline in the indexer (dust is never stored); this worker turns raw poison
  * events into intelligence: funder attribution, campaign clusters, losses and directory tags.
  */
-const enrich = async (): Promise<void> => {
+/** One enrichment pass; false when it failed (the batch runner exits nonzero). */
+export const runEnrichment = async (): Promise<boolean> => {
   if (isRunning) {
     log.debug('previous run still active, skipping');
-    return;
+    return true;
   }
   isRunning = true;
   try {
     // First, and cheap: attribution must already see manual and directory exclusions (no service as a campaign).
     await seedExclusions();
     // Everything else spends RPC and DB IO the live tail needs; it waits while the tail is behind.
-    if (liveIsLagging()) return;
+    if (liveIsLagging()) return true;
     const attributed = await attributePending();
     const vet = await vetPending();
     const losses = await recordLosses();
@@ -35,11 +36,17 @@ const enrich = async (): Promise<void> => {
       lastCampaignRefresh = Date.now();
     }
     if (attributed || losses || vet.vetted) log.info({ attributed, vetted: vet.vetted, held: vet.held, losses }, 'enrichment run');
+    return true;
   } catch (error) {
     log.error({ err: error }, 'enrichment run failed');
+    return false;
   } finally {
     isRunning = false;
   }
+};
+
+const enrich = async (): Promise<void> => {
+  await runEnrichment();
 };
 
 export const startDetectorWorker = (): void => {
