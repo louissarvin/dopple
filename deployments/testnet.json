@@ -8,7 +8,18 @@
       "id": "CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE",
       "wasmSha256": "efd895ee266fb84c9521a70c4bc3a258bc2d21dbf730407fcbc0e4e04b3f0ffc",
       "delayLedgers": 17280,
-      "binver": "0.2.0"
+      "binver": "0.2.0",
+      "sourceVerification": {
+        "verifier": "Soroban Verifier (57Blocks), https://sv.blocksmith.co",
+        "verifiedAt": "2026-12-25",
+        "method": "submitted source upload (private; only its sha256 is published), compose build env cliver 30.1.0 / rsver 1.100.1, bldopt --package=<name>",
+        "statusUrl": "https://sv.blocksmith.co/api/verification/v1/wasms/efd895ee266fb84c9521a70c4bc3a258bc2d21dbf730407fcbc0e4e04b3f0ffc.json",
+        "wasmSha256": "efd895ee266fb84c9521a70c4bc3a258bc2d21dbf730407fcbc0e4e04b3f0ffc",
+        "job": "56856300-1a04-45ad-8b4a-6b9f7e9d5fd5",
+        "report": "https://results.sv.blocksmith.co/reports/5e1fd9e91ab69ff442c3f2fa925cc1da9bf8dc712600ee02d7e83aeeed14ac48.json",
+        "source": "git archive 57267a7:contracts",
+        "status": "verified"
+      }
     },
     "policy": {
       "id": "CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF",
@@ -19,7 +30,48 @@
         "f72a11de6e2d5d2495d98fe61e04cd13544e64156a5a3be83ef8c2e403d14a94",
         "79b4e299c39c9bfb7a64d03c896b510cee382770714ac9b2f00ee2c9df4c5d13"
       ],
-      "note": "audit, re-review 1 and 2 fixes; built without SEP-58 source_repo (repo URL pending)"
+      "note": "audit, re-review 1 and 2 fixes; this wasm has no SEP-58 source metadata; source-verified by the Soroban Verifier from an uploaded archive (sourceVerification); a pending 0.2.1 upgrade adds bldimg/bldopt/source_repo meta",
+      "pendingUpgrade": {
+        "binver": "0.2.1",
+        "wasmSha256": "89072c7f3535d48dcf94300d8fd2838a11a5554b55daee589c9ccc2cc6755ad0",
+        "proposeTx": "7304d2e786bf9e1d59f391aba0239f0a5d3f383826aaa149d831bfbf416e0d16",
+        "uploadTx": "c79f8a6d1a8e57103b4cf5b28b288d6143c2bfcdc7b697bf6492319d28873812",
+        "eta": 6449096,
+        "expiresAfterLedger": 6466376,
+        "proof": "proofs/policy-upgrade.json"
+      },
+      "sourceVerification": {
+        "verifier": "Soroban Verifier (57Blocks), https://sv.blocksmith.co",
+        "verifiedAt": "2026-12-25",
+        "method": "submitted source upload (private; only its sha256 is published), compose build env cliver 30.1.0 / rsver 1.100.1, bldopt --package=<name>",
+        "statusUrl": "https://sv.blocksmith.co/api/verification/v1/wasms/ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a.json",
+        "wasmSha256": "ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a",
+        "job": "575b75a6-aa23-4b36-8e7f-0faf6adf75be",
+        "report": "https://results.sv.blocksmith.co/reports/4d2317f0c7162309ed4e58164cc05b712198aafde5cbdb51996d5d308f616215.json",
+        "source": "git archive 57267a7:contracts",
+        "status": "verified"
+      }
+    },
+    "allowlist": {
+      "id": "CAKHK5I3RBCZKSWZ2GVBGH2Y6KRGO2XDR5623XYIMWAR4BK2D3LDE7D3",
+      "wasmSha256": "c6fe550e6530c813b05434e31d8e8b3593e8c150c11e99fa78d56741df454924",
+      "binver": "0.1.0",
+      "deployedAt": "2026-12-25T02:18Z",
+      "uploadTx": "ce918a9f5627cc8d6600301f4c14a752493037d10caa1b0940f5967d0b757a15",
+      "deployTx": "636566031200de67fadfa7b33051ef6d8de1d70ed304a7a7dcf2218a51ceec28",
+      "admin": null,
+      "note": "contracts/doppel-allowlist: OZ v0.8 policy, approved recipients per (account, rule), max 32. No admin, no upgrade. A first instance CCLIFDZXJ55Y5PJ263X2S77746WPVYPRFS6PQMZOPUIOALZBHPC46GAG (same wasm, 2026-12-25 02:16Z) was used only for an aborted proof run and holds no wallet state that matters.",
+      "sourceVerification": {
+        "verifier": "Soroban Verifier (57Blocks), https://sv.blocksmith.co",
+        "verifiedAt": "2026-12-25",
+        "method": "submitted source upload (private; only its sha256 is published), compose build env cliver 30.1.0 / rsver 1.100.1, bldopt --package=<name>",
+        "statusUrl": "https://sv.blocksmith.co/api/verification/v1/wasms/c6fe550e6530c813b05434e31d8e8b3593e8c150c11e99fa78d56741df454924.json",
+        "wasmSha256": "c6fe550e6530c813b05434e31d8e8b3593e8c150c11e99fa78d56741df454924",
+        "job": "6c328943-47d6-4023-898e-5db3fdee2c7f",
+        "report": "https://results.sv.blocksmith.co/reports/55cbe90db0f0be7e002682d6d03699aa3b538cbe100ad478288907a88b68be0b.json",
+        "source": "contracts/ working tree of 2026-12-25 (target, fuzz, tools, test_snapshots excluded)",
+        "status": "verified"
+      }
     }
   },
   "roles": {
@@ -93,7 +145,7 @@
     }
   ],
   "stellarRegistry": {
-    "note": "Published to the Stellar Registry (testnet, unverified namespace) on 2026-12-24. Resolve with: stellar registry fetch-contract-id unverified/doppel-policy --network testnet",
+    "note": "Published to the Stellar Registry (testnet, unverified namespace) on 2026-12-24. Resolve with: stellar registry fetch-contract-id unverified/doppel-policy --network testnet. The allowlist was published and registered on 2026-12-25.",
     "wasms": {
       "unverified/doppel-policy@0.2.0": {
         "hash": "ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a",
@@ -102,6 +154,14 @@
       "unverified/doppel-registry@0.2.0": {
         "hash": "efd895ee266fb84c9521a70c4bc3a258bc2d21dbf730407fcbc0e4e04b3f0ffc",
         "tx": "6627af8792d41881f00d2d058f32d9a961d73078132bafe646eb5214d27d034d"
+      },
+      "unverified/doppel-allowlist@0.1.0": {
+        "hash": "c6fe550e6530c813b05434e31d8e8b3593e8c150c11e99fa78d56741df454924",
+        "tx": "9e027de1a29b595c9d21dab2568efcd5c9801f7eb1a16df39842a80a543465c6"
+      },
+      "unverified/doppel-policy@0.2.1": {
+        "hash": "89072c7f3535d48dcf94300d8fd2838a11a5554b55daee589c9ccc2cc6755ad0",
+        "tx": "c64038105c6b9025fb2f362a9daa7fe5aa8a99d40f71307d71efce18a8c9b5ab"
       }
     },
     "contracts": {
@@ -112,6 +172,10 @@
       "unverified/doppel-registry": {
         "id": "CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE",
         "tx": "b2de0d3c25d1801af01c31b85f9481f88ef30381a72b63a97a803bcdf8872048"
+      },
+      "unverified/doppel-allowlist": {
+        "id": "CAKHK5I3RBCZKSWZ2GVBGH2Y6KRGO2XDR5623XYIMWAR4BK2D3LDE7D3",
+        "tx": "1e27fae24c03ccdba07d1144f378e013b0954f0453b975a9f8d1b214e594cf96"
       }
     }
   }
