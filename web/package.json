@@ -33,7 +33,7 @@
     "clsx": "2.1.1",
     "lucide-react": "0.561.0",
     "motion": "12.25.0",
-    "nitro": "npm:nitro-nightly@3.0.1-20260109-100347-99691fcb",
+    "nitro": "3.0.26122300",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "smart-account-kit": "0.11.1",
@@ -53,12 +53,12 @@
     "@types/node": "22.19.5",
     "@types/react": "19.2.8",
     "@types/react-dom": "19.2.3",
-    "@vitejs/plugin-react": "5.1.2",
+    "@vitejs/plugin-react": "5.2.0",
     "jsdom": "27.4.0",
     "prettier": "3.7.4",
     "typescript": "5.9.3",
-    "vite": "7.3.1",
-    "vitest": "3.2.4",
+    "vite": "8.4.6",
+    "vitest": "4.1.12",
     "web-vitals": "5.1.0"
   }
 }

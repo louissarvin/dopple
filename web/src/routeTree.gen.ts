@@ -9,16 +9,16 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ProtectRouteImport } from './routes/protect'
-import { Route as CheckRouteImport } from './routes/check'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CheckRouteImport } from './routes/check'
+import { Route as ProtectRouteImport } from './routes/protect'
 import { Route as RadarIndexRouteImport } from './routes/radar.index'
-import { Route as RadarPoisonerAddressRouteImport } from './routes/radar.poisoner.$address'
 import { Route as RadarCampaignIdRouteImport } from './routes/radar.campaign.$id'
+import { Route as RadarPoisonerAddressRouteImport } from './routes/radar.poisoner.$address'
 
-const ProtectRoute = ProtectRouteImport.update({
-  id: '/protect',
-  path: '/protect',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckRoute = CheckRouteImport.update({
@@ -26,9 +26,9 @@ const CheckRoute = CheckRouteImport.update({
   path: '/check',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ProtectRoute = ProtectRouteImport.update({
+  id: '/protect',
+  path: '/protect',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RadarIndexRoute = RadarIndexRouteImport.update({
@@ -36,14 +36,14 @@ const RadarIndexRoute = RadarIndexRouteImport.update({
   path: '/radar/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RadarPoisonerAddressRoute = RadarPoisonerAddressRouteImport.update({
-  id: '/radar/poisoner/$address',
-  path: '/radar/poisoner/$address',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const RadarCampaignIdRoute = RadarCampaignIdRouteImport.update({
   id: '/radar/campaign/$id',
   path: '/radar/campaign/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RadarPoisonerAddressRoute = RadarPoisonerAddressRouteImport.update({
+  id: '/radar/poisoner/$address',
+  path: '/radar/poisoner/$address',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -51,7 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/check': typeof CheckRoute
   '/protect': typeof ProtectRoute
-  '/radar': typeof RadarIndexRoute
+  '/radar/': typeof RadarIndexRoute
   '/radar/campaign/$id': typeof RadarCampaignIdRoute
   '/radar/poisoner/$address': typeof RadarPoisonerAddressRoute
 }
@@ -78,7 +78,7 @@ export interface FileRouteTypes {
     | '/'
     | '/check'
     | '/protect'
-    | '/radar'
+    | '/radar/'
     | '/radar/campaign/$id'
     | '/radar/poisoner/$address'
   fileRoutesByTo: FileRoutesByTo
@@ -110,11 +110,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/protect': {
-      id: '/protect'
-      path: '/protect'
-      fullPath: '/protect'
-      preLoaderRoute: typeof ProtectRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/check': {
@@ -124,25 +124,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/protect': {
+      id: '/protect'
+      path: '/protect'
+      fullPath: '/protect'
+      preLoaderRoute: typeof ProtectRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/radar/': {
       id: '/radar/'
       path: '/radar'
-      fullPath: '/radar'
+      fullPath: '/radar/'
       preLoaderRoute: typeof RadarIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/radar/poisoner/$address': {
-      id: '/radar/poisoner/$address'
-      path: '/radar/poisoner/$address'
-      fullPath: '/radar/poisoner/$address'
-      preLoaderRoute: typeof RadarPoisonerAddressRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/radar/campaign/$id': {
@@ -150,6 +143,13 @@ declare module '@tanstack/react-router' {
       path: '/radar/campaign/$id'
       fullPath: '/radar/campaign/$id'
       preLoaderRoute: typeof RadarCampaignIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/radar/poisoner/$address': {
+      id: '/radar/poisoner/$address'
+      path: '/radar/poisoner/$address'
+      fullPath: '/radar/poisoner/$address'
+      preLoaderRoute: typeof RadarPoisonerAddressRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

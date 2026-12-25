@@ -21,7 +21,10 @@ interface RouterContext {
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   errorComponent: ({ error, reset }) => (
-    <ErrorPage error={error} reset={reset} />
+    <ErrorPage
+      error={error instanceof Error ? error : undefined}
+      reset={reset}
+    />
   ),
   notFoundComponent: NotFound,
   pendingComponent: Loader,

@@ -1,7 +1,11 @@
+import { createClientOnlyFn } from '@tanstack/react-start'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type * as PasskeyLib from '@/lib/passkey.client'
 import type { PasskeyOutcome } from '@/lib/passkey.client'
 import type { SendInput } from '@/lib/send'
+
+// Client only: the Start compiler removes this body on the server, so the passkey module never enters the server bundle.
+const loadPasskeyLib = createClientOnlyFn(() => import('@/lib/passkey.client'))
 
 type Lib = typeof PasskeyLib
 
@@ -30,7 +34,7 @@ export function usePasskeyWallet(): PasskeyWallet {
   const [error, setError] = useState<string | null>(null)
 
   const load = useCallback(async () => {
-    lib.current ??= await import('@/lib/passkey.client')
+    lib.current ??= await loadPasskeyLib()
     return lib.current
   }, [])
 
@@ -56,7 +60,11 @@ export function usePasskeyWallet(): PasskeyWallet {
     try {
       setContractId((await (await load()).createWallet()).contractId)
     } catch (err) {
-      setError(err instanceof Error && err.name === 'PasskeyError' ? err.message : 'Could not create the wallet. Nothing was spent.')
+      setError(
+        err instanceof Error && err.name === 'PasskeyError'
+          ? err.message
+          : 'Could not create the wallet. Nothing was spent.',
+      )
     } finally {
       setCreating(false)
     }
@@ -84,5 +92,15 @@ export function usePasskeyWallet(): PasskeyWallet {
     setOutcome(null)
   }, [load])
 
-  return { contractId, restoring, creating, paying, outcome, error, create, pay, disconnect }
+  return {
+    contractId,
+    restoring,
+    creating,
+    paying,
+    outcome,
+    error,
+    create,
+    pay,
+    disconnect,
+  }
 }

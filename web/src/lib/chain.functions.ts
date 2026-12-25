@@ -33,7 +33,7 @@ const chainFail = (code: 'UNAVAILABLE' | 'TIMEOUT'): ApiResult<never> => ({
 
 /** Registry `is_listed` for any G, M, C or W address (muxed resolves to its base). */
 export const getIsListedFn = createServerFn({ method: 'GET' })
-  .inputValidator(listedInputSchema)
+  .validator(listedInputSchema)
   .handler(async ({ data }): Promise<ApiResult<ListedResult>> => {
     try {
       const listed = await isListedOnChain(data.address)
@@ -113,7 +113,7 @@ async function chainRead<T>(read: () => Promise<T>): Promise<ApiResult<T>> {
 
 /** Registry `threat(addr)`: listing expiry, first and last seen, variant. */
 export const getThreatFn = createServerFn({ method: 'GET' })
-  .inputValidator(listedInputSchema)
+  .validator(listedInputSchema)
   .handler(({ data }) => chainRead(() => readThreat(data.address)))
 
 let reportsCache: { at: number; value: ReportFeed } | null = null

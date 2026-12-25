@@ -1,7 +1,11 @@
+import { createClientOnlyFn } from '@tanstack/react-start'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type * as WalletLib from '@/lib/wallet.client'
 import type { FindingInfo, SendInput, SendOutcome } from '@/lib/send'
 import { messageOf } from '@/lib/result'
+
+// Client only: the Start compiler removes this body on the server, so the wallet module never enters the server bundle.
+const loadWalletLib = createClientOnlyFn(() => import('@/lib/wallet.client'))
 
 type WalletModule = typeof WalletLib
 
@@ -43,7 +47,7 @@ export function useProtectWallet(): ProtectWallet {
   )
 
   const load = useCallback(async () => {
-    mod.current ??= await import('@/lib/wallet.client')
+    mod.current ??= await loadWalletLib()
     mod.current.setWarnHandler(
       (f) =>
         new Promise<boolean>((resolve) => {

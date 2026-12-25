@@ -42,37 +42,37 @@ export const getHealthFn = createServerFn({ method: 'GET' }).handler(() =>
 )
 
 export const getEventsFn = createServerFn({ method: 'GET' })
-  .inputValidator(eventsInputSchema)
+  .validator(eventsInputSchema)
   .handler(({ data }) => get('/v1/events', pageSchema(eventSchema), data))
 
 export const getPoisonersFn = createServerFn({ method: 'GET' })
-  .inputValidator(poisonersInputSchema)
+  .validator(poisonersInputSchema)
   .handler(({ data }) =>
     get('/v1/poisoners', pageSchema(poisonerItemSchema), data),
   )
 
 export const getPoisonerFn = createServerFn({ method: 'GET' })
-  .inputValidator(addressInputSchema)
+  .validator(addressInputSchema)
   .handler(({ data }) =>
     get(`/v1/poisoners/${data.address}`, poisonerDetailSchema),
   )
 
 export const getCampaignsFn = createServerFn({ method: 'GET' })
-  .inputValidator(campaignsInputSchema)
+  .validator(campaignsInputSchema)
   .handler(({ data }) =>
     get('/v1/campaigns', pageSchema(campaignItemSchema), data),
   )
 
 export const getCampaignFn = createServerFn({ method: 'GET' })
-  .inputValidator(campaignIdInputSchema)
+  .validator(campaignIdInputSchema)
   .handler(({ data }) => get(`/v1/campaigns/${data.id}`, campaignDetailSchema))
 
 export const getEvidenceFn = createServerFn({ method: 'GET' })
-  .inputValidator(txInputSchema)
+  .validator(txInputSchema)
   .handler(({ data }) => get(`/v1/evidence/${data.tx}`, evidenceSchema))
 
 export const postCheckFn = createServerFn({ method: 'POST' })
-  .inputValidator(checkInputSchema)
+  .validator(checkInputSchema)
   .handler(({ data }) =>
     callApi({
       baseUrl: base(),

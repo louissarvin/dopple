@@ -8,13 +8,12 @@ import { nitro } from 'nitro/vite'
 const config = defineConfig({
   // Pre-bundle at startup so a cold dev server never re-optimizes (and reloads) mid page load.
   optimizeDeps: {
+    // Nested form: these are transitive deps, not resolvable from web/ under bun's isolated install.
     include: [
-      '@tanstack/router-core',
-      '@tanstack/router-core/ssr/client',
-      '@tanstack/history',
-      'tiny-warning',
-      'tiny-invariant',
-      'seroval',
+      '@tanstack/react-router > @tanstack/router-core',
+      '@tanstack/react-router > @tanstack/router-core/ssr/client',
+      '@tanstack/react-router > @tanstack/history',
+      '@tanstack/react-router > @tanstack/router-core > seroval',
     ],
   },
   plugins: [
