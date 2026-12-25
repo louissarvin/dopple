@@ -156,6 +156,20 @@ describe.skipIf(!TEST_DB)('pipeline against Postgres (recorded census loss #8 an
     expect(bad.signals.listedSource).toBe(bad.signals.listed ? 'local' : null);
   });
 
+  test('runCheck: a counterfeit USDC is COUNTERFEIT_ASSET; genuine USDC and no asset keep the verdict', async () => {
+    const notListed = async () => ({ checked: true as const, listed: false });
+    const circle = 'USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN';
+    const fake = 'USDC:GDGEWBPMPQTRAKMD4V4SOK3XZNIUGC5BYKFDKF73QSDAPPEMF72NCIP5';
+    const r = await runCheck({ sender: VICTIM, destination: TWIN, asset: fake }, { registryListed: notListed });
+    expect(r.verdict).toBe('WARN');
+    expect(r.reasons.map((x) => x.code)).toContain('COUNTERFEIT_ASSET');
+    expect(r.signals.asset).toMatchObject({ given: fake, imitates: circle });
+    const genuine = await runCheck({ sender: VICTIM, destination: TWIN, asset: circle }, { registryListed: notListed });
+    expect(genuine.verdict).toBe('GO');
+    expect(genuine.signals.asset).toEqual({ given: circle, imitates: null, issuerFlagged: null });
+    expect((await runCheck({ sender: VICTIM, destination: TWIN }, { registryListed: notListed })).signals.asset).toBeNull();
+  });
+
   test('GET /v1/events filters by variant and paginates with a cursor', async () => {
     const first = await app.inject({ method: 'GET', url: '/v1/events?limit=1' });
     expect(first.statusCode).toBe(200);

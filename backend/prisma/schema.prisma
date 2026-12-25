@@ -229,6 +229,40 @@ model IndexerCursor {
   updatedAt DateTime @updatedAt
 }
 
+/// Replay position of a registry contract's events, so /v1/stats registry.onChain survives restarts and RPC retention.
+model RegistryReplay {
+  contractId   String            @id
+  /// getEvents cursor to resume from.
+  cursor       String
+  /// Highest event id applied; a resumed page may repeat it.
+  lastEventId  String
+  /// Ledger the listings were last counted at (latestLedger of the last page).
+  ledger       Int
+  /// The contract's `configured` (constructor) event was applied, so no listing predates the replay.
+  sawDeploy    Boolean
+  deployLedger Int?
+  paused       Boolean           @default(false)
+  /// Ledgers whose events were lost to RPC retention while the replay was behind (inclusive); null when none.
+  gapFrom      Int?
+  gapTo        Int?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  listings     RegistryListing[]
+}
+
+/// Listing expiries replayed from a registry contract's `reported`/`revoked` events. A revoke sets `expires` to 0.
+model RegistryListing {
+  contractId String
+  address    String
+  expires    Int
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @default(now()) @updatedAt
+  replay     RegistryReplay @relation(fields: [contractId], references: [contractId], onDelete: Restrict)
+
+  @@id([contractId, address])
+  @@index([contractId, expires])
+}
+
 model ErrorLog {
   id         String   @id @default(cuid())
   errorCode  String

@@ -37,6 +37,8 @@ const refresh = async (): Promise<void> => {
 
 /** Refresh the /v1/stats snapshot every minute. */
 export const startStatsWorker = (): void => {
+  // Serve the persisted registry count at once; the first refresh waits behind the stats aggregates.
+  registryCounter.load().catch((error: unknown) => log.warn({ err: (error as Error).message }, 'registry replay load failed; will retry'));
   cron.schedule('20 * * * * *', refresh, { name: 'stats' });
   void refresh();
 };
