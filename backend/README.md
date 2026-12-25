@@ -49,6 +49,8 @@ Without `ATTESTOR_SECRET` the attestor and keepalive stay off and nothing is wri
 
 Without Docker: `cp backend/.env.example backend/.env`, set `DATABASE_URL`, then `bun install` at the root and `cd backend && bun run db:migrate && bun run dev`.
 
+Hosted ($0): the API runs as one Vercel Bun function (`backend/vercel.json`, entry `serverless/server.ts`) against Neon's pooled URL, with `ROLE=api` so it reads indexer progress from the database. The worker runs as `bun run worker:once` from [`.github/workflows/worker.yml`](../.github/workflows/worker.yml) every 15 minutes against Neon's direct URL: one pass tails from the saved cursor to the tip within `ONCE_BUDGET_SEC`, then enrichment, the registry replay and retention pruning (`EDGE_RETENTION_HOURS=12` to fit Neon Free). It never runs the attestor. Live at [doppel-stellar-api.vercel.app](https://doppel-stellar-api.vercel.app/healthz).
+
 Tests, captured 2026-12-24:
 
 ```

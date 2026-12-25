@@ -2,6 +2,10 @@
 
 A runbook for an AI agent or a judge working from a fresh clone of Doppel. Every step is a command with an expected result. Nothing here signs a mainnet transaction or needs a secret.
 
+## Hosted demo (nothing to install)
+
+[doppel-stellar.vercel.app](https://doppel-stellar.vercel.app) runs the web app, and [doppel-stellar-api.vercel.app](https://doppel-stellar-api.vercel.app/healthz) the same API as below (try the curl examples against it). Free tiers: Vercel Hobby, Neon Free, and the indexer as `.github/workflows/worker.yml` (`bun run worker:once` every 15 minutes, 12 hours of payment history). `healthz` reports `degraded` between batches; that is expected. It holds no signing key.
+
 ## Prerequisites
 
 | Tool | Version used | Needed for |
