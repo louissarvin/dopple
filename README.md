@@ -13,6 +13,7 @@ Poisoners grind an address that shares the first or last characters of someone y
 ![OZ](https://img.shields.io/badge/OZ%20smart%20accounts-v0.8.0-111111)
 ![cli](https://img.shields.io/badge/Stellar%20CLI-30.1.0-111111)
 ![tests](https://img.shields.io/badge/tests-690%20passing-111111)
+[![CI](https://github.com/louissarvin/dopple/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/louissarvin/dopple/actions/workflows/ci.yml)
 ![license](https://img.shields.io/badge/license-not%20chosen%20yet-111111)
 
 [AGENTS.md](AGENTS.md) (runbook) · [Proofs on testnet](proofs/README.md) · [Loss evidence](evidence/README.md) · [Contracts](contracts/README.md) · [Backend](backend/README.md) · [Web](web/README.md)
@@ -590,7 +591,7 @@ Detection runs on mainnet data; enforcement runs on testnet contracts. The worke
 | Contracts | Real, on **testnet only**. No mainnet deployment. |
 | Registry contents | Real mainnet poisoners, listed on the testnet registry by our attestor. |
 | Proofs | Real FAILED and SUCCESS transactions on testnet. The demo uses a 10-ledger delay (labeled) and a birthday pair for 4+4 (labeled: about 2^16 keys, not the 2^32 cost of matching a fixed target). The suffix-only lookalike is ground against a fixed address. |
-| Hosting | **None.** Everything runs locally against testnet and mainnet RPC. There is no hosted demo, no demo video and no public repository URL yet. |
+| Hosting | **None.** Everything runs locally against testnet and mainnet RPC. There is no hosted demo and no demo video yet. The repository is public at [github.com/louissarvin/dopple](https://github.com/louissarvin/dopple). |
 | Classic-wallet guard | Real kit 2.8.0 modules; the testnet test drives the real `sendPayment` with Hana's extension transport replaced by a friendbot-funded key. Not yet adopted by any wallet. |
 | Passkey smart wallet in the web app | **Works on testnet, proven on chain.** The in-app flow refuses before submitting; to prove the contract enforces it on chain, we submitted one anyway and it failed with KnownPoisoner: tx [`d3851c25`](https://stellar.expert/explorer/testnet/tx/d3851c2577b6feda7766b4fb587a1bac59f4791cce2ff34cc3d306dc5157feae) is FAILED at ledger 6,416,295 (2026-12-24 09:38:54 UTC) with `Error(Contract, #3903)` from policy `CCK74XVR...A5YF`, raised through passkey wallet [`CDP7I7CR...GGRX`](https://stellar.expert/explorer/testnet/contract/CDP7I7CRA2ZQX55VFQ3JYMFJW7JW6H4DWIZJ73U23SPGIAW2CPF5GGRX), whose safe payment [`35ff7602`](https://stellar.expert/explorer/testnet/tx/35ff7602b3e1027912f17bb6d5a645f237d19076ea6c182def59ae0e60aa078f) succeeded. That proof was made once with `e2e/failed-proof.ts` (`E2E_PASSKEY=1 E2E_PASSKEY_PROOF=1`): the passkey signed the authorization in the page and the transaction was submitted without a final simulation. Separate runs of the normal flow (`cd web && E2E_PASSKEY=1 bun run test:passkey`, real Chrome with a virtual WebAuthn authenticator, through `/wallet/relay`), each refusing the poisoner before submission and landing a 1 XLM safe payment: by its author, wallet [`CB3FXFZU...OQ3I`](https://stellar.expert/explorer/testnet/contract/CB3FXFZUDRNAAVC7U4QKP2AWSHC3H4JGUNE3XHGUSA44RPGTWUKQOQ3I), safe payment [`30e5d48d`](https://stellar.expert/explorer/testnet/tx/30e5d48df37741f494c093131d92785c8b59ece69562d920a74163f6617f2e5b); and for the demo script at 09:28 UTC, wallet [`CDDXTU5K...M2EG`](https://stellar.expert/explorer/testnet/contract/CDDXTU5KPX3FWMQYLU2EZQUVISEDW6KHANRRF4INY5IAY5XGOFRAM2EG), safe payment [`b12e36d9`](https://stellar.expert/explorer/testnet/tx/b12e36d921300d80ac34caaf145e63466dca3cd7c26f3bb82c44714385199acb). Not part of the 64-test suite; opt-in, and it spends relay fair-use fees. |
 | Live SUFFIX detection | Not seen in the live window. Only STRONG events so far. |
@@ -644,14 +645,14 @@ AI-driven reviews only; no professional audit.
 | Track | Open, single track |
 | Deadline | 2026-12-29 20:00 UTC |
 | Network | Stellar testnet (contracts), mainnet (data, read only) |
-| Repository | Not public yet |
+| Repository | [github.com/louissarvin/dopple](https://github.com/louissarvin/dopple) (public; CI on every push to `main`) |
 | Demo video | Not recorded yet (optional). Script and manual test by role: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) |
 
 ### Requirements
 
 | Requirement | Where |
 |---|---|
-| Open-source repo with a README: what it does, who it is for, how to run it, what is unfinished or mocked | README: this file and [What is real and what is not](#what-is-real-and-what-is-not). **Not met yet:** the repository is not public and no license is chosen, so it is not open source until both are done |
+| Open-source repo with a README: what it does, who it is for, how to run it, what is unfinished or mocked | README: this file and [What is real and what is not](#what-is-real-and-what-is-not). The repository is public at [github.com/louissarvin/dopple](https://github.com/louissarvin/dopple). **Not met yet:** no license file is chosen, so it is not open source until one is added |
 | Runs on Stellar, with contract ids or tx hashes | [Live deployment](#live-deployment), [Live evidence](#live-evidence), [`deployments/testnet.json`](deployments/testnet.json), [`proofs/testnet.json`](proofs/testnet.json) |
 | Setup steps, env vars without secrets, one command to start | [Run locally](#run-locally), [AGENTS.md](AGENTS.md), [`.env.example`](.env.example) |
 | Optional demo video | Not recorded yet; [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) has the 3:00 script and a hand-test walkthrough per role |
