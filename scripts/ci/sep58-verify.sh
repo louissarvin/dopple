@@ -60,7 +60,15 @@ args=(contract build)
 [[ " ${flags[*]-} " == *" --locked "* ]] || flags=(--locked ${flags[@]+"${flags[@]}"})
 
 work="$(mktemp -d)"
-trap 'rm -rf "$work"' EXIT
+src=""
+# target/ is written by the image's uid, which may differ from the runner's, so the image removes it.
+cleanup() {
+  if [[ -n "$src" && -d "$src/target" ]]; then
+    docker run --rm ${platform[@]+"${platform[@]}"} -v "$src:/source" --entrypoint rm "$bldimg" -rf /source/target >/dev/null 2>&1 || true
+  fi
+  rm -rf "$work"
+}
+trap cleanup EXIT
 tar -xzf "$archive" -C "$work"
 dirs=("$work"/*/)
 [[ ${#dirs[@]} -eq 1 ]] || die "archive must hold exactly one top-level directory"

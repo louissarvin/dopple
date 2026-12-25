@@ -50,7 +50,15 @@ src_sha="$(sha256 "$out/$ARCHIVE_NAME")"
 echo "source archive: $ARCHIVE_NAME sha256=$src_sha"
 
 work="$(mktemp -d)"
-trap 'rm -rf "$work"' EXIT
+src=""
+# target/ is written by the image's uid, which may differ from the runner's, so the image removes it.
+cleanup() {
+  if [[ -n "$src" && -d "$src/target" ]]; then
+    docker run --rm --platform "$PLATFORM" -v "$src:/source" --entrypoint rm "$BLDIMG" -rf /source/target >/dev/null 2>&1 || true
+  fi
+  rm -rf "$work"
+}
+trap cleanup EXIT
 tar -xzf "$out/$ARCHIVE_NAME" -C "$work"
 dirs=("$work"/*/)
 [[ ${#dirs[@]} -eq 1 ]] || { echo "archive must hold exactly one top-level directory" >&2; exit 1; }

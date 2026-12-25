@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { callApi, type FetchFn } from './api.server'
+import { callApi } from './api.server'
+import type { FetchFn } from './api.server'
 
 const schema = z.object({ n: z.number() })
 const reply = (status: number, body: unknown) => async () =>
