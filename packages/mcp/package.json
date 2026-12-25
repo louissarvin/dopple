@@ -1,0 +1,36 @@
+{
+  "name": "@doppel/mcp",
+  "version": "0.1.0",
+  "description": "Read-only MCP server: check a Stellar payment recipient for address poisoning before an agent pays",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "doppel-mcp": "./src/main.ts"
+  },
+  "exports": {
+    ".": "./src/server.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "bun": ">=1.4"
+  },
+  "scripts": {
+    "start": "bun src/main.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@doppel/check": "workspace:*",
+    "@doppel/swk": "workspace:*",
+    "@stellar/stellar-sdk": "17.5.0",
+    "zod": "4.6.7",
+    "@modelcontextprotocol/server": "2.6.0"
+  },
+  "devDependencies": {
+    "@types/bun": "1.5.0",
+    "typescript": "6.0.3",
+    "@modelcontextprotocol/client": "2.6.0"
+  }
+}
