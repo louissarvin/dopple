@@ -14,7 +14,7 @@ Poisoners grind an address that shares the first or last characters of someone y
 ![cli](https://img.shields.io/badge/Stellar%20CLI-30.1.0-111111)
 ![tests](https://img.shields.io/badge/tests-690%20passing-111111)
 [![CI](https://github.com/louissarvin/dopple/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/louissarvin/dopple/actions/workflows/ci.yml)
-![license](https://img.shields.io/badge/license-not%20chosen%20yet-111111)
+[![license](https://img.shields.io/badge/license-MIT-111111)](LICENSE)
 
 [AGENTS.md](AGENTS.md) (runbook) · [Proofs on testnet](proofs/README.md) · [Loss evidence](evidence/README.md) · [Contracts](contracts/README.md) · [Backend](backend/README.md) · [Web](web/README.md)
 
@@ -25,7 +25,12 @@ Poisoners grind an address that shares the first or last characters of someone y
 > - **What:** a firewall against address poisoning on Stellar. A mainnet indexer finds poisoners, a testnet registry lists them, and an OpenZeppelin smart-account policy makes the wallet refuse a lookalike or a listed address.
 > - **Run:** `cp .env.example .env` (set `POSTGRES_PASSWORD`), `docker compose up -d --build`, then `bun install && cd web && bun run dev`.
 > - **Click:** on http://localhost:3200, open **Check an address** and press **Try a real poisoning case** (BLOCK); open **Watch the live radar** for "On chain now"; open `/protect` to try the wallet guard and a passkey smart account (the passkey part needs an OZ Channels key, see [AGENTS.md](AGENTS.md#optional-the-passkey-smart-account-test)).
-> - **No setup at all:** `stellar contract invoke --send=no --network testnet --source-account GCPMPPLQ7SMWCMAFIGTHBCNLM2RWXXBQDY6EVKFORKLKSVHJIJKRSLFH --id CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE -- is_paused` reads the live registry.
+> - **Check it with nothing installed:**
+>   - A payment the policy refused on chain: [`0754eea3`](https://stellar.expert/explorer/testnet/tx/0754eea3bc83cb8f4d286bebe0dc061d89ab89bde89fd2585c51f7d0bc0c01ef) failed with `#3903` KnownPoisoner, so no money moved.
+>   - The deployed contracts match this source byte for byte (third-party rebuild): `curl -s https://sv.blocksmith.co/api/verification/v1/wasms/ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a.json | jq -r '.source_code_verifications[0].status'` prints `verified` (policy; registry and allowlist under [Live deployment](#live-deployment)).
+>   - [CI](https://github.com/louissarvin/dopple/actions/workflows/ci.yml) runs the tests, rebuilds the deployed wasm and re-checks every on-chain proof against testnet, daily.
+> - **Check every proof yourself:** `bun install && bun run verify` replays all 50 proof transactions from testnet with no keys and prints `"mismatches":[]` for each set.
+> - **Read the live registry:** `stellar contract invoke --send=no --network testnet --source-account GCPMPPLQ7SMWCMAFIGTHBCNLM2RWXXBQDY6EVKFORKLKSVHJIJKRSLFH --id CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE -- is_paused` prints `false`.
 
 ## Contents
 
@@ -652,7 +657,7 @@ AI-driven reviews only; no professional audit.
 
 | Requirement | Where |
 |---|---|
-| Open-source repo with a README: what it does, who it is for, how to run it, what is unfinished or mocked | README: this file and [What is real and what is not](#what-is-real-and-what-is-not). The repository is public at [github.com/louissarvin/dopple](https://github.com/louissarvin/dopple). **Not met yet:** no license file is chosen, so it is not open source until one is added |
+| Open-source repo with a README: what it does, who it is for, how to run it, what is unfinished or mocked | README: this file and [What is real and what is not](#what-is-real-and-what-is-not). The repository is public at [github.com/louissarvin/dopple](https://github.com/louissarvin/dopple) under the [MIT license](LICENSE) |
 | Runs on Stellar, with contract ids or tx hashes | [Live deployment](#live-deployment), [Live evidence](#live-evidence), [`deployments/testnet.json`](deployments/testnet.json), [`proofs/testnet.json`](proofs/testnet.json) |
 | Setup steps, env vars without secrets, one command to start | [Run locally](#run-locally), [AGENTS.md](AGENTS.md), [`.env.example`](.env.example) |
 | Optional demo video | Not recorded yet; [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) has the 3:00 script and a hand-test walkthrough per role |
@@ -701,7 +706,7 @@ Doppel is independent and not affiliated with the Stellar Development Foundation
 
 ## License
 
-Not chosen yet.
+[MIT](LICENSE).
 
 ## AI use
 
