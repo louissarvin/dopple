@@ -53,7 +53,7 @@ export function apiChecker(opts: ApiOptions): () => Checker {
       method: 'POST',
       headers: { 'content-type': 'application/json', ...opts.headers },
       body: JSON.stringify({ sender: req.sender, destination: req.destination, ...(req.memo == null ? {} : { memo: req.memo }) }),
-      signal: AbortSignal.timeout(opts.timeoutMs ?? 5000),
+      signal: AbortSignal.timeout(opts.timeoutMs ?? 10_000),
     });
     if (!res.ok) throw new Error(`Doppel API answered ${res.status}`);
     const body = (await res.json()) as { success?: unknown; data?: Partial<CheckResult> };
@@ -126,7 +126,7 @@ export function horizonHistory(opts: HorizonHistoryOptions = {}): HistoryProvide
 
     let next: string | undefined = new URL(`accounts/${sender}/payments?order=desc&limit=200`, `${base.origin}${base.pathname.replace(/\/?$/, '/')}`).toString();
     for (let page = 0; page < maxPages && next; page++) {
-      const res = await doFetch(next, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(opts.timeoutMs ?? 5000) });
+      const res = await doFetch(next, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(opts.timeoutMs ?? 10_000) });
       if (res.status === 404) return [];
       if (!res.ok) throw new Error(`Horizon answered ${res.status}`);
       const body = (await res.json()) as HorizonPage;

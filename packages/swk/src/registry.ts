@@ -76,7 +76,7 @@ export async function simulateView(c: ViewCall): Promise<unknown> {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'simulateTransaction', params: { transaction: tx.toXDR() } }),
-    signal: AbortSignal.timeout(c.timeoutMs ?? 5000),
+    signal: AbortSignal.timeout(c.timeoutMs ?? 10_000),
   });
   if (!res.ok) throw new Error(`Soroban RPC answered ${res.status}`);
   const body = (await res.json()) as { result?: { error?: string; results?: { xdr?: string }[] }; error?: { message?: string } };
