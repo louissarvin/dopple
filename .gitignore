@@ -43,3 +43,4 @@ docs/AUDIT_CONTRACTS.md
 docs/REVIEW_BACKEND.md
 web/.mcp.json
 backend/src/utils/timeUtils.ts
+.playwright-mcp/

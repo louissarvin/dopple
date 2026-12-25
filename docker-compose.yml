@@ -62,6 +62,11 @@ services:
       # The API only uses it to refuse relaying from the attestor account.
       ATTESTOR_SECRET: ${ATTESTOR_SECRET:-}
       CHANNELS_API_KEY: ${CHANNELS_API_KEY:-}
+      X402_PAY_TO: ${X402_PAY_TO:-}
+      X402_PRICE: ${X402_PRICE:-}
+      X402_ASSET: ${X402_ASSET:-}
+      X402_NETWORK: ${X402_NETWORK:-}
+      X402_FACILITATOR_URL: ${X402_FACILITATOR_URL:-}
     ports:
       - "127.0.0.1:${APP_PORT:-3702}:3700"
 

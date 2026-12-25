@@ -17,7 +17,7 @@
     "dev": "bun run --filter @doppel/backend dev",
     "start": "bun run --filter @doppel/backend start",
     "test": "bun scripts/test-all.ts",
-    "typecheck": "bun run --filter @doppel/check typecheck && bun run --filter @doppel/swk typecheck && bun run --filter @doppel/agent typecheck && bun run --filter stellar-doppel typecheck && bun run --filter @doppel/backend typecheck && bun run --filter @doppel/demo typecheck && bun run --filter @doppel/verify-losses typecheck",
+    "typecheck": "bun run --filter @doppel/check typecheck && bun run --filter @doppel/swk typecheck && bun run --filter @doppel/agent typecheck && bun run --filter @doppel/mcp typecheck && bun run --filter stellar-doppel typecheck && bun run --filter @doppel/backend typecheck && bun run --filter @doppel/demo typecheck && bun run --filter @doppel/verify-losses typecheck",
     "lint": "eslint backend packages scripts",
     "db:migrate": "bun run --filter @doppel/backend db:migrate",
     "db:push": "bun run --filter @doppel/backend db:push",
