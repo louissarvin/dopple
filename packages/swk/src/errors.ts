@@ -18,7 +18,14 @@ export interface DoppelFinding {
   result: CheckResult;
 }
 
-export type DoppelErrorCode = 'DOPPEL_BLOCKED' | 'DOPPEL_WARNING_DECLINED' | 'DOPPEL_CHECK_FAILED' | 'DOPPEL_CONTRACT_ERROR';
+export type DoppelErrorCode =
+  | 'DOPPEL_BLOCKED'
+  | 'DOPPEL_WARNING_DECLINED'
+  | 'DOPPEL_CHECK_FAILED'
+  | 'DOPPEL_CONTRACT_ERROR'
+  // Agent payment limits (@doppel/agent).
+  | 'DOPPEL_MERCHANT_NOT_APPROVED'
+  | 'DOPPEL_OVER_CAP';
 
 export class DoppelError extends Error {
   readonly code: DoppelErrorCode;

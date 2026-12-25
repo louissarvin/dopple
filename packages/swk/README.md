@@ -6,7 +6,7 @@
 
 **Address-poisoning guard for Stellar Wallets Kit. Wrap any kit module and every recipient is checked before the wallet is asked to sign.**
 
-It decodes the transaction, checks each destination against the sender's own history and the on-chain Doppel registry, and throws before the wallet ever sees a lookalike. This is the guard for classic `G` wallets (Varial (formerly Freighter), xBull, Albedo, Hana and the rest), which the on-chain policy cannot reach. The web app's /protect page uses it.
+It decodes the transaction, checks each destination against the sender's own history and the on-chain Doppel registry, and throws before the wallet ever sees a lookalike. This is the guard for classic `G` wallets such as Varial (formerly Freighter), xBull, Albedo and Hana, which the on-chain policy cannot reach. The web app's /protect page uses it.
 
 ![swk](https://img.shields.io/badge/Stellar%20Wallets%20Kit-2.8.0-111111)
 ![sdk](https://img.shields.io/badge/stellar--sdk-17.5.0-111111)
@@ -22,7 +22,7 @@ import { withDoppel } from '@doppel/swk';
 StellarWalletsKit.init({ modules: defaultModules().map(m => withDoppel(m)) });
 ```
 
-Tested against `@creit.tech/stellar-wallets-kit` 2.8.0 and `@stellar/stellar-sdk` 17.5.0.
+Tested against `@creit.tech/stellar-wallets-kit` 2.8.0 (the current npm release) and `@stellar/stellar-sdk` 17.5.0. stellarwalletskit.dev now documents a 3.0 beta; this package stays on 2.x because Smart Account Kit 0.11's adapter accepts only `>=2.6.0 <3.0.0`.
 
 ## What it checks
 
