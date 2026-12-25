@@ -123,7 +123,7 @@ export interface WalletSigner {
   ruleId: number;
 }
 
-async function recordAndSign(payer: Keypair, w: WalletSigner, op: xdr.Operation) {
+export async function recordAndSign(payer: Keypair, w: WalletSigner, op: xdr.Operation) {
   const src = await server.getAccount(payer.publicKey());
   const sim = await server.simulateTransaction(txFor(src, op));
   if (rpc.Api.isSimulationError(sim)) throw new Error(`record sim: ${sim.error.split('\n')[0]}`);

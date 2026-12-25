@@ -3,7 +3,7 @@ import { chmodSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { PATHS } from './config.ts';
 
-export type Role = 'payer' | 'admin' | 'attestor' | 'signerA' | 'signerB' | 'signerC' | 'signerD' | 'signerEA' | 'signerEB' | 'signerFA' | 'signerFB' | 'agent' | 'real';
+export type Role = 'payer' | 'admin' | 'attestor' | 'signerA' | 'signerB' | 'signerC' | 'signerD' | 'signerEA' | 'signerEB' | 'signerFA' | 'signerFB' | 'agent' | 'real' | 'owner' | 'merchant' | 'stranger' | 'newcomer';
 
 /** Fresh demo keys for one run, stored 0600 under proofs/.keys/<run>/ (gitignored). */
 export class RunKeys {

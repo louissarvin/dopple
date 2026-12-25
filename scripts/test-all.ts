@@ -3,6 +3,7 @@ const SUITES = [
   '@doppel/check',
   '@doppel/swk',
   '@doppel/agent',
+  '@doppel/mcp',
   'stellar-doppel',
   '@doppel/backend',
   '@doppel/demo',

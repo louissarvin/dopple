@@ -15,7 +15,9 @@
 
 | Command (repo root) | Network | Spends | Output |
 |---|---|---|---|
-| `bun run verify` | testnet | nothing, no keys | exit code |
+| `bun run verify` | testnet | nothing, no keys | exit code (checks `proofs/testnet.json`, then `proofs/agent-wallet.json` and `proofs/agent-allowlist.json`) |
+| `bun run --filter @doppel/demo agent-allowlist` | testnet | friendbot funds; deploys a new allowlist instance; the recorded run paid 0.242 XLM and took 68 s | `proofs/agent-allowlist.json` |
+| `bun run --filter @doppel/demo agent-wallet` | testnet | friendbot funds; the recorded run paid 0.198 XLM in fees and took 88 s | `proofs/agent-wallet.json`, see [`src/agent-wallet`](src/agent-wallet/README.md) |
 | `bun run demo` | testnet | friendbot funds; the recorded run paid 12.13 XLM in fees and took 437 s | `proofs/testnet.json` |
 | `bun run demo:local` | local quickstart | nothing | `proofs/.local/local.json` |
 | `bun run verify:local` | local quickstart | nothing | exit code |
@@ -28,6 +30,8 @@ $ bun run verify
 @doppel/demo verify: {"t":"2026-12-24T08:18:42.169Z","event":"verify.done","txs":37,"mismatches":[],"fallbacks":[]}
 @doppel/demo verify: Exited with code 0
 ```
+
+Since 2026-12-24 15:12 UTC the same command also checks the agent wallet proofs and prints a second summary line before exiting: `{"event":"agentWallet.verify.done","txs":5,"mismatches":[],"fallbacks":[]}`. Since 2026-12-25 it prints a third, for the on-chain allowlist: `{"event":"agentAllowlist.verify.done","txs":7,"mismatches":[],"fallbacks":[]}`.
 
 ## Tests
 

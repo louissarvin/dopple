@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "network": "testnet",
+  "passphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "generatedAt": "2026-12-24T15:10:41.947Z",
+  "runSeconds": 88,
+  "totalFeesStroops": "1977670",
+  "versions": {
+    "stellarCli": "30.1.0",
+    "stellarSdk": "17.5.0",
+    "bun": "1.4.4"
+  },
+  "contracts": {
+    "ozAccountWasm": "c514d35ea67eaea9bfc1fb3327854c0c06111bc1ddebd4fe217c504c1004b9e1",
+    "verifier": "CAAVTMCBXEIBPR64EAASKFXERVPYFZA2JYP5A3BG6PESWEFUJX5IHKN4",
+    "threshold": "CAZ2WFUDXGX265LOEARFEOYYUL6F4BYWXZLGUAWZNJY3MRFPNLSZVS4S",
+    "thresholdWasm": "f72a11de6e2d5d2495d98fe61e04cd13544e64156a5a3be83ef8c2e403d14a94",
+    "spendingLimit": {
+      "id": "CC3CEYQAP6NPNFIYSWL5MVZRCPJZGWX4XO7WDEJOUVGO2FZX5OONYPA5",
+      "wasmHash": "9bc17db0a804d6c82231a268c43bac1413650ea92cac0022e0d0a3b66ddc8189"
+    },
+    "doppelPolicy": {
+      "id": "CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF",
+      "wasmHash": "ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a"
+    },
+    "registry": {
+      "id": "CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE",
+      "wasmHash": "efd895ee266fb84c9521a70c4bc3a258bc2d21dbf730407fcbc0e4e04b3f0ffc"
+    },
+    "xlmSac": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+  },
+  "wallet": "CCEEL4Y4BMG3SMFIAESWYINZXTZYPMPA5GUQG5YROIWANC4RH24BKCGU",
+  "rules": {
+    "owner": {
+      "id": 0,
+      "context": "Default",
+      "signer": "GABIKSBXUUK5GCBB7DUEJNYMKGSVTBRKCNLU3RPMDS55XTH7NGLSXI5O",
+      "policies": [
+        "CAZ2WFUDXGX265LOEARFEOYYUL6F4BYWXZLGUAWZNJY3MRFPNLSZVS4S",
+        "CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF"
+      ]
+    },
+    "agent": {
+      "id": 1,
+      "context": {
+        "CallContract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+      },
+      "signer": "GA2G6OLNE2OQXCSIRZ5Y65KXCUP5PKAQDXDEB4WCD54SZRT3BIAUY4UM",
+      "policies": [
+        "CAZ2WFUDXGX265LOEARFEOYYUL6F4BYWXZLGUAWZNJY3MRFPNLSZVS4S",
+        "CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF",
+        "CC3CEYQAP6NPNFIYSWL5MVZRCPJZGWX4XO7WDEJOUVGO2FZX5OONYPA5"
+      ],
+      "dailyBudgetStroops": "50000000",
+      "periodLedgers": 17280
+    }
+  },
+  "roles": {
+    "feePayer": "GCNZHLJRXJBZ4GEBQOQVQSSC4HJLVSDGAOHTXXO47IIPJFZJ4MIDLPGP",
+    "owner": "GABIKSBXUUK5GCBB7DUEJNYMKGSVTBRKCNLU3RPMDS55XTH7NGLSXI5O",
+    "agent": "GA2G6OLNE2OQXCSIRZ5Y65KXCUP5PKAQDXDEB4WCD54SZRT3BIAUY4UM"
+  },
+  "addresses": {
+    "merchant": "GDV35RWJWU3X364BC7G3G2YASATEJU7RMQVA7QNTUH7D5TKCFC26HFCV",
+    "poisoner": "GDEH7BILQDTZNMWPB6YYFZICYJMYK2RFADBZQU5F2TNTBUIKEUO7GKNI"
+  },
+  "setupTxs": [
+    {
+      "hash": "2ea1eed984f8069ef376433b9f927ef2e97c9749e08f537eeb913406d46307a8",
+      "label": "create the listed poisoner account on testnet (1 XLM)"
+    },
+    {
+      "hash": "af1a1042a5b7ca471a5daff3c670fc041ea4276c784494aaa5a54eb4247fbd2c",
+      "label": "deploy wallet: owner key on rule 0, [threshold(1), doppel]"
+    },
+    {
+      "hash": "055779cc96f217a3813565f9e90cdc7bf7da9fc3063a3cebfef77a01bfcf4826",
+      "label": "fund wallet with 20 XLM via the native SAC"
+    },
+    {
+      "hash": "0f9e7da6e4e0767c8c7fa3a98114f96b272c797e4ac97d3f3f96ac6d038370c9",
+      "label": "extend TTL: wallet instance"
+    }
+  ],
+  "proofs": [
+    {
+      "id": "a",
+      "title": "The agent key pays an approved merchant within its daily budget",
+      "claim": "Signing alone under rule 1, the agent key moved 4.5 XLM of its 5 XLM daily budget to the merchant in two payments; the OZ spending-limit policy recorded 45000000 stroops.",
+      "txs": [
+        {
+          "hash": "0eef50ec12809b5965f78e9b71aaa76321a6c6ca557adfc9fcb6553dbb2a739f",
+          "label": "owner adds agent rule: CallContract(XLM SAC), agent Ed25519 signer, [threshold(1), spending limit 5 XLM per 17280 ledgers, doppel]",
+          "expected": {
+            "status": "SUCCESS",
+            "error": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "error": null
+          },
+          "ledger": 6420269,
+          "feeCharged": "753354",
+          "url": "https://stellar.expert/explorer/testnet/tx/0eef50ec12809b5965f78e9b71aaa76321a6c6ca557adfc9fcb6553dbb2a739f"
+        },
+        {
+          "hash": "31f6cf690771b2abce39d754c787b7cc20d9c5f4b06eadeb2b6060f4f17e60c0",
+          "label": "agent pays merchant 3 XLM",
+          "amount": "30000000",
+          "expected": {
+            "status": "SUCCESS",
+            "error": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "error": null
+          },
+          "ledger": 6420271,
+          "feeCharged": "617695",
+          "url": "https://stellar.expert/explorer/testnet/tx/31f6cf690771b2abce39d754c787b7cc20d9c5f4b06eadeb2b6060f4f17e60c0"
+        },
+        {
+          "hash": "41d052bb269a24e61eee35273cb919836d2693c220a79da3249896973311aa50",
+          "label": "agent pays merchant 1.5 XLM",
+          "amount": "15000000",
+          "expected": {
+            "status": "SUCCESS",
+            "error": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "error": null
+          },
+          "ledger": 6420272,
+          "feeCharged": "53275",
+          "url": "https://stellar.expert/explorer/testnet/tx/41d052bb269a24e61eee35273cb919836d2693c220a79da3249896973311aa50"
+        }
+      ],
+      "notes": [
+        "The fee payer is a separate friendbot key; the agent key holds no XLM and only signs the auth entry."
+      ]
+    },
+    {
+      "id": "b",
+      "title": "A payment over the daily budget is refused by the OZ spending-limit policy",
+      "claim": "With 4.5 XLM spent, a 1 XLM payment to the same approved merchant fails with SpendingLimitExceeded (#3221) from CC3CEYQAP6NPNFIYSWL5MVZRCPJZGWX4XO7WDEJOUVGO2FZX5OONYPA5.",
+      "txs": [
+        {
+          "hash": "fdf39b8f6ae07312581c2b01aa0d98ccd9dec26b973e61e75620c3f1a6916cec",
+          "label": "agent pays merchant 1 XLM with 4.5 of 5 XLM spent, force-submitted",
+          "amount": "10000000",
+          "expected": {
+            "status": "FAILED",
+            "error": {
+              "contract": "CC3CEYQAP6NPNFIYSWL5MVZRCPJZGWX4XO7WDEJOUVGO2FZX5OONYPA5",
+              "code": 3221
+            }
+          },
+          "actual": {
+            "status": "FAILED",
+            "error": {
+              "contract": "CC3CEYQAP6NPNFIYSWL5MVZRCPJZGWX4XO7WDEJOUVGO2FZX5OONYPA5",
+              "code": 3221
+            }
+          },
+          "ledger": 6420276,
+          "feeCharged": "18154",
+          "url": "https://stellar.expert/explorer/testnet/tx/fdf39b8f6ae07312581c2b01aa0d98ccd9dec26b973e61e75620c3f1a6916cec"
+        }
+      ],
+      "simulation": {
+        "rejected": true,
+        "error": {
+          "contract": "CC3CEYQAP6NPNFIYSWL5MVZRCPJZGWX4XO7WDEJOUVGO2FZX5OONYPA5",
+          "code": 3221
+        },
+        "message": "HostError: Error(Auth, InvalidAction)"
+      },
+      "notes": [
+        "Simulation rejected it first; the tx was then submitted once with a hand-built footprint and no final simulation, so the refusal is on chain.",
+        "Run after proof c."
+      ]
+    },
+    {
+      "id": "c",
+      "title": "A payment to a registry-listed poisoner is refused by Doppel",
+      "claim": "A 0.4 XLM payment to GDEH7BILQDTZNMWPB6YYFZICYJMYK2RFADBZQU5F2TNTBUIKEUO7GKNI, which fits the remaining budget, fails with KnownPoisoner (#3903) from the canonical Doppel policy CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF.",
+      "txs": [
+        {
+          "hash": "051d1b4c0cbe7bf65a3f364839de2980d6e0206986bb608c5fa76f693ab72d15",
+          "label": "agent pays the listed poisoner 0.4 XLM (within the 0.5 XLM left), force-submitted",
+          "amount": "4000000",
+          "expected": {
+            "status": "FAILED",
+            "error": {
+              "contract": "CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF",
+              "code": 3903
+            }
+          },
+          "actual": {
+            "status": "FAILED",
+            "error": {
+              "contract": "CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF",
+              "code": 3903
+            }
+          },
+          "ledger": 6420274,
+          "feeCharged": "21414",
+          "url": "https://stellar.expert/explorer/testnet/tx/051d1b4c0cbe7bf65a3f364839de2980d6e0206986bb608c5fa76f693ab72d15"
+        }
+      ],
+      "simulation": {
+        "rejected": true,
+        "error": {
+          "contract": "CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF",
+          "code": 3903
+        },
+        "message": "HostError: Error(Auth, InvalidAction)"
+      },
+      "notes": [
+        "Simulation rejected it first; the tx was then submitted once with a hand-built footprint and no final simulation, so the refusal is on chain.",
+        "The address is a mainnet poisoner listed in the canonical testnet registry CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE; its testnet account exists only so the SAC transfer can be simulated."
+      ]
+    }
+  ]
+}

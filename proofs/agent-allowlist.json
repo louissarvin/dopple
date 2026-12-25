@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "network": "testnet",
+  "passphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "generatedAt": "2026-12-25T02:19:40.057Z",
+  "runSeconds": 68,
+  "totalFeesStroops": "2421453",
+  "versions": {
+    "stellarCli": "30.1.0",
+    "stellarSdk": "17.5.0",
+    "bun": "1.4.4"
+  },
+  "contracts": {
+    "allowlist": {
+      "id": "CAKHK5I3RBCZKSWZ2GVBGH2Y6KRGO2XDR5623XYIMWAR4BK2D3LDE7D3",
+      "wasmHash": "c6fe550e6530c813b05434e31d8e8b3593e8c150c11e99fa78d56741df454924",
+      "binver": "0.1.0",
+      "uploadTx": "ce918a9f5627cc8d6600301f4c14a752493037d10caa1b0940f5967d0b757a15",
+      "deployTx": "636566031200de67fadfa7b33051ef6d8de1d70ed304a7a7dcf2218a51ceec28"
+    },
+    "ozAccountWasm": "c514d35ea67eaea9bfc1fb3327854c0c06111bc1ddebd4fe217c504c1004b9e1",
+    "verifier": "CAAVTMCBXEIBPR64EAASKFXERVPYFZA2JYP5A3BG6PESWEFUJX5IHKN4",
+    "threshold": "CAZ2WFUDXGX265LOEARFEOYYUL6F4BYWXZLGUAWZNJY3MRFPNLSZVS4S",
+    "thresholdWasm": "f72a11de6e2d5d2495d98fe61e04cd13544e64156a5a3be83ef8c2e403d14a94",
+    "spendingLimit": {
+      "id": "CC3CEYQAP6NPNFIYSWL5MVZRCPJZGWX4XO7WDEJOUVGO2FZX5OONYPA5",
+      "wasmHash": "9bc17db0a804d6c82231a268c43bac1413650ea92cac0022e0d0a3b66ddc8189"
+    },
+    "doppelPolicy": {
+      "id": "CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF",
+      "wasmHash": "ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a"
+    },
+    "registry": {
+      "id": "CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE",
+      "wasmHash": "efd895ee266fb84c9521a70c4bc3a258bc2d21dbf730407fcbc0e4e04b3f0ffc"
+    },
+    "xlmSac": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+  },
+  "wallet": "CD5ZUBTSLXPWBB4BH6ANHHQID6H5YZX7ZEA2VVRVTGGT4227XSRUDKG4",
+  "rules": {
+    "owner": {
+      "id": 0,
+      "context": "Default",
+      "signer": "GBORKLE4G5EM77NRTHOAWKTBXAG4GZJAFIU2S6X45N6ULUKBTR3HOLQJ",
+      "policies": [
+        "CAZ2WFUDXGX265LOEARFEOYYUL6F4BYWXZLGUAWZNJY3MRFPNLSZVS4S",
+        "CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF"
+      ]
+    },
+    "agent": {
+      "id": 1,
+      "context": {
+        "CallContract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+      },
+      "signer": "GAWRQHWIHSMVO7TQHFZWT3AYQX2N5M2ZONZZU4HFGELMKBX3SB4ULXI4",
+      "policies": [
+        "CAKHK5I3RBCZKSWZ2GVBGH2Y6KRGO2XDR5623XYIMWAR4BK2D3LDE7D3",
+        "CAZ2WFUDXGX265LOEARFEOYYUL6F4BYWXZLGUAWZNJY3MRFPNLSZVS4S",
+        "CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF",
+        "CC3CEYQAP6NPNFIYSWL5MVZRCPJZGWX4XO7WDEJOUVGO2FZX5OONYPA5"
+      ],
+      "dailyBudgetStroops": "50000000",
+      "periodLedgers": 17280,
+      "recipients": [
+        "GAUEPYJ5PKWO5DNZWX2MTSPQTY2A2MIA2B35JGRRP4Q3YJGKZKGGJG7O"
+      ]
+    }
+  },
+  "roles": {
+    "feePayer": "GDFH5VFGYO4CQTQYWQHDMP7EEC6KU2H5WTIMSDDUZH5SXA6Z7G6I5YWR",
+    "owner": "GBORKLE4G5EM77NRTHOAWKTBXAG4GZJAFIU2S6X45N6ULUKBTR3HOLQJ",
+    "agent": "GAWRQHWIHSMVO7TQHFZWT3AYQX2N5M2ZONZZU4HFGELMKBX3SB4ULXI4"
+  },
+  "addresses": {
+    "merchant": "GAUEPYJ5PKWO5DNZWX2MTSPQTY2A2MIA2B35JGRRP4Q3YJGKZKGGJG7O",
+    "stranger": "GDDAL6XRTT23ZSMZFC2NIBMRB5QP7GMVW4SZ56VPRV33CWVZCHZO2Q6A",
+    "newcomer": "GDCIVHF3WD7DFK6NIIKSSAE52SXBA4QG3AVGFXTU4CWP4Q2XDS43PMAO"
+  },
+  "agentCannotEdit": {
+    "rejected": true,
+    "message": "HostError: Error(Auth, InvalidAction)",
+    "errors": [
+      {
+        "contract": "CD5ZUBTSLXPWBB4BH6ANHHQID6H5YZX7ZEA2VVRVTGGT4227XSRUDKG4",
+        "code": 3002
+      },
+      {
+        "contract": "CD5ZUBTSLXPWBB4BH6ANHHQID6H5YZX7ZEA2VVRVTGGT4227XSRUDKG4",
+        "code": 3002
+      }
+    ]
+  },
+  "setupTxs": [
+    {
+      "hash": "0ba075b0b36418b4e71e2691d209ddd54aac3e0cd84f0d8fcf4ef2907cbef088",
+      "label": "create merchant, stranger and newcomer accounts (1 XLM each)"
+    },
+    {
+      "hash": "ce918a9f5627cc8d6600301f4c14a752493037d10caa1b0940f5967d0b757a15",
+      "label": "upload doppel-allowlist wasm"
+    },
+    {
+      "hash": "636566031200de67fadfa7b33051ef6d8de1d70ed304a7a7dcf2218a51ceec28",
+      "label": "deploy doppel-allowlist (no admin, no constructor)"
+    },
+    {
+      "hash": "2a938067189e7d2da5f3a18fff305645687ce211d1786f661ea58434b5828390",
+      "label": "deploy wallet: owner key on rule 0, [threshold(1), doppel]"
+    },
+    {
+      "hash": "a64fa08127c19afe3e14067cfe30572227abd3f463564052f3a7df707a075e89",
+      "label": "fund wallet with 20 XLM via the native SAC"
+    },
+    {
+      "hash": "883094c77d400549bef1f63deaa9c5fbc927991cfba9e8063cc4bb7ff9224de5",
+      "label": "extend TTL: wallet, allowlist instance and code"
+    }
+  ],
+  "proofs": [
+    {
+      "id": "d",
+      "title": "The agent pays a merchant on its on-chain allowlist",
+      "claim": "Signing alone under rule 1 ([threshold(1), Doppel, spending limit, allowlist]), the agent key paid 1 XLM to the approved merchant.",
+      "txs": [
+        {
+          "hash": "8325fe25759e0f9992ff2dcb05bb63ea3facd0c1543b7134e896ce672414f162",
+          "label": "owner adds agent rule: CallContract(XLM SAC), agent key, [threshold(1), doppel, spending limit 5 XLM per 17280 ledgers, allowlist [merchant]]",
+          "expected": {
+            "status": "SUCCESS",
+            "error": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "error": null
+          },
+          "ledger": 6428298,
+          "feeCharged": "876799",
+          "url": "https://stellar.expert/explorer/testnet/tx/8325fe25759e0f9992ff2dcb05bb63ea3facd0c1543b7134e896ce672414f162"
+        },
+        {
+          "hash": "da109ec92be92dc1e8c74ad3f583e387d4cbada09945800dffe3a4ccbd286875",
+          "label": "agent pays approved merchant 1 XLM",
+          "amount": "10000000",
+          "expected": {
+            "status": "SUCCESS",
+            "error": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "error": null
+          },
+          "ledger": 6428300,
+          "feeCharged": "682433",
+          "url": "https://stellar.expert/explorer/testnet/tx/da109ec92be92dc1e8c74ad3f583e387d4cbada09945800dffe3a4ccbd286875"
+        }
+      ],
+      "notes": [
+        "Allowlist CAKHK5I3RBCZKSWZ2GVBGH2Y6KRGO2XDR5623XYIMWAR4BK2D3LDE7D3 is a fresh deployment of contracts/doppel-allowlist; the rule installed it with recipients [merchant]."
+      ]
+    },
+    {
+      "id": "e",
+      "title": "A payment to an unapproved address is refused by the allowlist on chain",
+      "claim": "A payment to a fresh account that is not listed, not a lookalike and within budget fails with RecipientNotApproved (#3930) from CAKHK5I3RBCZKSWZ2GVBGH2Y6KRGO2XDR5623XYIMWAR4BK2D3LDE7D3: 1 XLM at simulation, 0.05 XLM on chain.",
+      "txs": [
+        {
+          "hash": "498ff2518334165b2a2aa19f1aadbaeb8900b6e08c4c7ac6059cc5c90d4ee472",
+          "label": "agent pays an unapproved, unlisted account 0.05 XLM, force-submitted",
+          "amount": "500000",
+          "expected": {
+            "status": "FAILED",
+            "error": {
+              "contract": "CAKHK5I3RBCZKSWZ2GVBGH2Y6KRGO2XDR5623XYIMWAR4BK2D3LDE7D3",
+              "code": 3930
+            }
+          },
+          "actual": {
+            "status": "FAILED",
+            "error": {
+              "contract": "CAKHK5I3RBCZKSWZ2GVBGH2Y6KRGO2XDR5623XYIMWAR4BK2D3LDE7D3",
+              "code": 3930
+            }
+          },
+          "ledger": 6428302,
+          "feeCharged": "22445",
+          "url": "https://stellar.expert/explorer/testnet/tx/498ff2518334165b2a2aa19f1aadbaeb8900b6e08c4c7ac6059cc5c90d4ee472"
+        }
+      ],
+      "simulation": {
+        "rejected": true,
+        "error": {
+          "contract": "CAKHK5I3RBCZKSWZ2GVBGH2Y6KRGO2XDR5623XYIMWAR4BK2D3LDE7D3",
+          "code": 3930
+        },
+        "message": "HostError: Error(Auth, InvalidAction)"
+      },
+      "notes": [
+        "Simulation rejected it first; the tx was then submitted once with a hand-built footprint and no final simulation, so the refusal is on chain.",
+        "The stranger is a fresh account, not listed and not a lookalike, and the payment fits the budget, so neither Doppel nor the spending limit has a reason to refuse it; the refusal is the allowlist's.",
+        "The on-chain amount is 0.05 XLM, below Doppel's 0.1 XLM learning floor, so the hand-built footprint never needs Doppel's history writes. Policies run in contract-address order, so whether Doppel runs before the allowlist depends on the allowlist's id; on this instance the allowlist runs first. The 1 XLM simulation shows the same refusal."
+      ]
+    },
+    {
+      "id": "f",
+      "title": "Only the owner widens the list",
+      "claim": "The agent key signing add_recipient on its own rule is refused at simulation; the owner's rule 0 adds the newcomer on chain, and the agent then pays it 1 XLM.",
+      "txs": [
+        {
+          "hash": "dfa71b767daded6dfb6bc510fb8fdcc7f785e29ff3312d2e48c088c951755de1",
+          "label": "owner (rule 0) calls allowlist.add_recipient(wallet, 1, newcomer)",
+          "expected": {
+            "status": "SUCCESS",
+            "error": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "error": null
+          },
+          "ledger": 6428303,
+          "feeCharged": "30974",
+          "url": "https://stellar.expert/explorer/testnet/tx/dfa71b767daded6dfb6bc510fb8fdcc7f785e29ff3312d2e48c088c951755de1"
+        },
+        {
+          "hash": "e2fb4c6d4f304cd5aae28aeeacb640b6f51d5276eddc554489444a68e0f6c4b8",
+          "label": "agent pays newcomer 1 XLM after the owner approved it",
+          "amount": "10000000",
+          "expected": {
+            "status": "SUCCESS",
+            "error": null
+          },
+          "actual": {
+            "status": "SUCCESS",
+            "error": null
+          },
+          "ledger": 6428304,
+          "feeCharged": "211004",
+          "url": "https://stellar.expert/explorer/testnet/tx/e2fb4c6d4f304cd5aae28aeeacb640b6f51d5276eddc554489444a68e0f6c4b8"
+        }
+      ],
+      "notes": [
+        "The agent rule is CallContract(XLM SAC), so it never matches a call into the allowlist; see agentCannotEdit."
+      ]
+    }
+  ]
+}

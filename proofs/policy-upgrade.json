@@ -1,0 +1,36 @@
+{
+  "network": "testnet",
+  "policy": "CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF",
+  "admin": "GCPMPPLQ7SMWCMAFIGTHBCNLM2RWXXBQDY6EVKFORKLKSVHJIJKRSLFH",
+  "stage": "proposed",
+  "from": { "binver": "0.2.0", "wasmSha256": "ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a" },
+  "to": {
+    "binver": "0.2.1",
+    "wasmSha256": "89072c7f3535d48dcf94300d8fd2838a11a5554b55daee589c9ccc2cc6755ad0",
+    "change": "binver only; no logic change",
+    "meta": {
+      "bldimg": "docker.io/stellar/stellar-cli@sha256:e52b73bd1ddd4509663ce0ce9f962801361076af62e6a474dab2f271f49c6ca5",
+      "bldopt": ["--locked", "--package=doppel-policy"],
+      "source_repo": "github:louissarvin/dopple"
+    }
+  },
+  "upgradeDelayLedgers": 17280,
+  "txs": {
+    "upload": { "hash": "c79f8a6d1a8e57103b4cf5b28b288d6143c2bfcdc7b697bf6492319d28873812", "ledger": 6431813, "closedAt": "2026-12-25T07:12:04Z" },
+    "propose": {
+      "hash": "7304d2e786bf9e1d59f391aba0239f0a5d3f383826aaa149d831bfbf416e0d16",
+      "ledger": 6431816,
+      "closedAt": "2026-12-25T07:12:19Z",
+      "event": { "name": "upgrade_proposed", "wasm_hash": "89072c7f3535d48dcf94300d8fd2838a11a5554b55daee589c9ccc2cc6755ad0", "eta": 6449096 }
+    },
+    "registryPublish": { "name": "unverified/doppel-policy@0.2.1", "hash": "c64038105c6b9025fb2f362a9daa7fe5aa8a99d40f71307d71efce18a8c9b5ab", "ledger": 6431822, "closedAt": "2026-12-25T07:12:49Z" },
+    "execute": null
+  },
+  "window": {
+    "firstExecutableLedger": 6449096,
+    "lastExecutableLedger": 6466376,
+    "estimatedOpenUtc": "2026-12-26T07:12Z",
+    "estimatedCloseUtc": "2026-12-27T07:12Z",
+    "estimateBasis": "5.0 s per ledger, measured over 199 testnet ledgers at 2026-12-25T07:12Z"
+  }
+}

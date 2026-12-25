@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "network": "stellar:testnet",
+  "createdAt": "2026-12-25T06:37:30.507Z",
+  "facilitator": "https://x402.org/facilitator",
+  "endpoint": "/v1/paid/check",
+  "requirement": {
+    "scheme": "exact",
+    "network": "stellar:testnet",
+    "payTo": "GCD3IGMZTN4XWWQ7JLCT36ULIUHDE3GFVYC5M7C7F4WIZX5FVWLKGCCE",
+    "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "amount": "100000",
+    "maxTimeoutSeconds": 60
+  },
+  "payer": "GCVZE46Q3RJ5CDFZXEAJ6Z37BA7ETWGZLFPH32ATVDAA5ZKGS343IMR4",
+  "hook": {
+    "payTo": "GCD3IGMZTN4XWWQ7JLCT36ULIUHDE3GFVYC5M7C7F4WIZX5FVWLKGCCE",
+    "verdict": "GO",
+    "reasons": []
+  },
+  "check": {
+    "sender": "GAPQZLGAUN6DOCHGVGTIHW3OCCCAZHGXIRLMKH76Z7764CINF4P7LBD4",
+    "destination": "GDEH7BILQDTZNMWPB6YYFZICYJMYK2RFADBZQU5F2TNTBUIKEUO7GKNI",
+    "verdict": "BLOCK",
+    "reasons": [
+      "KNOWN_POISONER",
+      "LOOKALIKE",
+      "DUSTED_SENDER",
+      "DESTINATION_MISSING"
+    ]
+  },
+  "settlement": {
+    "hash": "00f19a1e940a5bb2bc7565f06422482b2d2eb0c17224b97435fda86d07543bbc",
+    "ledger": 6431398,
+    "feeSource": "GC5OLUZ4WANPN6VT7YGTK2SRMZG762KOVKJXHWIO4K57UBASO2FMNRET",
+    "amount": "100000"
+  }
+}

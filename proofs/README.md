@@ -55,6 +55,46 @@ Not part of `testnet.json` and not checked by `bun run verify`; it comes from th
 | Passkey smart account pays a listed poisoner, submitted without a final simulation (`web/e2e/failed-proof.ts`, run once on 2026-12-24) | FAILED `#3903` KnownPoisoner, ledger 6,416,295 | [`d3851c25...`](https://stellar.expert/explorer/testnet/tx/d3851c2577b6feda7766b4fb587a1bac59f4791cce2ff34cc3d306dc5157feae) |
 | The same wallet ([`CDP7I7CR...GGRX`](https://stellar.expert/explorer/testnet/contract/CDP7I7CRA2ZQX55VFQ3JYMFJW7JW6H4DWIZJ73U23SPGIAW2CPF5GGRX)) pays a safe account | SUCCESS | [`35ff7602...`](https://stellar.expert/explorer/testnet/tx/35ff7602b3e1027912f17bb6d5a645f237d19076ea6c182def59ae0e60aa078f) |
 
+## Agent wallet proof (separate file, checked by `bun run verify`)
+
+[`agent-wallet.json`](agent-wallet.json) records [`scripts/demo/src/agent-wallet`](../scripts/demo/src/agent-wallet/README.md): an OZ v0.8 smart account ([`CCEEL4Y4...KCGU`](https://stellar.expert/explorer/testnet/contract/CCEEL4Y4BMG3SMFIAESWYINZXTZYPMPA5GUQG5YROIWANC4RH24BKCGU)) whose agent key may only call the XLM SAC, under [threshold(1), Doppel `CCK74XVR...A5YF`, OZ spending limit `CC3CEYQA...YPA5` at 5 XLM per 17,280 ledgers]. Run 2026-12-24 15:09 UTC, 88 s, 0.198 XLM in fees. `bun run verify` checks these 5 transactions after the 37 above, plus the live rule and spending-limit state.
+
+| # | What | Result | Transaction |
+|---|---|---|---|
+| a | Owner adds the agent rule; agent pays the approved merchant 3 XLM, then 1.5 XLM | SUCCESS x3 | [`0eef50ec`](https://stellar.expert/explorer/testnet/tx/0eef50ec12809b5965f78e9b71aaa76321a6c6ca557adfc9fcb6553dbb2a739f), [`31f6cf69`](https://stellar.expert/explorer/testnet/tx/31f6cf690771b2abce39d754c787b7cc20d9c5f4b06eadeb2b6060f4f17e60c0), [`41d052bb`](https://stellar.expert/explorer/testnet/tx/41d052bb269a24e61eee35273cb919836d2693c220a79da3249896973311aa50) |
+| b | 1 XLM more to the same merchant, over the 5 XLM budget | FAILED `#3221` SpendingLimitExceeded (OZ spending limit) | [`fdf39b8f`](https://stellar.expert/explorer/testnet/tx/fdf39b8f6ae07312581c2b01aa0d98ccd9dec26b973e61e75620c3f1a6916cec) |
+| c | 0.4 XLM to a registry-listed poisoner, within budget | FAILED `#3903` KnownPoisoner (Doppel) | [`051d1b4c`](https://stellar.expert/explorer/testnet/tx/051d1b4c0cbe7bf65a3f364839de2980d6e0206986bb608c5fa76f693ab72d15) |
+
+Both refusals failed simulation first (recorded in the file) and were then submitted once without a final simulation, as described below.
+
+## Agent allowlist proof (separate file, checked by `bun run verify`)
+
+[`agent-allowlist.json`](agent-allowlist.json) records the on-chain merchant allowlist: [`contracts/doppel-allowlist`](../contracts/doppel-allowlist/src/lib.rs) deployed as [`CAKHK5I3...E7D3`](https://stellar.expert/explorer/testnet/contract/CAKHK5I3RBCZKSWZ2GVBGH2Y6KRGO2XDR5623XYIMWAR4BK2D3LDE7D3) (wasm `c6fe550e...4924`, upload [`ce918a9f`](https://stellar.expert/explorer/testnet/tx/ce918a9f5627cc8d6600301f4c14a752493037d10caa1b0940f5967d0b757a15), deploy [`63656603`](https://stellar.expert/explorer/testnet/tx/636566031200de67fadfa7b33051ef6d8de1d70ed304a7a7dcf2218a51ceec28)), on a fresh wallet [`CD5ZUBTS...DKG4`](https://stellar.expert/explorer/testnet/contract/CD5ZUBTSLXPWBB4BH6ANHHQID6H5YZX7ZEA2VVRVTGGT4227XSRUDKG4) whose agent rule holds [allowlist, threshold(1), Doppel, spending limit]. Run 2026-12-25 02:18 UTC, 68 s, 0.242 XLM in fees. `bun run verify` checks these 7 transactions after the 42 above, plus the live rule and approved list.
+
+| # | What | Result | Transaction |
+|---|---|---|---|
+| d | Owner adds the agent rule with allowlist [merchant]; agent pays the merchant 1 XLM | SUCCESS x2 | [`8325fe25`](https://stellar.expert/explorer/testnet/tx/8325fe25759e0f9992ff2dcb05bb63ea3facd0c1543b7134e896ce672414f162), [`da109ec9`](https://stellar.expert/explorer/testnet/tx/da109ec92be92dc1e8c74ad3f583e387d4cbada09945800dffe3a4ccbd286875) |
+| e | Agent pays a fresh, unlisted, non-lookalike account within budget | FAILED `#3930` RecipientNotApproved (allowlist) | [`498ff251`](https://stellar.expert/explorer/testnet/tx/498ff2518334165b2a2aa19f1aadbaeb8900b6e08c4c7ac6059cc5c90d4ee472) |
+| f | Owner's rule 0 calls `add_recipient` for a newcomer; agent pays it 1 XLM (the agent's own `add_recipient` was refused at simulation with OZ `#3002`) | SUCCESS x2 | [`dfa71b76`](https://stellar.expert/explorer/testnet/tx/dfa71b767daded6dfb6bc510fb8fdcc7f785e29ff3312d2e48c088c951755de1), [`e2fb4c6d`](https://stellar.expert/explorer/testnet/tx/e2fb4c6d4f304cd5aae28aeeacb640b6f51d5276eddc554489444a68e0f6c4b8) |
+
+Payment e failed simulation first (1 XLM, recorded) and was then submitted once at 0.05 XLM, below Doppel's learning floor, so its hand-built footprint needs no history writes.
+
+## x402 paid check proof (separate file, checked by `bun run verify`)
+
+[`x402-paid-api.json`](x402-paid-api.json) records one paid call to the backend's `POST /v1/paid/check` on testnet, 2026-12-25. Settlement tx [`00f19a1e`](https://stellar.expert/explorer/testnet/tx/00f19a1e940a5bb2bc7565f06422482b2d2eb0c17224b97435fda86d07543bbc) (ledger 6,431,398, successful): one SAC transfer of 0.01 XLM from a friendbot-funded payer to Doppel's revenue account `GCD3IGMZ...GCCE`, wrapped in a fee bump paid by an x402.org facilitator signer, so the payer paid no fee. Before signing, the payer's `doppelX402` hook checked Doppel's own `payTo` (GO, with that address as the only allowed merchant and a cap equal to the price). The paid answer for the README pair was BLOCK. `bun run verify` checks this transaction after the 49 above (`x402Paid.verify.done`): outcome, ledger, payer, payee, asset, amount, and that the payer was not the fee source. Recorded by `bun run --filter @doppel/demo x402-paid`, which spends friendbot funds and overwrites the file.
+
+## Policy upgrade proposal (separate file, not yet in `bun run verify`)
+
+[`policy-upgrade.json`](policy-upgrade.json) records the canonical policy's upgrade from 0.2.0 to 0.2.1 through its own 17,280-ledger timelock, stage `proposed`. Only `binver` changes; the new wasm `89072c7f...755ad0` records `bldimg`, `bldopt` and `source_repo`.
+
+| Step | Transaction | Ledger |
+|---|---|---|
+| Upload wasm | [`c79f8a6d`](https://stellar.expert/explorer/testnet/tx/c79f8a6d1a8e57103b4cf5b28b288d6143c2bfcdc7b697bf6492319d28873812) | 6,431,813 |
+| `propose_upgrade` (event `upgrade_proposed`, eta 6,449,096) | [`7304d2e7`](https://stellar.expert/explorer/testnet/tx/7304d2e786bf9e1d59f391aba0239f0a5d3f383826aaa149d831bfbf416e0d16) | 6,431,816 |
+| Stellar Registry `unverified/doppel-policy@0.2.1` | [`c6403810`](https://stellar.expert/explorer/testnet/tx/c64038105c6b9025fb2f362a9daa7fe5aa8a99d40f71307d71efce18a8c9b5ab) | 6,431,822 |
+
+`execute_upgrade` is accepted from ledger 6,449,096 to 6,466,376 (about 2026-12-26 07:12 to 2026-12-27 07:12 UTC); before that it fails with Timelocked, after it with ProposalExpired. `txs.execute` is `null` until it runs.
+
 ## How a refused payment lands on chain
 
 Simulation of a payment the policy refuses fails, so a normal client never submits it, and OZ Channels refuses transactions whose auth fails. The demo pays its own fees and builds the failing transaction's footprint by hand: the record-mode footprint of the failing transfer, plus the `__check_auth` footprint from an enforce-mode simulation of a sibling payment the wallet can make, plus the keys the policy reads for the rejected destination ([`footprint.ts#L40`](../scripts/demo/src/footprint.ts#L40), [`wallet.ts#L213`](../scripts/demo/src/wallet.ts#L213)). The transaction lands, fails, and its diagnostic events carry `Error(Contract, #39xx)` from the policy, which the verifier decodes ([`diagnostics.ts#L46`](../scripts/demo/src/diagnostics.ts#L46)).

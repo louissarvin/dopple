@@ -54,7 +54,7 @@ export function footprintMisses(events: readonly DiagInput[] | undefined): strin
     const ev = decode(d).event;
     if (ev.body.type !== 'v0') continue;
     const msg = firstString(ev.body.v0.data);
-    if (msg?.includes('outside of footprint')) out.push(msg);
+    if (msg && /outside of (the )?footprint/.test(msg)) out.push(msg);
   }
   return out;
 }

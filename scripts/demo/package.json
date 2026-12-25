@@ -10,7 +10,12 @@
   },
   "scripts": {
     "demo": "bun src/demo.ts",
-    "verify": "bun src/verify.ts",
+    "verify": "bun src/verify.ts && bun src/agent-wallet/verify.ts && bun src/x402-paid/verify.ts",
+    "agent-wallet": "bun src/agent-wallet/run.ts",
+    "agent-allowlist": "bun src/agent-wallet/allowlist.ts",
+    "x402-paid": "bun src/x402-paid/run.ts",
+    "verify:agent-wallet": "bun src/agent-wallet/verify.ts",
+    "verify:x402-paid": "bun src/x402-paid/verify.ts",
     "test": "bun test",
     "typecheck": "tsc --noEmit",
     "demo:local": "bun src/local.ts",
