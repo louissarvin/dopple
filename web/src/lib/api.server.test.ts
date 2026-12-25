@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { callApi } from './api.server'
+import { callApi, type FetchFn } from './api.server'
 
 const schema = z.object({ n: z.number() })
 const reply = (status: number, body: unknown) => async () =>
   new Response(JSON.stringify(body), { status })
-const call = (fetchImpl: typeof fetch) =>
+const call = (fetchImpl: FetchFn) =>
   callApi({
     baseUrl: 'http://api.test',
     path: '/v1/x',

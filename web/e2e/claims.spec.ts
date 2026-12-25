@@ -49,7 +49,9 @@ test.describe('/protect Stellar Registry cards match deployments/testnet.json', 
   test.use({ permissions: ['clipboard-read', 'clipboard-write'] })
 
   test('names, rgstry links, ids and copy commands', async ({ page }) => {
-    const entries = Object.entries(testnet.stellarRegistry.contracts)
+    // The web app links the policy and registry; the agent-wallet allowlist is named too but not shown here.
+    const shown = ['unverified/doppel-policy', 'unverified/doppel-registry']
+    const entries = Object.entries(testnet.stellarRegistry.contracts).filter(([name]) => shown.includes(name))
     expect(entries.length).toBe(2)
     await page.goto('/protect')
     await ready(page)

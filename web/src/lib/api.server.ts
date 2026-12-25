@@ -53,6 +53,9 @@ function issuesOf(details: unknown): ApiError['issues'] {
   return out.length ? out : undefined
 }
 
+/** The call shape callApi needs; narrower than `typeof fetch`, which some runtimes extend (Bun adds `preconnect`). */
+export type FetchFn = (input: URL, init?: RequestInit) => Promise<Response>
+
 export interface CallOptions<TSchema extends z.ZodType> {
   baseUrl: string
   path: string
@@ -60,7 +63,7 @@ export interface CallOptions<TSchema extends z.ZodType> {
   query?: Record<string, string | number | undefined>
   body?: unknown
   timeoutMs?: number
-  fetch?: typeof fetch
+  fetch?: FetchFn
 }
 
 /** Calls the Doppel backend and maps every failure to a typed result. Never throws, never echoes upstream text. */
