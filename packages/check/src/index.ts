@@ -22,4 +22,5 @@ export {
   type ReasonCode,
   type Verdict,
 } from './check.ts';
+export { KNOWN_ASSETS, parseAsset, counterfeitAsset, type KnownAsset, type ParsedAsset, type Counterfeit } from './asset.ts';
 export { TESTNET_REGISTRY } from './deployments.ts';

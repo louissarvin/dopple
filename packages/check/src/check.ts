@@ -1,3 +1,4 @@
+import { counterfeitAsset, parseAsset } from './asset.ts';
 import { bestMatch, type RankedMatch } from './match.ts';
 import { normalizeMemo, type MemoInput } from './memo.ts';
 import { parseAddress } from './strkey.ts';
@@ -16,7 +17,9 @@ export type ReasonCode =
   | 'MUXED_LOOKALIKE'
   | 'DUSTED_SENDER'
   | 'DESTINATION_MISSING'
-  | 'MEMO_COPY';
+  | 'MEMO_COPY'
+  | 'INVALID_ASSET'
+  | 'COUNTERFEIT_ASSET';
 
 export interface Reason {
   code: ReasonCode;
@@ -28,6 +31,8 @@ export interface CheckInput {
   sender: string;
   destination: string;
   memo?: MemoInput;
+  /** SEP-11 asset the payment delivers (`native` or `CODE:ISSUER`). Omitted: no asset check. */
+  asset?: string;
 }
 
 export interface CheckSignals {
@@ -45,6 +50,8 @@ export interface CheckSignals {
   directoryTags?: readonly string[];
   /** Memos carried by dust from the destination to the sender that copied one of the sender's real memos. */
   copiedMemos?: readonly MemoInput[];
+  /** The asset's issuer is a listed poisoner or tagged hostile in the directory. */
+  assetIssuerFlagged?: boolean;
 }
 
 export interface CheckResult {
@@ -168,6 +175,26 @@ export function checkRecipient(input: CheckInput, signals: CheckSignals): CheckR
           ? 'Destination sent the sender dust carrying this exact memo'
           : "Destination sent the sender dust that copied one of the sender's memos",
     });
+  }
+
+  if (input.asset !== undefined) {
+    const asset = parseAsset(input.asset);
+    const fake = asset ? counterfeitAsset(asset) : null;
+    if (!asset) {
+      reasons.push({ code: 'INVALID_ASSET', severity: 'BLOCK', message: 'Asset is not native or a valid CODE:ISSUER' });
+    } else if (fake) {
+      const look = fake.issuerLookalike;
+      const why = look
+        ? `, and its issuer imitates the real issuer (first ${look.pre}, last ${look.suf} chars match)`
+        : signals.assetIssuerFlagged
+          ? ', and its issuer is flagged'
+          : '';
+      reasons.push({
+        code: 'COUNTERFEIT_ASSET',
+        severity: look || signals.assetIssuerFlagged ? 'BLOCK' : 'WARN',
+        message: `Asset ${fake.imitates.code} is not issued by ${short(fake.imitates.issuer)}, the issuer its stellar.toml names${why}`,
+      });
+    }
   }
 
   return finish(reasons, match);
