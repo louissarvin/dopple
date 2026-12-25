@@ -15,6 +15,7 @@ const sim = JSON.parse(readFileSync(new URL('../../swk/test/registry-sim.json', 
 };
 export const LISTED = sim.listed.address;
 export const channelRecipients = new Map<string, string>();
+export const channelTokens = new Map<string, string>();
 export const rpcCalls: string[] = [];
 export const rpc = Bun.serve({
   port: 0,
@@ -33,8 +34,8 @@ export const rpc = Bun.serve({
       const who = arg ? Address.fromScVal(arg).toString() : '';
       return Response.json(who === LISTED ? sim.listed.response : sim.unlisted.response);
     }
-    const to = channelRecipients.get(contract);
-    if (fn === 'to' && to) {
+    const to = fn === 'to' ? channelRecipients.get(contract) : fn === 'token' ? channelTokens.get(contract) : undefined;
+    if (to) {
       const retval = nativeToScVal(Address.fromString(to), { type: 'address' }).toXDR('base64');
       return Response.json({ jsonrpc: '2.0', id: body.id, result: { ...sim.unlisted.response.result, results: [{ auth: [], xdr: retval }] } });
     }

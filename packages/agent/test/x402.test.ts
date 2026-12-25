@@ -11,7 +11,7 @@ import { ExactStellarScheme as FacilitatorScheme } from '@x402/stellar/exact/fac
 import { ExactStellarScheme as ServerScheme } from '@x402/stellar/exact/server';
 import Fastify from 'fastify';
 import { doppelX402, type X402Decision } from '../src/x402.ts';
-import { D3_FAKE, D3_REAL, LISTED, LOSS8_FAKE, history, registry } from './fixtures.ts';
+import { D3_FAKE, D3_REAL, LISTED, LOSS8_FAKE, history, registry, rpcCalls } from './fixtures.ts';
 
 const XLM_SAC_TESTNET = 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC';
 
@@ -131,6 +131,57 @@ describe('doppelX402 (offline: real x402 client and local seller, recorded regis
     });
     expect(r).toBeUndefined();
     expect(() => doppelX402({ payer: 'nope' })).toThrow(TypeError);
+  });
+});
+
+describe('doppelX402 merchant allowlist and per-payment cap (offline)', () => {
+  const OTHER_ASSET = 'CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA';
+
+  test('a payTo off the merchant list aborts with 0 signer calls and no registry lookup', async () => {
+    const url = await seller(D3_REAL);
+    const { signer, counter } = countingSigner();
+    rpcCalls.length = 0;
+    const { fetch: pay, decisions } = payingFetch(signer, { merchants: [Keypair.random().publicKey()] });
+    expect(await failure(pay(url))).toContain('Payment creation aborted: doppel DOPPEL_MERCHANT_NOT_APPROVED');
+    expect(counter.calls).toBe(0);
+    expect(rpcCalls).not.toContain('is_listed');
+    expect(decisions[0]!.error).toMatchObject({ code: 'DOPPEL_MERCHANT_NOT_APPROVED', recipient: D3_REAL });
+  });
+
+  test('an approved merchant that is registry-listed is still blocked', async () => {
+    const url = await seller(LISTED);
+    const { signer, counter } = countingSigner();
+    expect(await failure(payingFetch(signer, { merchants: [LISTED] }).fetch(url))).toContain('doppel DOPPEL_BLOCKED');
+    expect(counter.calls).toBe(0);
+  });
+
+  test('an amount over the cap, or a payment in another asset, aborts; failOpen does not lift limits', async () => {
+    const url = await seller(D3_REAL);
+    for (const cap of [
+      { asset: XLM_SAC_TESTNET, max: 999_999n },
+      { asset: OTHER_ASSET, max: 10_000_000n },
+    ]) {
+      const { signer, counter } = countingSigner();
+      const msg = await failure(payingFetch(signer, { cap, merchants: [D3_REAL], failOpen: true }).fetch(url));
+      expect(msg).toContain('doppel DOPPEL_OVER_CAP');
+      expect(counter.calls).toBe(0);
+    }
+  });
+
+  test('an approved merchant within the cap passes the hook (GO)', async () => {
+    const url = await seller(D3_REAL);
+    const { signer } = countingSigner();
+    const { fetch: pay, decisions } = payingFetch(signer, { merchants: [D3_REAL], cap: { asset: XLM_SAC_TESTNET, max: 1_000_000n } });
+    expect((await failure(pay(url))) ?? '').not.toContain('doppel');
+    expect(decisions[0]!.error).toBeNull();
+    expect(decisions[0]!.assessment?.verdict).toBe('GO');
+  });
+
+  test('bad limits are rejected when the hook is built', () => {
+    const payer = Keypair.random().publicKey();
+    expect(() => doppelX402({ payer, merchants: ['nope'] })).toThrow(TypeError);
+    expect(() => doppelX402({ payer, cap: { asset: payer, max: 1n } })).toThrow(TypeError);
+    expect(() => doppelX402({ payer, cap: { asset: XLM_SAC_TESTNET, max: 0n } })).toThrow(TypeError);
   });
 });
 

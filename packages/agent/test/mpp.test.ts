@@ -7,7 +7,7 @@ import { stellar as chargeClient } from '@stellar/mpp/charge/client';
 import { stellar as channelServer } from '@stellar/mpp/channel/server';
 import { stellar as channelClient } from '@stellar/mpp/channel/client';
 import { XLM_SAC_TESTNET } from '@stellar/mpp';
-import { DoppelBlockedError, DoppelCheckError, DoppelWarningDeclinedError, doppelMpp, mppRecipientCheck } from '../src/index.ts';
+import { DoppelBlockedError, DoppelCheckError, DoppelLimitError, DoppelWarningDeclinedError, doppelMpp, mppRecipientCheck } from '../src/index.ts';
 
 import {
   D3_FAKE,
@@ -16,6 +16,7 @@ import {
   LOSS8_FAKE,
   RPC,
   channelRecipients,
+  channelTokens,
   history,
   registry,
   rpcCalls,
@@ -190,6 +191,98 @@ describe('doppelMpp channel (offline: real mppx server, channel `to()` from an R
       .catch(() => null);
     // The inner client got the challenge; its own RPC client then refuses our http stand-in.
     expect(events[0]).toBe('challenge');
+  });
+});
+
+describe('doppelMpp merchant allowlist and per-payment cap (offline)', () => {
+  const USDC_TESTNET = 'CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA';
+  // chargeApp asks for 0.01 XLM, which @stellar/mpp sends as 100000 stroops.
+  const fetchErr = (app: { port?: number }, kp: CountingKeypair, extra: Partial<Parameters<typeof doppelMpp>[1]>) =>
+    client(kp, extra).mppx.fetch(`http://localhost:${app.port}/`).catch((e: unknown) => e);
+
+  test('a charge to a recipient off the merchant list is refused before signing, even with failOpen', async () => {
+    const app = chargeApp(D3_REAL);
+    servers.push(app);
+    const kp = payer();
+    const err = await fetchErr(app, kp, { merchants: [Keypair.random().publicKey()], failOpen: true });
+    expect(err).toBeInstanceOf(DoppelLimitError);
+    expect(err).toMatchObject({ code: 'DOPPEL_MERCHANT_NOT_APPROVED', recipient: D3_REAL });
+    expect(kp.signs).toBe(0);
+    expect(rpcCalls).not.toContain('is_listed');
+  });
+
+  test('an approved but listed merchant is still blocked', async () => {
+    const app = chargeApp(LISTED);
+    servers.push(app);
+    const kp = payer();
+    expect(await fetchErr(app, kp, { merchants: [LISTED] })).toMatchObject({ code: 'DOPPEL_BLOCKED', variant: 'KNOWN_POISONER' });
+    expect(kp.signs).toBe(0);
+  });
+
+  test('a charge over the cap or in another asset is refused; within the cap it reaches the inner client', async () => {
+    const app = chargeApp(D3_REAL);
+    servers.push(app);
+    for (const cap of [
+      { asset: XLM_SAC_TESTNET, max: 99_999n },
+      { asset: USDC_TESTNET, max: 10_000_000n },
+    ]) {
+      const kp = payer();
+      expect(await fetchErr(app, kp, { merchants: [D3_REAL], cap })).toMatchObject({ code: 'DOPPEL_OVER_CAP' });
+      expect(kp.signs).toBe(0);
+    }
+    const kp = payer();
+    const events: string[] = [];
+    const inner = doppelMpp(chargeClient.charge({ keypair: kp, rpcUrl: RPC, onProgress: (e) => events.push(e.type) }), {
+      payer: kp.publicKey(),
+      history,
+      registry,
+      merchants: [D3_REAL],
+      cap: { asset: XLM_SAC_TESTNET, max: 100_000n },
+    });
+    await Mppx.create({ methods: [inner], polyfill: false })
+      .fetch(`http://localhost:${app.port}/`)
+      .catch(() => null);
+    expect(events[0]).toBe('challenge');
+  });
+
+  test('a channel cap reads the channel token(); a channel in another asset is refused before the commitment', async () => {
+    const id = StrKey.encodeContract(Buffer.from(crypto.getRandomValues(new Uint8Array(32))));
+    channelRecipients.set(id, D3_REAL);
+    channelTokens.set(id, USDC_TESTNET);
+    const commitment = Keypair.random();
+    const mppx = MppxServer.create({
+      secretKey: crypto.randomUUID(),
+      methods: [channelServer.channel({ channel: id, commitmentKey: commitment.publicKey(), network: 'stellar:testnet', store: Store.memory() })],
+    });
+    const app = Bun.serve({
+      port: 0,
+      async fetch(req) {
+        const result = await mppx.channel({ amount: '0.01', description: 'Metered API' })(req);
+        if (result.status === 402) return result.challenge;
+        return result.withReceipt(Response.json({ ok: true }));
+      },
+    });
+    servers.push(app);
+    const events: string[] = [];
+    const method = doppelMpp(channelClient.channel({ commitmentKey: commitment, rpcUrl: RPC, allowedChannels: [id], store: Store.memory(), onProgress: (e) => events.push(e.type) }), {
+      payer: Keypair.random().publicKey(),
+      history,
+      registry,
+      rpcUrl: RPC,
+      cap: { asset: XLM_SAC_TESTNET, max: 10_000_000n },
+    });
+    const err = await Mppx.create({ methods: [method], polyfill: false })
+      .fetch(`http://localhost:${app.port}/`)
+      .catch((e: unknown) => e);
+    expect(err).toMatchObject({ code: 'DOPPEL_OVER_CAP', recipient: D3_REAL });
+    expect(rpcCalls).toContain('token');
+    expect(rpcCalls).not.toContain('prepare_commitment');
+    expect(events).toEqual([]);
+  });
+
+  test('bad limits are rejected when the wrapper is built', () => {
+    const kp = payer();
+    expect(() => doppelMpp(chargeClient.charge({ keypair: kp }), { payer: kp.publicKey(), merchants: ['nope'] })).toThrow(TypeError);
   });
 });
 
