@@ -28,7 +28,7 @@ Poisoners grind an address that shares the first or last characters of someone y
 > - **Check it with nothing installed:**
 >   - A payment the policy refused on chain: [`0754eea3`](https://stellar.expert/explorer/testnet/tx/0754eea3bc83cb8f4d286bebe0dc061d89ab89bde89fd2585c51f7d0bc0c01ef) failed with `#3903` KnownPoisoner, so no money moved.
 >   - The deployed contracts match this source byte for byte (third-party rebuild): `curl -s https://sv.blocksmith.co/api/verification/v1/wasms/ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a.json | jq -r '.source_code_verifications[0].status'` prints `verified` (policy; registry and allowlist under [Live deployment](#live-deployment)).
->   - [CI](https://github.com/louissarvin/dopple/actions/workflows/ci.yml) runs the tests, rebuilds the deployed wasm and re-checks every on-chain proof against testnet, daily.
+>   - [CI](https://github.com/louissarvin/dopple/actions/workflows/ci.yml) runs the tests and rebuilds the deployed wasm on every push, and re-checks every on-chain proof against testnet daily.
 > - **Check every proof yourself:** `bun install && bun run verify` replays all 50 proof transactions from testnet with no keys and prints `"mismatches":[]` for each set.
 > - **Read the live registry:** `stellar contract invoke --send=no --network testnet --source-account GCPMPPLQ7SMWCMAFIGTHBCNLM2RWXXBQDY6EVKFORKLKSVHJIJKRSLFH --id CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE -- is_paused` prints `false`.
 
