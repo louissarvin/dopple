@@ -1,0 +1,52 @@
+# CLI uploads from the repo root: never send secrets, private notes or build output (mirrors .gitignore).
+# private research and notes (not part of the public submission)
+/[0-9][0-9]*.md
+/raw/
+/second/
+/doppel/
+memory/
+.claude/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# build output
+node_modules/
+target/
+dist/
+.output/
+.vercel/
+.nitro/
+.tanstack/
+*.log
+.DS_Store
+backend/prisma/generated/
+# Bundled at deploy time from backend/serverless/server.ts
+backend/.serverless/
+
+# grinder secrets
+proofs/.keys/
+proofs/.local/
+
+# not part of the submission
+CLAUDE.md
+.vscode/
+web/public/brand/gen/
+web/public/brand/art/badge.webp
+web/public/brand/art/bg1.webp
+web/public/brand/art/bg2.webp
+web/public/brand/art/twins.webp
+evidence/census/*.mjs
+evidence/census/*.json
+!evidence/census/lookalikes.json
+evidence/victim/
+proofs/archive/
+docs/AUDIT_CONTRACTS.md
+docs/REVIEW_BACKEND.md
+web/.mcp.json
+backend/src/utils/timeUtils.ts
+.playwright-mcp/
+
+.vercel/

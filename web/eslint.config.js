@@ -6,6 +6,7 @@ export default [
   {
     ignores: [
       '.output/**',
+      '.vercel/**',
       '.nitro/**',
       '.tanstack/**',
       'eslint.config.js',

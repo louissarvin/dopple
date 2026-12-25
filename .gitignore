@@ -16,11 +16,14 @@ node_modules/
 target/
 dist/
 .output/
+.vercel/
 .nitro/
 .tanstack/
 *.log
 .DS_Store
 backend/prisma/generated/
+# Bundled at deploy time from backend/serverless/server.ts
+backend/.serverless/
 
 # grinder secrets
 proofs/.keys/

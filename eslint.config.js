@@ -2,7 +2,7 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['**/node_modules/**', 'backend/prisma/generated/**', 'web/**', 'contracts/**', 'evidence/**'] },
+  { ignores: ['**/node_modules/**', 'backend/prisma/generated/**', '**/.vercel/**', 'backend/.serverless/**', 'web/**', 'contracts/**', 'evidence/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

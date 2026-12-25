@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "bunVersion": "1.4.x",
+  "installCommand": "cd .. && bun install --frozen-lockfile",
+  "buildCommand": "bunx --bun prisma generate --config prisma/prisma.config.ts && bun build serverless/server.ts --target=bun --outfile=.serverless/server.js --external pg-native",
+  "outputDirectory": "public",
+  "functions": {
+    "api/server.js": { "maxDuration": 60 }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/server" }]
+}
