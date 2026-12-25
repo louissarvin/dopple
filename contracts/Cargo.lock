@@ -668,6 +668,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "doppel-allowlist"
+version = "0.1.0"
+dependencies = [
+ "doppel-policy",
+ "doppel-registry",
+ "doppel-test-wasm",
+ "ed25519-dalek",
+ "proptest",
+ "serde_json",
+ "soroban-sdk",
+]
+
+[[package]]
 name = "doppel-match"
 version = "0.1.0"
 dependencies = [

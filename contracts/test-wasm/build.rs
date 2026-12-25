@@ -1,4 +1,4 @@
-//! Runs `stellar contract build` for the policy and registry and copies the wasm into OUT_DIR.
+//! Runs `stellar contract build` for the policy, registry and allowlist and copies the wasm into OUT_DIR.
 
 use std::{
     env, fs,
@@ -7,9 +7,15 @@ use std::{
 };
 
 /// (package, extra build flags, target subdir, output file)
-const BUILDS: [(&str, &[&str], &str, &str); 3] = [
+const BUILDS: [(&str, &[&str], &str, &str); 4] = [
     ("doppel-policy", &[], "test-wasm", "doppel_policy.wasm"),
     ("doppel-registry", &[], "test-wasm", "doppel_registry.wasm"),
+    (
+        "doppel-allowlist",
+        &[],
+        "test-wasm",
+        "doppel_allowlist.wasm",
+    ),
     // Demo "v1": the policy without the muxed rule.
     (
         "doppel-policy",
@@ -28,6 +34,8 @@ fn main() {
         "doppel-policy/Cargo.toml",
         "doppel-registry/src",
         "doppel-registry/Cargo.toml",
+        "doppel-allowlist/src",
+        "doppel-allowlist/Cargo.toml",
         "doppel-match/src",
         "doppel-match/Cargo.toml",
         "Cargo.toml",

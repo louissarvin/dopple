@@ -15,7 +15,7 @@ mod check;
 mod oz;
 
 // SEP-49 binary version, readable from the wasm while a proposed upgrade waits.
-soroban_sdk::contractmeta!(key = "binver", val = "0.2.0");
+soroban_sdk::contractmeta!(key = "binver", val = "0.2.1");
 
 pub use oz::{ContextRule, ContextRuleType, Signer};
 

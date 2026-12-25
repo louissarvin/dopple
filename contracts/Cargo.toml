@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["doppel-match", "doppel-registry", "doppel-policy", "test-wasm"]
+members = ["doppel-match", "doppel-registry", "doppel-policy", "doppel-allowlist", "test-wasm"]
 # Off-chain CLI and cargo-fuzz crate, each with its own workspace and lockfile.
 exclude = ["tools/grind", "fuzz"]
 
