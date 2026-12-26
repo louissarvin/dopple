@@ -4,7 +4,7 @@ A runbook for an AI agent or a judge working from a fresh clone of Doppel. Every
 
 ## Hosted demo (nothing to install)
 
-[doppel-stellar.vercel.app](https://doppel-stellar.vercel.app) runs the web app, and [doppel-stellar-api.vercel.app](https://doppel-stellar-api.vercel.app/healthz) the same API as below (try the curl examples against it). Free tiers: Vercel Hobby, Neon Free, and the indexer as `.github/workflows/worker.yml` (`bun run worker:once` every 15 minutes, 12 hours of payment history). `healthz` reports `degraded` between batches; that is expected. It holds no signing key.
+[doppel-stellar.vercel.app](https://doppel-stellar.vercel.app) runs the web app, and [doppel-stellar-api.vercel.app](https://doppel-stellar-api.vercel.app/healthz) the same API as below (try the curl examples against it). Free tiers: Vercel Hobby, Neon Free, and the indexer as `.github/workflows/worker.yml` (`bun run worker:once`, scheduled every 15 minutes, 12 hours of payment history). GitHub starts scheduled runs every few hours in practice, so the radar trails mainnet by a few hours and `healthz` reports `degraded` with a lag of hundreds to thousands of ledgers; that is expected. It holds no signing key.
 
 ## Prerequisites
 
@@ -166,7 +166,7 @@ Exit 0 is GO, 10 WARN, 20 BLOCK. To call it as `stellar doppel check`, run `cd p
 
 | Command | Where | Expected (2026-12-25) | Needs |
 |---|---|---|---|
-| `bun run test` | repo root | `8/8 suites passed`: 500 pass, 45 skip, 0 fail (2026-12-25) | `bun install` |
+| `bun run test` | repo root | `8/8 suites passed`: 504 pass, 51 skip, 0 fail (2026-12-26) | `bun install` |
 | `cargo test` | `contracts/` | 144 passed, 0 failed | Stellar CLI 30.x on `PATH`, `wasm32v1-none` target |
 | `bun run test` | `web/` | 46 passed | `bun install` |
 | `bun run verify` | repo root | `verify.done` with `"txs":37,"mismatches":[]`, then `agentWallet.verify.done` with `"txs":5`, `agentAllowlist.verify.done` with `"txs":7` and `x402Paid.verify.done` with `"txs":1`, each `"mismatches":[]`, exit 0 | network access to testnet RPC; no keys |
@@ -176,7 +176,7 @@ Exit 0 is GO, 10 WARN, 20 BLOCK. To call it as `stellar doppel check`, run `cd p
 | `E2E_PASSKEY=1 bun run test:passkey` | `web/` | 1 of 1 (run by its author 2026-12-24, not part of the 64); opt-in, deploys a smart account and spends relay fair-use fees | backend relay with `CHANNELS_API_KEY`, system Chrome |
 | `bun run typecheck`, `bun run lint` | repo root | clean | |
 
-The 45 skips in `bun run test` are opt-in suites. Do not enable these unless you mean to:
+The 51 skips in `bun run test` are opt-in suites. Do not enable these unless you mean to:
 
 - `RUN_TESTNET_TESTS=1` writes a real report to the testnet registry with the attestor key.
 - `DOPPEL_LIVE=1` (cli, agent, swk) spends friendbot testnet XLM.

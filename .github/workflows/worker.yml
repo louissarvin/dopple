@@ -1,6 +1,6 @@
 name: Hosted worker
 
-# The hosted demo's indexer as a batch: every ~15 minutes, catch up from the saved cursor to the
+# The hosted demo's indexer as a batch, scheduled every 15 minutes (GitHub may start it hours apart): catch up from the saved cursor to the
 # mainnet tip, enrich, replay the registry count and prune, then exit. It reads public chain data
 # and never signs anything (no ATTESTOR_SECRET here). Without the DATABASE_URL secret (forks) it skips.
 on:

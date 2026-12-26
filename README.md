@@ -12,7 +12,7 @@ Poisoners grind an address that shares the first or last characters of someone y
 ![soroban](https://img.shields.io/badge/soroban--sdk-30.0.0-111111)
 ![OZ](https://img.shields.io/badge/OZ%20smart%20accounts-v0.8.0-111111)
 ![cli](https://img.shields.io/badge/Stellar%20CLI-30.1.0-111111)
-![tests](https://img.shields.io/badge/tests-690%20passing-111111)
+![tests](https://img.shields.io/badge/tests-694%20passing-111111)
 [![CI](https://github.com/louissarvin/dopple/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/louissarvin/dopple/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-111111)](LICENSE)
 
@@ -23,9 +23,9 @@ Poisoners grind an address that shares the first or last characters of someone y
 > **In 60 seconds**
 >
 > - **What:** a firewall against address poisoning on Stellar. A mainnet indexer finds poisoners, a testnet registry lists them, and an OpenZeppelin smart-account policy makes the wallet refuse a lookalike or a listed address.
-> - **Live demo:** [doppel-stellar.vercel.app](https://doppel-stellar.vercel.app) (API: [doppel-stellar-api.vercel.app](https://doppel-stellar-api.vercel.app/healthz)). It runs on free tiers: the web app and API on Vercel Hobby, Postgres on Neon Free, and the mainnet indexer as a [GitHub Actions job](.github/workflows/worker.yml) scheduled every 15 minutes. So the radar trails mainnet by up to about half an hour, and the hosted check compares against the last 12 hours of payments plus the on-chain registry (the local stack keeps 30 days). The hosted stack holds no signing key and writes nothing on chain.
+> - **Live demo:** [doppel-stellar.vercel.app](https://doppel-stellar.vercel.app) (API: [doppel-stellar-api.vercel.app](https://doppel-stellar-api.vercel.app/healthz)). It runs on free tiers: the web app and API on Vercel Hobby, Postgres on Neon Free, and the mainnet indexer as a [GitHub Actions job](.github/workflows/worker.yml) scheduled every 15 minutes. GitHub's free scheduler starts it every few hours rather than every 15 minutes (runs on 2026-12-25/26 were 4 to 6 hours apart), and each run indexes from the saved cursor for up to 8 minutes, so the radar trails mainnet by a few hours. The hosted check compares against the last 12 hours of payments plus the on-chain registry (the local stack keeps 30 days). The hosted stack holds no signing key and writes nothing on chain.
 > - **Run:** `cp .env.example .env` (set `POSTGRES_PASSWORD`), `docker compose up -d --build`, then `bun install && cd web && bun run dev`.
-> - **Click:** on http://localhost:3200, open **Check an address** and press **Try a real poisoning case** (BLOCK); open **Watch the live radar** for "On chain now"; open `/protect` to try the wallet guard and a passkey smart account (the passkey part needs an OZ Channels key, see [AGENTS.md](AGENTS.md#optional-the-passkey-smart-account-test)).
+> - **Click:** on http://localhost:3200, open **Check an address** and press **Try a real poisoning case**, then **Run check** (BLOCK); open **Watch the live radar** for "On chain now"; open `/protect` to try the wallet guard and a passkey smart account (the passkey part needs an OZ Channels key, see [AGENTS.md](AGENTS.md#optional-the-passkey-smart-account-test)).
 > - **Check it with nothing installed:**
 >   - A payment the policy refused on chain: [`0754eea3`](https://stellar.expert/explorer/testnet/tx/0754eea3bc83cb8f4d286bebe0dc061d89ab89bde89fd2585c51f7d0bc0c01ef) failed with `#3903` KnownPoisoner, so no money moved.
 >   - The deployed contracts match this source byte for byte (third-party rebuild): `curl -s https://sv.blocksmith.co/api/verification/v1/wasms/89072c7f3535d48dcf94300d8fd2838a11a5554b55daee589c9ccc2cc6755ad0.json | jq -r '.source_code_verifications[0].status'` prints `verified` (policy; registry and allowlist under [Live deployment](#live-deployment)).
@@ -327,7 +327,7 @@ sequenceDiagram
 | Shared OZ contracts used | simple threshold [`CAZ2WFUD...VS4S`](https://stellar.expert/explorer/testnet/contract/CAZ2WFUDXGX265LOEARFEOYYUL6F4BYWXZLGUAWZNJY3MRFPNLSZVS4S), Ed25519 verifier [`CAAVTMCB...HKN4`](https://stellar.expert/explorer/testnet/contract/CAAVTMCBXEIBPR64EAASKFXERVPYFZA2JYP5A3BG6PESWEFUJX5IHKN4), account wasm `c514d35e...b9e1` |
 | Superseded deployments (3 pairs, with reasons) | [`deployments/testnet.json`](deployments/testnet.json) `.superseded` |
 | Mainnet contracts | None |
-| Hosted web app or API | None; runs locally |
+| Hosted web app or API | [doppel-stellar.vercel.app](https://doppel-stellar.vercel.app) and [doppel-stellar-api.vercel.app](https://doppel-stellar-api.vercel.app/healthz), free tiers, no signing key; the full stack also runs locally with one command |
 
 ## Live evidence
 
@@ -362,7 +362,7 @@ All 10 proofs, 37 transactions: [proofs/README.md](proofs/README.md). The agent 
 | Stellar SDK | `@stellar/stellar-sdk` | 17.5.0 |
 | Wallets | `@creit.tech/stellar-wallets-kit` | 2.8.0 |
 | Agent payments | `@x402/fetch`, `@x402/core`, `@x402/stellar`; `@stellar/mpp`, mppx | 2.35.0; 0.7.1, 0.6.31 |
-| Web | TanStack Start, Router, Query; React; Vite; Tailwind CSS; Motion; Nitro | 1.149.0, 1.147.3, 5.90.16; 19.2.3; 7.3.1; 4.1.18; 12.25.0; 3.0.1 nightly 2026-01-09 |
+| Web | TanStack Start, Router, Query; React; Vite; Tailwind CSS; Motion; Nitro | 1.170.3, 1.172.1, 5.108.9; 19.2.3; 8.4.6; 4.1.18; 12.25.0; 3.0.26122300 |
 | Tests | bun test, vitest, Playwright, cargo test | 1.4.4, 3.2.4, 1.66.1, rustc 1.100.1 |
 | Language | TypeScript | 6.0.3 |
 
@@ -436,7 +436,7 @@ Our own reproducible-build scripts and the release workflow are in [docs/RELEASE
 
 | Path | What |
 |---|---|
-| [`contracts/`](contracts/README.md) | `doppel-policy`, `doppel-registry`, `doppel-match`, fuzz targets, lookalike grinder |
+| [`contracts/`](contracts/README.md) | `doppel-policy`, `doppel-registry`, `doppel-allowlist`, `doppel-match`, fuzz targets, lookalike grinder |
 | [`backend/`](backend/README.md) | Indexer, detector, vetting, attestor, keepalive, `/v1` API, relay |
 | [`web/`](web/README.md) | TanStack Start app: `/`, `/check`, `/radar`, `/protect` |
 | [`packages/check/`](packages/check/README.md) | Matching rule and verdict table, shared vectors |
@@ -494,7 +494,7 @@ The relay only accepts browser origins listed in `CORS_ORIGINS`, so the passkey 
 ### Checks
 
 ```sh
-bun run test                # 8/8 suites passed: 500 pass, 45 skip, 0 fail
+bun run test                # 8/8 suites passed: 504 pass, 51 skip, 0 fail
 cd contracts && cargo test  # 144 passed
 cd web && bun run test      # 46 passed
 bun run typecheck && bun run lint
@@ -521,7 +521,7 @@ cd web && E2E_PASSKEY=1 bun run test:passkey   # passkey smart account through /
 | `POST /wallet/relay` returns 503 `RELAY_DISABLED` | No `CHANNELS_API_KEY` | Get a testnet key from OZ Channels; everything else works without it |
 | `stellar contract invoke` prints a `dotenv_parent_resolution` warning or picks up odd settings | The CLI loads `.env` files from parent directories | Run it outside the repo |
 | A listing in this README reads `false` | Listings last 30 days | Take a current one from `/v1/poisoners` |
-| One suite fails under heavy load | Some subprocess tests have a 5 s budget | `bun run test` still runs all 7 and names the failing one; rerun it with `bun run --filter <package> test` |
+| One suite fails under heavy load | Some subprocess tests have a 5 s budget | `bun run test` still runs all 8 and names the failing one; rerun it with `bun run --filter <package> test` |
 
 ## Architecture
 
@@ -560,7 +560,7 @@ Detection runs on mainnet data; enforcement runs on testnet contracts. The worke
 
 ## Claims and how to check them
 
-| # | Claim | Check command | Result (2026-12-24) |
+| # | Claim | Check command | Result (2026-12-24 unless dated) |
 |---|---|---|---|
 | 1 | Every on-chain proof holds | `bun run verify` | `"txs":37`, then `"txs":5`, `"txs":7` and `"txs":1`, each `"mismatches":[]`, exit 0 |
 | 2 | The deployed wasm is this source | `stellar contract fetch --id <id> --network testnet -o x.wasm && shasum -a 256 x.wasm`, and `stellar contract build` | `89072c7f...` (policy 0.2.1, rebuilt with its recorded build meta by `scripts/ci/check-deployed.sh` and by the Soroban Verifier), `efd895ee...` (registry, identical to a clean rebuild) |
@@ -573,7 +573,7 @@ Detection runs on mainnet data; enforcement runs on testnet contracts. The worke
 | 8 | The API blocks it and passes the real address | `POST /v1/check` (Try it, part B) | `BLOCK` / `GO` |
 | 9 | A guarded transfer fits mainnet limits | `cd contracts && cargo test -p doppel-policy --test policy mainnet_limits -- --nocapture` | worst case 4,602,476 CPU instructions, 3,924,892 bytes |
 | 10 | A passkey wallet's refusal is enforced on chain | Horizon testnet `/transactions/d3851c25...` and RPC `getTransaction` | `successful: false`, ledger 6,416,295; diagnostic events decode to `#3903` KnownPoisoner from `CCK74XVR...A5YF` |
-| 11 | Tests pass | `bun run test`; `cargo test`; `cd web && bun run test` | 500 + 144 + 46 = 690 passing (2026-12-25) |
+| 11 | Tests pass | `bun run test`; `cargo test`; `cd web && bun run test` | 504 + 144 + 46 = 694 passing (2026-12-26) |
 | 12 | A counterfeit USDC from the live mainnet spam is refused | `POST /v1/check` with `"asset":"USDC:GDGEWBPMPQTRAKMD4V4SOK3XZNIUGC5BYKFDKF73QSDAPPEMF72NCIP5"` ([Counterfeit assets](#counterfeit-assets)) | `BLOCK` with `COUNTERFEIT_ASSET`, `imitates` Circle's USDC, `issuerFlagged: true` (2026-12-25) |
 | 13 | A paid check settles on testnet | Horizon testnet `/transactions/00f19a1e...` | `successful: true`, ledger 6,431,398 |
 
@@ -598,7 +598,7 @@ Detection runs on mainnet data; enforcement runs on testnet contracts. The worke
 | Contracts | Real, on **testnet only**. No mainnet deployment. |
 | Registry contents | Real mainnet poisoners, listed on the testnet registry by our attestor. |
 | Proofs | Real FAILED and SUCCESS transactions on testnet. The demo uses a 10-ledger delay (labeled) and a birthday pair for 4+4 (labeled: about 2^16 keys, not the 2^32 cost of matching a fixed target). The suffix-only lookalike is ground against a fixed address. |
-| Hosting | Real, on free tiers: [doppel-stellar.vercel.app](https://doppel-stellar.vercel.app) (Vercel Hobby web and API, Neon Free Postgres, indexer as a GitHub Actions batch every 15 minutes, 12 hours of payment history). GitHub can start scheduled runs late, so the radar can trail mainnet. No signing key is deployed. There is no demo video yet. The repository is public at [github.com/louissarvin/dopple](https://github.com/louissarvin/dopple). |
+| Hosting | Real, on free tiers: [doppel-stellar.vercel.app](https://doppel-stellar.vercel.app) (Vercel Hobby web and API, Neon Free Postgres, indexer as a GitHub Actions batch scheduled every 15 minutes, 12 hours of payment history). GitHub starts it every few hours in practice, so the radar trails mainnet by a few hours. No signing key is deployed. There is no demo video yet. The repository is public at [github.com/louissarvin/dopple](https://github.com/louissarvin/dopple). |
 | Classic-wallet guard | Real kit 2.8.0 modules; the testnet test drives the real `sendPayment` with Hana's extension transport replaced by a friendbot-funded key. Not yet adopted by any wallet. |
 | Passkey smart wallet in the web app | **Works on testnet, proven on chain.** The in-app flow refuses before submitting; to prove the contract enforces it on chain, we submitted one anyway and it failed with KnownPoisoner: tx [`d3851c25`](https://stellar.expert/explorer/testnet/tx/d3851c2577b6feda7766b4fb587a1bac59f4791cce2ff34cc3d306dc5157feae) is FAILED at ledger 6,416,295 (2026-12-24 09:38:54 UTC) with `Error(Contract, #3903)` from policy `CCK74XVR...A5YF`, raised through passkey wallet [`CDP7I7CR...GGRX`](https://stellar.expert/explorer/testnet/contract/CDP7I7CRA2ZQX55VFQ3JYMFJW7JW6H4DWIZJ73U23SPGIAW2CPF5GGRX), whose safe payment [`35ff7602`](https://stellar.expert/explorer/testnet/tx/35ff7602b3e1027912f17bb6d5a645f237d19076ea6c182def59ae0e60aa078f) succeeded. That proof was made once with `e2e/failed-proof.ts` (`E2E_PASSKEY=1 E2E_PASSKEY_PROOF=1`): the passkey signed the authorization in the page and the transaction was submitted without a final simulation. Separate runs of the normal flow (`cd web && E2E_PASSKEY=1 bun run test:passkey`, real Chrome with a virtual WebAuthn authenticator, through `/wallet/relay`), each refusing the poisoner before submission and landing a 1 XLM safe payment: by its author, wallet [`CB3FXFZU...OQ3I`](https://stellar.expert/explorer/testnet/contract/CB3FXFZUDRNAAVC7U4QKP2AWSHC3H4JGUNE3XHGUSA44RPGTWUKQOQ3I), safe payment [`30e5d48d`](https://stellar.expert/explorer/testnet/tx/30e5d48df37741f494c093131d92785c8b59ece69562d920a74163f6617f2e5b); and for the demo script at 09:28 UTC, wallet [`CDDXTU5K...M2EG`](https://stellar.expert/explorer/testnet/contract/CDDXTU5KPX3FWMQYLU2EZQUVISEDW6KHANRRF4INY5IAY5XGOFRAM2EG), safe payment [`b12e36d9`](https://stellar.expert/explorer/testnet/tx/b12e36d921300d80ac34caaf145e63466dca3cd7c26f3bb82c44714385199acb). Not part of the 64-test suite; opt-in, and it spends relay fair-use fees. |
 | Live SUFFIX detection | Not seen in the live window. Only STRONG events so far. |
@@ -668,7 +668,7 @@ AI-driven reviews only; no professional audit.
 
 | Criterion | How Doppel meets it |
 |---|---|
-| Working product (30) | One command starts the indexer and API; every number here comes from a command you can run; 690 tests pass; 50 on-chain proof transactions re-verify without keys; all three deployed contracts are source-verified by the Soroban Verifier. |
+| Working product (30) | One command starts the indexer and API; every number here comes from a command you can run; 694 tests pass; 50 on-chain proof transactions re-verify without keys; all three deployed contracts are source-verified by the Soroban Verifier. |
 | Innovation (25) | The first address-poisoning check enforced by a Stellar smart account rather than a dismissable warning; a registry that lists mainnet poisoners for free on-chain reads; the suffix-only finding from a verified census; one timelocked upgrade that patches every installed wallet. |
 | Market fit (25) | 41 verified losses and about 650 poisoning dust payments an hour on mainnet; an open issue on the Varial (formerly Freighter) backend asking for exactly this; Dfns shipped lookalike screening that covers Stellar in 2026, so institutions already pay for the warning, and Doppel adds the enforcement; drop-in guards for Smart Account Kit, Stellar Wallets Kit and the CLI. |
 | Code quality (20) | Contracts tested on the real OZ wasm with real signatures and mainnet limits; Rust and TypeScript share one vector set; three AI audit rounds with the proofs of concept kept as tests; strict validation and fail-closed defaults in the backend. |
