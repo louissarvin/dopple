@@ -152,7 +152,7 @@ for h in $(jq -r '.contracts[].sourceVerification.wasmSha256 // empty' deploymen
 done
 ```
 
-Expect `verified` three times (policy, registry, allowlist). The policy has a pending 0.2.1 upgrade (`.contracts.policy.pendingUpgrade`), executable from ledger 6,449,096 to 6,466,376; after it runs, the new wasm needs its own verification.
+Expect `verified` three times (policy, registry, allowlist). The policy runs 0.2.1 since its timelocked upgrade on 2026-12-26 (`.contracts.policy.upgradedFrom`, `proofs/policy-upgrade.json`); the loop checks the live 0.2.1 wasm (verified 2026-12-26).
 
 CLI check, from the repo root (the plugin is not on `PATH` after `bun install`):
 
@@ -209,7 +209,7 @@ Expected: 1 passed. It creates an OZ smart account with [threshold, Doppel], see
 - Run `bun run --filter @doppel/demo agent-wallet`. It spends friendbot funds and overwrites `proofs/agent-wallet.json`; `bun run verify` checks the recorded run.
 - Run `bun run --filter @doppel/demo agent-allowlist`. It spends friendbot funds and overwrites `proofs/agent-allowlist.json`; `bun run verify` checks the recorded run.
 - Run `bun run --filter @doppel/demo x402-paid`. It spends friendbot funds, needs a backend with `X402_PAY_TO` set, and overwrites `proofs/x402-paid-api.json`; `bun run verify` checks the recorded run.
-- Run `execute_upgrade` on the policy, or any other admin call. The pending 0.2.1 upgrade is run by the admin key holder; see `proofs/policy-upgrade.json`.
+- Run `propose_upgrade`, `execute_upgrade` or any other admin call on the policy. They need the admin key; the 0.2.1 upgrade is recorded in `proofs/policy-upgrade.json`.
 - Run any Prisma reset (`prisma migrate reset`, `db push --force-reset`). Migrations apply with `bun run db:migrate`.
 - Leave `stellar/quickstart` running after `bun run demo:local`; it starves the indexer.
 
@@ -223,7 +223,7 @@ Expected: 1 passed. It creates an OZ smart account with [threshold, Doppel], see
 | [`web/`](web/README.md) | Web app |
 | [`packages/`](packages) | `check`, `swk`, `agent`, `cli`, `mcp` |
 | [`packages/mcp/`](packages/mcp/README.md) | Read-only Doppel MCP server for agents (stdio); `claude mcp add` line and JSON config in its README |
-| [`deployments/testnet.json`](deployments/testnet.json) | Contract ids, roles, wasm hashes, the pending policy upgrade, Soroban Verifier results (`.contracts.*.sourceVerification`) |
+| [`deployments/testnet.json`](deployments/testnet.json) | Contract ids, roles, wasm hashes, the policy's 0.2.0 to 0.2.1 upgrade (`.contracts.policy.upgradedFrom`), Soroban Verifier results (`.contracts.*.sourceVerification`) |
 | [`docs/RELEASE.md`](docs/RELEASE.md) | Reproducible contract builds, release workflow, verification |
 | [`proofs/`](proofs/README.md) | On-chain proof transactions |
 | [`scripts/demo/src/agent-wallet`](scripts/demo/src/agent-wallet/README.md) | Agent wallet: OZ spending limit plus Doppel on one rule; testnet proofs in `proofs/agent-wallet.json` |

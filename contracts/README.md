@@ -63,7 +63,7 @@ Works with OZ v0.8.0 accounts (the wasm the SAK testnet and mainnet wallets run)
 
 | Contract | Id | Wasm sha256 | Delay |
 |---|---|---|---|
-| `doppel-policy` 0.2.0 | [`CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF`](https://stellar.expert/explorer/testnet/contract/CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF) | `ac17fb93...546286a` | 17,280 ledgers |
+| `doppel-policy` 0.2.1 | [`CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF`](https://stellar.expert/explorer/testnet/contract/CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF) | `89072c7f...755ad0` | 17,280 ledgers |
 | `doppel-registry` 0.2.0 | [`CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE`](https://stellar.expert/explorer/testnet/contract/CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE) | `efd895ee...3f0ffc` | 17,280 ledgers |
 | `doppel-allowlist` 0.1.0 | [`CAKHK5I3RBCZKSWZ2GVBGH2Y6KRGO2XDR5623XYIMWAR4BK2D3LDE7D3`](https://stellar.expert/explorer/testnet/contract/CAKHK5I3RBCZKSWZ2GVBGH2Y6KRGO2XDR5623XYIMWAR4BK2D3LDE7D3) | `c6fe550e...454924` | none: no admin, not upgradeable |
 
@@ -71,7 +71,7 @@ Admin of both: `GCPMPPLQ7SMWCMAFIGTHBCNLM2RWXXBQDY6EVKFORKLKSVHJIJKRSLFH`. Attes
 
 **Source-verified.** The [Soroban Verifier](https://sv.blocksmith.co/query) (57Blocks) rebuilt all three deployed wasm files from uploaded source in its pinned environment (Stellar CLI 30.1.0, Rust 1.100.1) and published a byte-for-byte match on 2026-12-25: policy and registry from commit `57267a7`, the allowlist from this directory as of 2026-12-25. Reports and job ids are in `deployments/testnet.json` under `.contracts.*.sourceVerification`. A verdict means the source rebuilds to the deployed bytes; it is not an audit. Stellar Expert still shows no badge.
 
-**Pending policy upgrade (0.2.0 to 0.2.1).** Proposed through the policy's own timelock on 2026-12-25 (upload [`c79f8a6d`](https://stellar.expert/explorer/testnet/tx/c79f8a6d1a8e57103b4cf5b28b288d6143c2bfcdc7b697bf6492319d28873812), proposal [`7304d2e7`](https://stellar.expert/explorer/testnet/tx/7304d2e786bf9e1d59f391aba0239f0a5d3f383826aaa149d831bfbf416e0d16), published as `unverified/doppel-policy@0.2.1` in [`c6403810`](https://stellar.expert/explorer/testnet/tx/c64038105c6b9025fb2f362a9daa7fe5aa8a99d40f71307d71efce18a8c9b5ab)). Only `binver` changes. The new wasm `89072c7f...755ad0` was built with `scripts/ci/contracts-build.sh` in the pinned image and records `bldimg`, `bldopt` and `source_repo=github:louissarvin/dopple`, but no `source_sha256` or `source_uri`, because no release archive exists yet. `execute_upgrade` is accepted from ledger 6,449,096 to 6,466,376 (about 2026-12-26 07:12 to 2026-12-27 07:12 UTC); `pending_upgrade` returns the eta and hash. Until it runs, the live wasm is `ac17fb93`. Record: [`../proofs/policy-upgrade.json`](../proofs/policy-upgrade.json).
+**Policy upgrade (0.2.0 to 0.2.1), executed 2026-12-26.** Proposed through the policy's own timelock on 2026-12-25 (upload [`c79f8a6d`](https://stellar.expert/explorer/testnet/tx/c79f8a6d1a8e57103b4cf5b28b288d6143c2bfcdc7b697bf6492319d28873812), proposal [`7304d2e7`](https://stellar.expert/explorer/testnet/tx/7304d2e786bf9e1d59f391aba0239f0a5d3f383826aaa149d831bfbf416e0d16), published as `unverified/doppel-policy@0.2.1` in [`c6403810`](https://stellar.expert/explorer/testnet/tx/c64038105c6b9025fb2f362a9daa7fe5aa8a99d40f71307d71efce18a8c9b5ab)). Only `binver` changes. The new wasm `89072c7f...755ad0` was built with `scripts/ci/contracts-build.sh` in the pinned image and records `bldimg`, `bldopt` and `source_repo=github:louissarvin/dopple`, but no `source_sha256` or `source_uri`, because no release archive exists yet. `execute_upgrade` ran at ledger 6,449,467 ([`e5dfb3cc`](https://stellar.expert/explorer/testnet/tx/e5dfb3cc18656bc4b0de2ee2ad63eebd36afb48c385063e40364d13576bef636), event `upgraded`), inside the window 6,449,096 to 6,466,376, and `pending_upgrade` now returns nothing. The policy's id, admin, decoders and every wallet that holds it are unchanged; 0.2.0 was `ac17fb93`. Record: [`../proofs/policy-upgrade.json`](../proofs/policy-upgrade.json).
 
 ## Run and test
 
@@ -119,7 +119,7 @@ Run the `stellar` commands from a directory without a project `.env`. Any funded
 
 | Claim | Check | Result (2026-12-24) |
 |---|---|---|
-| The deployed wasm is this source | `stellar contract fetch --id CCK74XVR...A5YF --network testnet -o p.wasm && shasum -a 256 p.wasm`, then the same for the registry, and compare with a fresh `stellar contract build` | `ac17fb93...` and `efd895ee...` on chain; a clean rebuild into an empty target dir gave the same two hashes |
+| The deployed wasm is this source | `stellar contract fetch --id CCK74XVR...A5YF --network testnet -o p.wasm && shasum -a 256 p.wasm`, then the same for the registry, and compare with a fresh `stellar contract build` | `89072c7f...` and `efd895ee...` on chain; the registry is a plain clean rebuild, the policy rebuilds with its recorded `bldimg`/`bldopt` (`scripts/ci/check-deployed.sh`) |
 | Changes wait a day | `stellar contract invoke --send=no --source-account G... --id CCK74XVR...A5YF --network testnet -- upgrade_delay` | `17280` (registry `delay`: `17280`) |
 | The registry is live and not paused | `... --id CDT4WYV3...COGE ... -- is_paused` | `false` |
 | A mainnet poisoner is listed | `... -- is_listed --addr GDEH7BILQDTZNMWPB6YYFZICYJMYK2RFADBZQU5F2TNTBUIKEUO7GKNI` | `true`; its real twin `GDEHTVGU...GKNI` gives `false` |
@@ -273,11 +273,11 @@ For example, `9` means `STRONG` + `MEMO_COPY`.
 
 ## Build metadata
 
-The deployed policy and registry embed SEP-49 `binver` = `0.2.0` (`contractmeta!`; the policy source is now `0.2.1`, see the pending upgrade above), so watchers can read the version of a proposed wasm during its delay. Release builds run `scripts/ci/contracts-build.sh` in the digest-pinned `stellar/stellar-cli` image. They embed `bldimg`, `bldopt`, `source_sha256` and `source_uri` (SEP-58) and `source_repo` (SEP-55), and `scripts/ci/sep58-verify.sh` rebuilds each wasm from only its own metadata and compares bytes. See [docs/RELEASE.md](../docs/RELEASE.md).
+The deployed policy embeds SEP-49 `binver` = `0.2.1` and the registry `0.2.0` (`contractmeta!`), so watchers can read the version of a proposed wasm during its delay. Release builds run `scripts/ci/contracts-build.sh` in the digest-pinned `stellar/stellar-cli` image. They embed `bldimg`, `bldopt`, `source_sha256` and `source_uri` (SEP-58) and `source_repo` (SEP-55), and `scripts/ci/sep58-verify.sh` rebuilds each wasm from only its own metadata and compares bytes. See [docs/RELEASE.md](../docs/RELEASE.md).
 
-The pinned image rebuilds the deployed testnet wasm byte for byte (policy `ac17fb93...286a`, registry `efd895ee...0ffc`); `scripts/ci/check-deployed.sh` checks it against the chain.
+The pinned image rebuilds the deployed testnet wasm byte for byte (policy `89072c7f...5ad0` with its recorded meta replayed from this commit's archive, registry `efd895ee...0ffc` as a plain build); `scripts/ci/check-deployed.sh` checks both against the chain.
 
-`source_repo` is blank in the deployed wasm; the pending 0.2.1 policy wasm records it. Every `DoppelError` and `RegistryError` variant has a doc comment, which the contract spec carries (`SCSpecUDTErrorEnumCaseV0.doc`). SAK and generated bindings decode names from it.
+The deployed 0.2.1 policy records `source_repo`; the registry's is blank. Every `DoppelError` and `RegistryError` variant has a doc comment, which the contract spec carries (`SCSpecUDTErrorEnumCaseV0.doc`). SAK and generated bindings decode names from it.
 
 `doppel-allowlist` embeds `binver` = `0.1.0` and a doc comment on every error variant. Its deployed wasm (`c6fe550e...4924`) came from a local `stellar contract build`, not the pinned release image, and carries no SEP-58 source metadata; a local rebuild on 2026-12-25 gave the same hash, and so did the Soroban Verifier's.
 
@@ -426,7 +426,7 @@ Secrets (`S...`) go only to the output file. It is created with mode 0600, never
 
 ## Known limits
 
-- **A rule can lose its last signer (R3-2, from OZ).** OZ lets the last signer of a rule remove itself. With threshold 1 the call passes, and OZ keeps the rule because it still has policies. The rule then has no signer and no exit: Doppel refuses exits with zero signers, and so does the threshold. `rereview3_removing_the_last_signer_kills_the_rule_open` shows it. Wallets should never remove a rule's last signer. A guard is a v0.3 candidate: refuse `remove_signer` on the authorizing rule when it has one signer. The deployed v0.2.0 wasm does not have it.
+- **A rule can lose its last signer (R3-2, from OZ).** OZ lets the last signer of a rule remove itself. With threshold 1 the call passes, and OZ keeps the rule because it still has policies. The rule then has no signer and no exit: Doppel refuses exits with zero signers, and so does the threshold. `rereview3_removing_the_last_signer_kills_the_rule_open` shows it. Wallets should never remove a rule's last signer. A guard is a v0.3 candidate: refuse `remove_signer` on the authorizing rule when it has one signer. The deployed wasm (0.2.1, the same logic as 0.2.0) does not have it.
 - **Rearranging a rule that holds Doppel.** Any `remove_policy` of another policy on such a rule is refused (`#3910`), even when a signer policy would remain. The owner removes Doppel first.
 - **Declared contexts that never run (R1, [OZ #1025](https://github.com/OpenZeppelin/stellar-contracts/pull/1025)).** The account passes every context of the signed tree to `enforce`, including ones declared under the call that never execute.
   - Once the real twin is known, a declared transfer to its lookalike fails the whole tree (`#3902`).

@@ -2,7 +2,7 @@ import { scValToNative, xdr } from '@stellar/stellar-sdk';
 import { readFileSync } from 'node:fs';
 import { executableOf } from '../ledger.ts';
 import { fail, log } from '../log.ts';
-import { observe } from '../verify.ts';
+import { acceptedPolicyWasms, observe } from '../verify.ts';
 import { addr, readCall } from '../wallet.ts';
 import { ALLOWLIST_PROOFS_PATH, PROOFS_PATH } from './config.ts';
 import { AgentAllowlistFile, AgentWalletFile, type AgentAllowlistFileT } from './schema.ts';
@@ -28,15 +28,16 @@ async function main(): Promise<void> {
   }
 
   const c = file.contracts;
-  for (const [name, id, want] of [
-    ['agent wallet', file.wallet, c.ozAccountWasm],
-    ['OZ spending-limit policy', c.spendingLimit.id, c.spendingLimit.wasmHash],
-    ['OZ threshold policy', c.threshold, c.thresholdWasm],
-    ['Doppel policy', c.doppelPolicy.id, c.doppelPolicy.wasmHash],
-    ['Doppel registry', c.registry.id, c.registry.wasmHash],
+  const policyWasms = await acceptedPolicyWasms(c.doppelPolicy.id, c.doppelPolicy.wasmHash, mismatches, fallbacks);
+  for (const [name, id, wants] of [
+    ['agent wallet', file.wallet, [c.ozAccountWasm]],
+    ['OZ spending-limit policy', c.spendingLimit.id, [c.spendingLimit.wasmHash]],
+    ['OZ threshold policy', c.threshold, [c.thresholdWasm]],
+    ['Doppel policy', c.doppelPolicy.id, policyWasms],
+    ['Doppel registry', c.registry.id, [c.registry.wasmHash]],
   ] as const) {
     const x = await executableOf(id);
-    if (x.wasmHash !== want) mismatches.push(`${name} runs ${x.wasmHash}, expected ${want}`);
+    if (!wants.includes(x.wasmHash)) mismatches.push(`${name} runs ${x.wasmHash}, expected ${wants.join(' or ')}`);
     if (x.liveUntilLedgerSeq < x.latestLedger) mismatches.push(`${name} instance archived (liveUntil ${x.liveUntilLedgerSeq})`);
     log('agentWallet.verify.contract', { name, id, wasmHash: x.wasmHash, ledgersLeft: x.liveUntilLedgerSeq - x.latestLedger });
   }

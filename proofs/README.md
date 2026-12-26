@@ -29,7 +29,7 @@ Captured on 2026-12-24. Besides the 37 transactions, the same run checked the `c
 
 Generated 2026-12-23 08:27 UTC with Stellar CLI 30.1.0, `@stellar/stellar-sdk` 17.5.0, bun 1.4.4 and x402 2.35.0. It took 437 s and paid 12.1258832 XLM in fees from friendbot funds.
 
-The demo deploys its own registry (`CALS3IBC...RLZN`) and policy (`CC2IPFKZ...HUIF`) with the minimum 10-ledger delay, so the timelocked upgrade in proof 5 fits in one run. They run the same wasm as the canonical deployment (`efd895ee...` and `ac17fb93...`), which uses a 17,280-ledger delay. Every wallet is a real OZ v0.8.0 smart account (wasm `c514d35e...`) with rule 0 = [OZ simple threshold(1), Doppel].
+The demo deploys its own registry (`CALS3IBC...RLZN`) and policy (`CC2IPFKZ...HUIF`) with the minimum 10-ledger delay, so the timelocked upgrade in proof 5 fits in one run. They run the same wasm the canonical deployment ran when they were recorded (`efd895ee...` and `ac17fb93...`); the canonical pair uses a 17,280-ledger delay, and its policy has run 0.2.1 (`89072c7f...`, binver only) since 2026-12-26. Every wallet is a real OZ v0.8.0 smart account (wasm `c514d35e...`) with rule 0 = [OZ simple threshold(1), Doppel].
 
 | # | What it proves | Result on chain | Transactions |
 |---|---|---|---|
@@ -83,17 +83,18 @@ Payment e failed simulation first (1 XLM, recorded) and was then submitted once 
 
 [`x402-paid-api.json`](x402-paid-api.json) records one paid call to the backend's `POST /v1/paid/check` on testnet, 2026-12-25. Settlement tx [`00f19a1e`](https://stellar.expert/explorer/testnet/tx/00f19a1e940a5bb2bc7565f06422482b2d2eb0c17224b97435fda86d07543bbc) (ledger 6,431,398, successful): one SAC transfer of 0.01 XLM from a friendbot-funded payer to Doppel's revenue account `GCD3IGMZ...GCCE`, wrapped in a fee bump paid by an x402.org facilitator signer, so the payer paid no fee. Before signing, the payer's `doppelX402` hook checked Doppel's own `payTo` (GO, with that address as the only allowed merchant and a cap equal to the price). The paid answer for the README pair was BLOCK. `bun run verify` checks this transaction after the 49 above (`x402Paid.verify.done`): outcome, ledger, payer, payee, asset, amount, and that the payer was not the fee source. Recorded by `bun run --filter @doppel/demo x402-paid`, which spends friendbot funds and overwrites the file.
 
-## Policy upgrade proposal (separate file, not yet in `bun run verify`)
+## Policy upgrade (separate file)
 
-[`policy-upgrade.json`](policy-upgrade.json) records the canonical policy's upgrade from 0.2.0 to 0.2.1 through its own 17,280-ledger timelock, stage `proposed`. Only `binver` changes; the new wasm `89072c7f...755ad0` records `bldimg`, `bldopt` and `source_repo`.
+[`policy-upgrade.json`](policy-upgrade.json) records the canonical policy's upgrade from 0.2.0 to 0.2.1 through its own 17,280-ledger timelock, stage `executed`. Only `binver` changes; the new wasm `89072c7f...755ad0` records `bldimg`, `bldopt` and `source_repo`.
 
 | Step | Transaction | Ledger |
 |---|---|---|
 | Upload wasm | [`c79f8a6d`](https://stellar.expert/explorer/testnet/tx/c79f8a6d1a8e57103b4cf5b28b288d6143c2bfcdc7b697bf6492319d28873812) | 6,431,813 |
 | `propose_upgrade` (event `upgrade_proposed`, eta 6,449,096) | [`7304d2e7`](https://stellar.expert/explorer/testnet/tx/7304d2e786bf9e1d59f391aba0239f0a5d3f383826aaa149d831bfbf416e0d16) | 6,431,816 |
 | Stellar Registry `unverified/doppel-policy@0.2.1` | [`c6403810`](https://stellar.expert/explorer/testnet/tx/c64038105c6b9025fb2f362a9daa7fe5aa8a99d40f71307d71efce18a8c9b5ab) | 6,431,822 |
+| `execute_upgrade` (event `upgraded`, wasm_hash `89072c7f...`) | [`e5dfb3cc`](https://stellar.expert/explorer/testnet/tx/e5dfb3cc18656bc4b0de2ee2ad63eebd36afb48c385063e40364d13576bef636) | 6,449,467 |
 
-`execute_upgrade` is accepted from ledger 6,449,096 to 6,466,376 (about 2026-12-26 07:12 to 2026-12-27 07:12 UTC); before that it fails with Timelocked, after it with ProposalExpired. `txs.execute` is `null` until it runs.
+`execute_upgrade` was accepted from ledger 6,449,096 to 6,466,376 (before that it fails with Timelocked, after it with ProposalExpired); it ran at 6,449,467, 2026-12-26 07:43 UTC. The agent-wallet and allowlist proofs above were recorded while the policy ran 0.2.0 (`ac17fb93`). `bun run verify` accepts `89072c7f` for them only after it finds this execute tx successful with an `upgraded` event for that hash (`verify.policyUpgrade`); the old proof files are unchanged.
 
 ## How a refused payment lands on chain
 

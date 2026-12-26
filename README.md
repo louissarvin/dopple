@@ -28,7 +28,7 @@ Poisoners grind an address that shares the first or last characters of someone y
 > - **Click:** on http://localhost:3200, open **Check an address** and press **Try a real poisoning case** (BLOCK); open **Watch the live radar** for "On chain now"; open `/protect` to try the wallet guard and a passkey smart account (the passkey part needs an OZ Channels key, see [AGENTS.md](AGENTS.md#optional-the-passkey-smart-account-test)).
 > - **Check it with nothing installed:**
 >   - A payment the policy refused on chain: [`0754eea3`](https://stellar.expert/explorer/testnet/tx/0754eea3bc83cb8f4d286bebe0dc061d89ab89bde89fd2585c51f7d0bc0c01ef) failed with `#3903` KnownPoisoner, so no money moved.
->   - The deployed contracts match this source byte for byte (third-party rebuild): `curl -s https://sv.blocksmith.co/api/verification/v1/wasms/ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a.json | jq -r '.source_code_verifications[0].status'` prints `verified` (policy; registry and allowlist under [Live deployment](#live-deployment)).
+>   - The deployed contracts match this source byte for byte (third-party rebuild): `curl -s https://sv.blocksmith.co/api/verification/v1/wasms/89072c7f3535d48dcf94300d8fd2838a11a5554b55daee589c9ccc2cc6755ad0.json | jq -r '.source_code_verifications[0].status'` prints `verified` (policy; registry and allowlist under [Live deployment](#live-deployment)).
 >   - [CI](https://github.com/louissarvin/dopple/actions/workflows/ci.yml) runs the tests and rebuilds the deployed wasm on every push, and re-checks every on-chain proof against testnet daily.
 > - **Check every proof yourself:** `bun install && bun run verify` replays all 50 proof transactions from testnet with no keys and prints `"mismatches":[]` for each set.
 > - **Read the live registry:** `stellar contract invoke --send=no --network testnet --source-account GCPMPPLQ7SMWCMAFIGTHBCNLM2RWXXBQDY6EVKFORKLKSVHJIJKRSLFH --id CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE -- is_paused` prints `false`.
@@ -191,12 +191,12 @@ shasum -a 256 policy.wasm registry.wasm
 stellar registry fetch-contract-id unverified/doppel-policy --network testnet
 ```
 ```
-ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a  policy.wasm
+89072c7f3535d48dcf94300d8fd2838a11a5554b55daee589c9ccc2cc6755ad0  policy.wasm
 efd895ee266fb84c9521a70c4bc3a258bc2d21dbf730407fcbc0e4e04b3f0ffc  registry.wasm
 CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF
 ```
 
-A clean `stellar contract build` of `contracts/` into an empty target directory produced the same two hashes.
+A clean `stellar contract build` of `contracts/` into an empty target directory gives the registry hash. The policy's 0.2.1 wasm records its build image and flags, so `scripts/ci/check-deployed.sh` rebuilds it with that metadata replayed, and CI checks both on every push.
 
 Re-check every on-chain proof, keyless:
 
@@ -314,10 +314,10 @@ sequenceDiagram
 
 | What | Where |
 |---|---|
-| `doppel-policy` 0.2.0 (testnet) | [`CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF`](https://stellar.expert/explorer/testnet/contract/CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF), wasm `ac17fb93...546286a`, upgrade delay 17,280 ledgers |
+| `doppel-policy` 0.2.1 (testnet) | [`CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF`](https://stellar.expert/explorer/testnet/contract/CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF), wasm `89072c7f...755ad0`, upgrade delay 17,280 ledgers |
 | `doppel-registry` 0.2.0 (testnet) | [`CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE`](https://stellar.expert/explorer/testnet/contract/CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE), wasm `efd895ee...3f0ffc`, delay 17,280 ledgers |
 | `doppel-allowlist` 0.1.0 (testnet) | [`CAKHK5I3RBCZKSWZ2GVBGH2Y6KRGO2XDR5623XYIMWAR4BK2D3LDE7D3`](https://stellar.expert/explorer/testnet/contract/CAKHK5I3RBCZKSWZ2GVBGH2Y6KRGO2XDR5623XYIMWAR4BK2D3LDE7D3), wasm `c6fe550e...454924`, no admin, no upgrade |
-| Pending policy upgrade (0.2.0 to 0.2.1) | Only the binary version changes; the new wasm `89072c7f...755ad0` records its build image, build flags and `source_repo`. Upload [`c79f8a6d`](https://stellar.expert/explorer/testnet/tx/c79f8a6d1a8e57103b4cf5b28b288d6143c2bfcdc7b697bf6492319d28873812), proposal [`7304d2e7`](https://stellar.expert/explorer/testnet/tx/7304d2e786bf9e1d59f391aba0239f0a5d3f383826aaa149d831bfbf416e0d16), registry `unverified/doppel-policy@0.2.1` [`c6403810`](https://stellar.expert/explorer/testnet/tx/c64038105c6b9025fb2f362a9daa7fe5aa8a99d40f71307d71efce18a8c9b5ab). `execute_upgrade` is accepted from ledger 6,449,096 to 6,466,376 (about 2026-12-26 07:12 to 2026-12-27 07:12 UTC); until it runs, the live wasm is `ac17fb93`. `pending_upgrade` on the policy returns the eta and hash |
+| Policy upgrade (0.2.0 to 0.2.1), executed 2026-12-26 | Through the policy's own 17,280-ledger timelock, on the live contract id. Only the binary version changes; the new wasm `89072c7f...755ad0` records its build image, build flags and `source_repo`. Upload [`c79f8a6d`](https://stellar.expert/explorer/testnet/tx/c79f8a6d1a8e57103b4cf5b28b288d6143c2bfcdc7b697bf6492319d28873812), proposal [`7304d2e7`](https://stellar.expert/explorer/testnet/tx/7304d2e786bf9e1d59f391aba0239f0a5d3f383826aaa149d831bfbf416e0d16) (eta ledger 6,449,096), registry `unverified/doppel-policy@0.2.1` [`c6403810`](https://stellar.expert/explorer/testnet/tx/c64038105c6b9025fb2f362a9daa7fe5aa8a99d40f71307d71efce18a8c9b5ab), `execute_upgrade` [`e5dfb3cc`](https://stellar.expert/explorer/testnet/tx/e5dfb3cc18656bc4b0de2ee2ad63eebd36afb48c385063e40364d13576bef636) at ledger 6,449,467 (event `upgraded`). The agent wallet and allowlist proofs were recorded on 0.2.0; `bun run verify` accepts 0.2.1 for them only after confirming this execute tx and its event |
 | Source verification | Policy, registry and allowlist: `verified` by the [Soroban Verifier](https://sv.blocksmith.co/query) on 2026-12-25 ([details](#how-stellar-is-used)) |
 | Admin of both (single key) | [`GCPMPPLQ7SMWCMAFIGTHBCNLM2RWXXBQDY6EVKFORKLKSVHJIJKRSLFH`](https://stellar.expert/explorer/testnet/account/GCPMPPLQ7SMWCMAFIGTHBCNLM2RWXXBQDY6EVKFORKLKSVHJIJKRSLFH) |
 | Attestor | [`GD4CLERVAN7NS2ITNXTBXBHBDOHRN7NHWJIO5OTJAJ4D5ZAZJXHZFVRA`](https://stellar.expert/explorer/testnet/account/GD4CLERVAN7NS2ITNXTBXBHBDOHRN7NHWJIO5OTJAJ4D5ZAZJXHZFVRA) |
@@ -346,7 +346,7 @@ sequenceDiagram
 | An agent key pays only merchants the owner approved, enforced on chain | allowlist [`CAKHK5I3...E7D3`](https://stellar.expert/explorer/testnet/contract/CAKHK5I3RBCZKSWZ2GVBGH2Y6KRGO2XDR5623XYIMWAR4BK2D3LDE7D3) on wallet [`CD5ZUBTS...DKG4`](https://stellar.expert/explorer/testnet/contract/CD5ZUBTSLXPWBB4BH6ANHHQID6H5YZX7ZEA2VVRVTGGT4227XSRUDKG4): 1 XLM to the approved merchant lands [`da109ec9`](https://stellar.expert/explorer/testnet/tx/da109ec92be92dc1e8c74ad3f583e387d4cbada09945800dffe3a4ccbd286875); a payment to a fresh, unlisted, non-lookalike account within budget FAILED with `#3930` RecipientNotApproved [`498ff251`](https://stellar.expert/explorer/testnet/tx/498ff2518334165b2a2aa19f1aadbaeb8900b6e08c4c7ac6059cc5c90d4ee472); the owner approves a newcomer [`dfa71b76`](https://stellar.expert/explorer/testnet/tx/dfa71b767daded6dfb6bc510fb8fdcc7f785e29ff3312d2e48c088c951755de1) and the agent pays it [`e2fb4c6d`](https://stellar.expert/explorer/testnet/tx/e2fb4c6d4f304cd5aae28aeeacb640b6f51d5276eddc554489444a68e0f6c4b8) |
 | Doppel's check is sold over x402 and paid on chain | `POST /v1/paid/check` settled 0.01 XLM to Doppel's revenue account through the x402.org facilitator, after the payer's `doppelX402` hook checked Doppel's own `payTo`: [`00f19a1e`](https://stellar.expert/explorer/testnet/tx/00f19a1e940a5bb2bc7565f06422482b2d2eb0c17224b97435fda86d07543bbc) |
 
-All 10 proofs, 37 transactions: [proofs/README.md](proofs/README.md). The agent wallet adds 5 more in [proofs/agent-wallet.json](proofs/agent-wallet.json), the on-chain allowlist 7 more (including its upload and deploy) in [proofs/agent-allowlist.json](proofs/agent-allowlist.json) and the paid check 1 in [proofs/x402-paid-api.json](proofs/x402-paid-api.json); `bun run verify` checks all 50. The pending policy upgrade's 3 transactions are recorded in [proofs/policy-upgrade.json](proofs/policy-upgrade.json) and are not yet part of `verify`.
+All 10 proofs, 37 transactions: [proofs/README.md](proofs/README.md). The agent wallet adds 5 more in [proofs/agent-wallet.json](proofs/agent-wallet.json), the on-chain allowlist 7 more (including its upload and deploy) in [proofs/agent-allowlist.json](proofs/agent-allowlist.json) and the paid check 1 in [proofs/x402-paid-api.json](proofs/x402-paid-api.json); `bun run verify` checks all 50. The policy upgrade's 4 transactions are in [proofs/policy-upgrade.json](proofs/policy-upgrade.json); `verify` checks its `execute_upgrade` tx and `upgraded` event before it accepts the new policy wasm.
 
 ## The stack
 
@@ -407,22 +407,23 @@ All 10 proofs, 37 transactions: [proofs/README.md](proofs/README.md). The agent 
 
 **Stellar Registry.** All three contracts are named on testnet: `unverified/doppel-policy`, `unverified/doppel-registry` and `unverified/doppel-allowlist`, and `stellar registry fetch-contract-id` resolves them ([Try it](#a-no-backend-at-all)). Stellar Expert still shows no verification badge: it does not run its SEP-55 verification pipeline at the moment, per the registry team at the 2026-11-12 developer meeting.
 
-**Source verification (Soroban Verifier).** The [Soroban Verifier](https://sv.blocksmith.co) (57Blocks, funded by a Stellar Community Fund build award, listed in stellar/ecosystem-resources) rebuilt all three deployed contracts from source in its pinned build environment (Stellar CLI 30.1.0, Rust 1.100.1) and published a byte-for-byte match on 2026-12-25. The source was uploaded privately, so the verifier publishes only its SHA-256. A verdict means the source rebuilds to the deployed bytes; per the verifier's own terms it is not a security audit.
+**Source verification (Soroban Verifier).** The [Soroban Verifier](https://sv.blocksmith.co) (57Blocks, funded by a Stellar Community Fund build award, listed in stellar/ecosystem-resources) rebuilt all three deployed contracts from source in its pinned build environment (Stellar CLI 30.1.0, Rust 1.100.1) and published a byte-for-byte match on 2026-12-25, and again for the policy's 0.2.1 wasm on 2026-12-26, rebuilt in the build image the wasm itself records. The source was uploaded privately, so the verifier publishes only its SHA-256. A verdict means the source rebuilds to the deployed bytes; per the verifier's own terms it is not a security audit.
 
 | Contract | Wasm | Source rebuilt | Published report |
 |---|---|---|---|
-| `doppel-policy` | `ac17fb93...546286a` | commit `57267a7`, `contracts/` | [report](https://results.sv.blocksmith.co/reports/4d2317f0c7162309ed4e58164cc05b712198aafde5cbdb51996d5d308f616215.json) |
+| `doppel-policy` 0.2.1 (live) | `89072c7f...755ad0` | commit `4625528`, `contracts/` | [report](https://results.sv.blocksmith.co/reports/9c748eaa54fe84104ac23613eeafb9b9d852c9e8471a4d717e6062d8ab5cfaa9.json) |
+| `doppel-policy` 0.2.0 (before the upgrade) | `ac17fb93...546286a` | commit `57267a7`, `contracts/` | [report](https://results.sv.blocksmith.co/reports/4d2317f0c7162309ed4e58164cc05b712198aafde5cbdb51996d5d308f616215.json) |
 | `doppel-registry` | `efd895ee...3f0ffc` | commit `57267a7`, `contracts/` | [report](https://results.sv.blocksmith.co/reports/5e1fd9e91ab69ff442c3f2fa925cc1da9bf8dc712600ee02d7e83aeeed14ac48.json) |
 | `doppel-allowlist` | `c6fe550e...454924` | `contracts/` as of 2026-12-25 | [report](https://results.sv.blocksmith.co/reports/55cbe90db0f0be7e002682d6d03699aa3b538cbe100ad478288907a88b68be0b.json) |
 
 Check one yourself (any of the three hashes from [`deployments/testnet.json`](deployments/testnet.json) `.contracts.*.sourceVerification`), or paste the hash at [sv.blocksmith.co/query](https://sv.blocksmith.co/query):
 
 ```bash
-curl -s https://sv.blocksmith.co/api/verification/v1/wasms/ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a.json \
+curl -s https://sv.blocksmith.co/api/verification/v1/wasms/89072c7f3535d48dcf94300d8fd2838a11a5554b55daee589c9ccc2cc6755ad0.json \
   | jq -r '.source_code_verifications[0].status'   # verified
 ```
 
-The pending policy upgrade below changes the policy's wasm; once it runs, the new wasm needs its own verification. Our own reproducible-build scripts and the release workflow are in [docs/RELEASE.md](docs/RELEASE.md).
+Our own reproducible-build scripts and the release workflow are in [docs/RELEASE.md](docs/RELEASE.md).
 
 **AWS public Stellar data lake.**
 - *What it does.* Proves each loss from `LedgerCloseMetaBatch` files: ledger header hash, tx set hash, result set hash, recomputed tx hash, operation and CAP-67 event.
@@ -562,7 +563,7 @@ Detection runs on mainnet data; enforcement runs on testnet contracts. The worke
 | # | Claim | Check command | Result (2026-12-24) |
 |---|---|---|---|
 | 1 | Every on-chain proof holds | `bun run verify` | `"txs":37`, then `"txs":5`, `"txs":7` and `"txs":1`, each `"mismatches":[]`, exit 0 |
-| 2 | The deployed wasm is this source | `stellar contract fetch --id <id> --network testnet -o x.wasm && shasum -a 256 x.wasm`, and `stellar contract build` | `ac17fb93...` (policy), `efd895ee...` (registry), identical to a clean rebuild |
+| 2 | The deployed wasm is this source | `stellar contract fetch --id <id> --network testnet -o x.wasm && shasum -a 256 x.wasm`, and `stellar contract build` | `89072c7f...` (policy 0.2.1, rebuilt with its recorded build meta by `scripts/ci/check-deployed.sh` and by the Soroban Verifier), `efd895ee...` (registry, identical to a clean rebuild) |
 | 2b | A third party rebuilt the same bytes | `curl -s https://sv.blocksmith.co/api/verification/v1/wasms/<wasm>.json \| jq -r '.source_code_verifications[0].status'` for the three hashes in `deployments/testnet.json` | `verified` for policy, registry and allowlist (Soroban Verifier, 2026-12-25) |
 | 3 | Privileged changes wait a day | `stellar contract invoke --send=no ... --id CCK74XVR...A5YF -- upgrade_delay` | `17280` |
 | 4 | Every loss is on mainnet as claimed | `bun run census:verify --census evidence/census/full/results.json` | 55 of 55 verified, 43 of 43 for the census |

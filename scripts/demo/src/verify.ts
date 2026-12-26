@@ -1,7 +1,8 @@
 import { xdr, scValToNative } from '@stellar/stellar-sdk';
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { server } from './chain.ts';
-import { EXPERT_API, HORIZON_URL, LOCAL, OZ, PATHS } from './config.ts';
+import { EXPERT_API, HORIZON_URL, LOCAL, OZ, PATHS, ROOT } from './config.ts';
 import { contractEventsFromMeta, diagnosticsFromMeta, errorCodeFrom, statusFromResult, type TxStatus } from './diagnostics.ts';
 import { executableOf } from './ledger.ts';
 import { fail, log } from './log.ts';
@@ -37,6 +38,41 @@ export async function observe(hash: string, policy: string): Promise<Observed> {
   if (!hz.ok) throw new Error(`${hash}: not on RPC, stellar.expert (${ex.status}) or Horizon (${hz.status})`);
   const body = (await hz.json()) as { successful: boolean };
   return { status: body.successful ? 'SUCCESS' : 'FAILED', errorCode: null, source: 'horizon', note: `${note}; Horizon gives status only, error code not checked` };
+}
+
+interface UpgradeProof {
+  policy: string;
+  from: { wasmSha256: string };
+  to: { wasmSha256: string };
+  txs: { execute: { hash: string; event: { name: string; wasm_hash: string } } | null };
+}
+
+/**
+ * Wasm hashes the policy may run in place of the one a proof recorded: the recorded hash, plus the target of an
+ * executed upgrade from it (proofs/policy-upgrade.json), once its execute tx is confirmed on chain with that event.
+ */
+export async function acceptedPolicyWasms(policy: string, recorded: string, mismatches: string[], fallbacks: string[]): Promise<string[]> {
+  if (LOCAL) return [recorded];
+  const u = JSON.parse(readFileSync(join(ROOT, 'proofs/policy-upgrade.json'), 'utf8')) as UpgradeProof;
+  const ex = u.txs.execute;
+  if (u.policy !== policy || u.from.wasmSha256 !== recorded || !ex) return [recorded];
+  const o = await observe(ex.hash, policy);
+  if (o.status !== 'SUCCESS') {
+    mismatches.push(`policy upgrade ${ex.hash}: expected SUCCESS, observed ${o.status} via ${o.source}`);
+    return [recorded];
+  }
+  if (o.meta) {
+    const found = contractEventsFromMeta(o.meta).find((e) => e.contract === policy && e.name === ex.event.name);
+    const got = (found?.data as { wasm_hash?: string } | undefined)?.wasm_hash;
+    if (got !== u.to.wasmSha256) {
+      mismatches.push(`policy upgrade ${ex.hash}: upgraded event wasm_hash ${got}, expected ${u.to.wasmSha256}`);
+      return [recorded];
+    }
+  } else {
+    fallbacks.push(`${ex.hash}: ${o.source}, ${o.note}; upgrade event not checked`);
+  }
+  log('verify.policyUpgrade', { tx: ex.hash, from: recorded, to: u.to.wasmSha256, source: o.source });
+  return [recorded, u.to.wasmSha256];
 }
 
 async function checkEntry(p: ProofsFileT['proofs'][number], mismatches: string[]): Promise<void> {
@@ -100,8 +136,9 @@ async function main(): Promise<void> {
     }
   }
 
-  const expected: [string, string, string][] = [
-    ['policy', policy, file.contracts.policy.v2WasmHash],
+  const policyWasms = await acceptedPolicyWasms(policy, file.contracts.policy.v2WasmHash, mismatches, fallbacks);
+  const expected: [string, string, string | string[]][] = [
+    ['policy', policy, policyWasms],
     ['registry', file.contracts.registry.id, file.contracts.registry.wasmHash],
     ['OZ threshold policy', file.contracts.threshold, file.contracts.thresholdWasm],
     ['OZ Ed25519 verifier', file.contracts.verifier, OZ.verifierWasm],
@@ -109,7 +146,8 @@ async function main(): Promise<void> {
   ];
   for (const [name, id, want] of expected) {
     const x = await executableOf(id);
-    if (x.wasmHash !== want) mismatches.push(`${name} runs ${x.wasmHash}, expected ${want}`);
+    const wants = typeof want === 'string' ? [want] : want;
+    if (!wants.includes(x.wasmHash)) mismatches.push(`${name} runs ${x.wasmHash}, expected ${wants.join(' or ')}`);
     // An archived instance would need a restore before the proofs could be replayed.
     if (x.liveUntilLedgerSeq < x.latestLedger) mismatches.push(`${name} instance archived (liveUntil ${x.liveUntilLedgerSeq})`);
     log('verify.contract', { name, id, wasmHash: x.wasmHash, liveUntilLedgerSeq: x.liveUntilLedgerSeq, ledgersLeft: x.liveUntilLedgerSeq - x.latestLedger });

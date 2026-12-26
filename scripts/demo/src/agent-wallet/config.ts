@@ -4,7 +4,7 @@ import { ROOT } from '../config.ts';
 /** Canonical Doppel testnet deployment (deployments/testnet.json); this run deploys no Doppel contract. */
 export const DOPPEL = {
   policy: 'CCK74XVRU4D6YKSYXQW4ZP7MEKPUUQCOM53AVPIJOF3HJ2LKPKH3A5YF',
-  policyWasm: 'ac17fb9372f42d1a1260d0353118c5140b3cb37cc9726eacd8cef1a3c546286a',
+  policyWasm: '89072c7f3535d48dcf94300d8fd2838a11a5554b55daee589c9ccc2cc6755ad0',
   registry: 'CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE',
   registryWasm: 'efd895ee266fb84c9521a70c4bc3a258bc2d21dbf730407fcbc0e4e04b3f0ffc',
 } as const;

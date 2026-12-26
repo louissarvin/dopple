@@ -4,11 +4,11 @@ This is how `doppel-policy` and `doppel-registry` get from a git tag to a wasm t
 
 ## Where things stand
 
-The canonical testnet pair (`CCK74XVR...A5YF`, `CDT4WYV3...COGE`) was built locally with Stellar CLI 30.1.0 and rustc 1.100.1 and carries no source metadata. The Stellar Registry lists both under `unverified/doppel-policy` and `unverified/doppel-registry` at version 0.2.0. Stellar Expert shows no badge. What can be shown today:
+The canonical testnet pair (`CCK74XVR...A5YF`, `CDT4WYV3...COGE`) was built locally with Stellar CLI 30.1.0 and rustc 1.100.1. The registry carries no source metadata. The policy was upgraded in place to 0.2.1 on 2026-12-26, a wasm built in the pinned image that records `bldimg`, `bldopt` and `source_repo`. The Stellar Registry lists them as `unverified/doppel-policy` 0.2.1 and `unverified/doppel-registry` 0.2.0. Stellar Expert shows no badge. What can be shown today:
 
 - This repository rebuilds the deployed bytes: CI does it on every push (see below).
 - The [Soroban Verifier](https://sv.blocksmith.co/query) rebuilt the policy, the registry and `doppel-allowlist` (`CAKHK5I3...E7D3`) from uploaded source and published `verified` on 2026-12-25 (step 8; ids in `deployments/testnet.json` `.contracts.*.sourceVerification`).
-- A policy upgrade to 0.2.1 is proposed (`.contracts.policy.pendingUpgrade`, executable from ledger 6,449,096 to 6,466,376). Its wasm `89072c7f...` records `bldimg`, `bldopt` and `source_repo`, but no `source_sha256` or `source_uri`. `check-deployed.sh` requires the proposed wasm to rebuild from the commit while the upgrade is pending, and `sep58-verify.sh` accepts a wasm without `source_sha256` when `ALLOW_NO_SOURCE_SHA=1`. Once the upgrade runs, the new live wasm needs its own Soroban Verifier submission.
+- The policy's 0.2.1 wasm `89072c7f...` (live since `execute_upgrade` at ledger 6,449,467, `proofs/policy-upgrade.json`) records `bldimg`, `bldopt` and `source_repo`, but no `source_sha256` or `source_uri`. `check-deployed.sh` rebuilds it from this commit's source archive with its meta replayed (`sep58-verify.sh` with `ALLOW_NO_SOURCE_SHA=1`, which skips the archive hash check only when the wasm records none). While an upgrade is pending (`.contracts.<c>.pendingUpgrade`), it instead requires the proposed wasm to rebuild from the commit.
 
 ## Two ways to verify, one wasm
 
@@ -84,8 +84,8 @@ Artifact attestations are free only for public repositories (private ones need G
    - Settings, Rules, Rulesets: a tag ruleset for `contracts-v*` that restricts creation, update and deletion to maintainers. A release tag is what the attestation vouches for.
    - Optional: repository variable `CONTRACTS_HOME_DOMAIN`, only if that domain serves a `stellar.toml` for the project.
    - Add the topic `stellar-cli-plugin`. `stellar plugin search` finds plugins through GitHub, and `packages/cli` ships the `stellar-doppel` plugin.
-2. **Check CI on `main`.** All jobs should pass on the first push. The reproducible-wasm job prints `ok doppel-policy ac17fb93... (no source meta; this commit builds the same bytes)` and the same for the registry.
-3. **Bump the version.** Set `binver` in both `contractmeta!` calls to the release version, for example `0.3.0`. Version 0.2.0 is taken in the Stellar Registry by the bytes without source meta, and the registry refuses a second hash for the same version. This changes contract source, so the reproducible-wasm job fails on `main` until step 6 lands. Keep steps 3 to 6 short.
+2. **Check CI on `main`.** All jobs should pass on the first push. The reproducible-wasm job prints `ok doppel-policy 89072c7f... rebuilt from this commit with its recorded meta` and `ok doppel-registry efd895ee... (no source meta; this commit builds the same bytes)`.
+3. **Bump the version.** Set `binver` in both `contractmeta!` calls to the release version, for example `0.3.0`. Versions 0.2.0 and, for the policy, 0.2.1 are taken in the Stellar Registry, and the registry refuses a second hash for the same version. This changes contract source, so the reproducible-wasm job fails on `main` until step 6 lands. Keep steps 3 to 6 short.
 4. **Tag.** `git tag contracts-v0.3.0 <commit on main> && git push origin contracts-v0.3.0`. The release workflow builds, rebuilds, attests and publishes the GitHub release.
 5. **Check the release from your laptop** before deploying anything:
    ```bash
@@ -108,14 +108,14 @@ Artifact attestations are free only for public repositories (private ones need G
    stellar registry publish --wasm doppel-registry_v0.3.0.wasm --wasm-name unverified/doppel-registry --binver 0.3.0 --source-account doppel-admin --network testnet
    ```
    To publish from CI instead, use a dedicated publisher key under new names, then create an environment `testnet-registry` (required reviewers, deployment tags `contracts-v*`), store the key there as `REGISTRY_PUBLISH_SECRET_KEY`, change `name_prefix` in the workflow if needed, and run the workflow by hand with `publish_testnet` ticked.
-8. **Third-party check.** The [Soroban Verifier](https://sv.blocksmith.co/docs/quick-start/submit-with-curl) (57Blocks, listed in stellar/ecosystem-resources) rebuilds contracts from `bldimg`, `source_uri` and `source_sha256`, or from a source archive you upload. Done for the current wasm on 2026-12-25: its preflight reported `missing_fields: ["source_sha256","source_uri"]` for all three contracts, so we uploaded the source (`git archive 57267a7:contracts` for policy and registry, `contracts/` without `target`, `fuzz`, `tools` and `test_snapshots` for the allowlist) with `bldopt: ["--package=<crate>"]`, ran a `dry_run: true` job for each, then published. All three are `verified` at `/api/verification/v1/wasms/<wasm_hash>.json`. Submitting accepts the verifier's terms, and a published report is permanent. Repeat this for every newly deployed wasm, including the 0.2.1 policy once it is live; a release wasm with `source_uri` needs no upload.
+8. **Third-party check.** The [Soroban Verifier](https://sv.blocksmith.co/docs/quick-start/submit-with-curl) (57Blocks, listed in stellar/ecosystem-resources) rebuilds contracts from `bldimg`, `source_uri` and `source_sha256`, or from a source archive you upload. Done for the current wasm on 2026-12-25: its preflight reported `missing_fields: ["source_sha256","source_uri"]` for all three contracts, so we uploaded the source (`git archive 57267a7:contracts` for policy and registry, `contracts/` without `target`, `fuzz`, `tools` and `test_snapshots` for the allowlist) with `bldopt: ["--package=<crate>"]`, ran a `dry_run: true` job for each, then published. All three are `verified` at `/api/verification/v1/wasms/<wasm_hash>.json`. Submitting accepts the verifier's terms, and a published report is permanent. Repeat this for every newly deployed wasm; the 0.2.1 policy was submitted the same way from `git archive 4625528:contracts` on 2026-12-26 (`.contracts.policy.sourceVerification`). A release wasm with `source_uri` needs no upload.
 9. **Update the docs** (`README.md` "Source verification", `contracts/README.md`, `deployments/testnet.json` `sourceVerification`) with the new hashes and verifier results once the new pair is live.
 
 ## Checked before publishing (2026-12-24, local, no GitHub)
 
 | Check | Result |
 |---|---|
-| `contracts-build.sh` in the pinned amd64 image, plain build of commit `57267a7` | policy `ac17fb93...286a`, registry `efd895ee...0ffc`: the deployed bytes |
+| `contracts-build.sh` in the pinned amd64 image, plain build of commit `57267a7` | policy `ac17fb93...286a`, registry `efd895ee...0ffc`: the deployed bytes (the policy's until its 0.2.1 upgrade) |
 | Same with the arm64 manifest of the same tag | the same two hashes, so the build does not depend on host architecture |
 | `check-deployed.sh` against testnet | both contracts `ok`, fetched by id |
 | Release-style build with all meta (placeholder `github:example-owner/doppel`, arm64 image) | meta recorded in the order above; `sep58-verify.sh` rebuilt both byte-identical |
