@@ -25,7 +25,7 @@ Poisoners grind an address that shares the first or last characters of someone y
 > - **What:** a firewall against address poisoning on Stellar. A mainnet indexer finds poisoners, a testnet registry lists them, and an OpenZeppelin smart-account policy makes the wallet refuse a lookalike or a listed address.
 > - **Live demo:** [doppel-stellar.vercel.app](https://doppel-stellar.vercel.app) (API: [doppel-stellar-api.vercel.app](https://doppel-stellar-api.vercel.app/healthz)). It runs on free tiers: the web app and API on Vercel Hobby, Postgres on Neon Free, and the mainnet indexer as a [GitHub Actions job](.github/workflows/worker.yml) scheduled every 15 minutes. GitHub's free scheduler starts it every few hours rather than every 15 minutes (runs on 2026-12-25/26 were 4 to 6 hours apart), and each run indexes from the saved cursor for up to 8 minutes, so the radar trails mainnet by a few hours. The hosted check compares against the last 12 hours of payments plus the on-chain registry (the local stack keeps 30 days). The hosted stack holds no signing key and writes nothing on chain.
 > - **Run:** `cp .env.example .env` (set `POSTGRES_PASSWORD`), `docker compose up -d --build`, then `bun install && cd web && bun run dev`.
-> - **Click:** on http://localhost:3200, open **Check an address** and press **Try a real poisoning case**, then **Run check** (BLOCK); open **Watch the live radar** for "On chain now"; open `/protect` to try the wallet guard and a passkey smart account (the passkey part needs an OZ Channels key, see [AGENTS.md](AGENTS.md#optional-the-passkey-smart-account-test)).
+> - **Click:** on http://localhost:3200, open **Check an address** and press **Try a real poisoning case**, then **Run check** (BLOCK); open **Watch the live radar** for "On chain now"; open `/agents` and press **Run on testnet** to watch an agent wallet pay and refuse, live; open `/protect` to try the wallet guard and a passkey smart account (the passkey part needs an OZ Channels key, see [AGENTS.md](AGENTS.md#optional-the-passkey-smart-account-test)).
 > - **Check it with nothing installed:**
 >   - A payment the policy refused on chain: [`0754eea3`](https://stellar.expert/explorer/testnet/tx/0754eea3bc83cb8f4d286bebe0dc061d89ab89bde89fd2585c51f7d0bc0c01ef) failed with `#3903` KnownPoisoner, so no money moved.
 >   - The deployed contracts match this source byte for byte (third-party rebuild): `curl -s https://sv.blocksmith.co/api/verification/v1/wasms/89072c7f3535d48dcf94300d8fd2838a11a5554b55daee589c9ccc2cc6755ad0.json | jq -r '.source_code_verifications[0].status'` prints `verified` (policy; registry and allowlist under [Live deployment](#live-deployment)).
@@ -88,7 +88,7 @@ Wallets that warn at all compare the first four and last four characters. Most r
 6. **Wallet guard for classic wallets.** [`@doppel/swk`](packages/swk/README.md) wraps any Stellar Wallets Kit module, so Varial (formerly Freighter), xBull, Hana and the rest refuse to sign a lookalike payment.
 7. **CLI plugin.** [`stellar doppel`](packages/cli/README.md) checks before `stellar token transfer`; the exit code is the verdict.
 8. **Loss verifier.** [`scripts/verify-losses`](scripts/verify-losses/README.md) proves each claimed loss from raw ledger files.
-9. **Web app.** [`web`](web/README.md): check an address, watch the live radar, try the wallet guard and a passkey smart account on testnet.
+9. **Web app.** [`web`](web/README.md): check an address, watch the live radar, try the wallet guard and a passkey smart account on testnet, and run an agent wallet live in the browser (`/agents`).
 
 The same check is also packaged for agents that pay ([`@doppel/agent`](packages/agent/README.md): an x402 hook and an MPP wrapper), and as a read-only MCP server any MCP agent can call before it pays ([`@doppel/mcp`](packages/mcp/README.md): `check_recipient`, `check_transaction_xdr`, `registry_status`). It is one more consumer of the rule above, not a separate product.
 
@@ -97,6 +97,8 @@ The same check is also packaged for agents that pay ([`@doppel/agent`](packages/
 Agents are already poisoning targets: of eight x402 accounts on Stellar that [Fizzl checked in October 2026](https://fizzl.eu/research/x402-stellar-payments-october-2026/), four got a 4+4 lookalike 0.0001 XLM payment 10 to 15 seconds after their first transaction (none had paid one yet). The x402 facilitator [confirms the amount and recipient match the payment requirements](https://developers.stellar.org/docs/build/agentic-payments/x402/built-on-stellar), which says nothing about whether the recipient is a lookalike. A lookalike payment can also sit inside any budget, so a spending limit alone does not stop it.
 
 Doppel's agent wallet is an OZ v0.8 smart account (the `c514d35e...` build Smart Account Kit recommends) where the agent key may only call the XLM SAC, under [threshold(1), Doppel, OZ spending limit of 5 XLM per 17,280 ledgers, about a day]. A second wallet adds Doppel's own allowlist policy ([`contracts/doppel-allowlist`](contracts/doppel-allowlist/src/lib.rs)), because OZ v0.8.0 ships none: the agent can pay only recipients the owner approved, and only the owner's rule can add one. The budget, the XLM-only scope, the merchant allowlist and the poisoner and lookalike check all run in the wallet's own `__check_auth`, so a compromised agent key cannot skip them. `doppelX402` and `doppelMpp` check the same merchant list before signing, as an early fail, and add a per-payment cap, which is client-side only. Details: [`scripts/demo/src/agent-wallet`](scripts/demo/src/agent-wallet/README.md), proofs in [`proofs/agent-wallet.json`](proofs/agent-wallet.json) and [`proofs/agent-allowlist.json`](proofs/agent-allowlist.json).
+
+To see it without installing anything, open `/agents` in the web app and press **Run on testnet**. The browser makes throwaway keys, deploys a fresh wallet with all four policies on one agent rule, sends the 7 transactions that should land and simulates the 3 the wallet refuses (`#3903`, `#3221`, `#3930`), linking each refusal to its recorded failed transaction. Measured on 2026-12-27: about 48 seconds and 0.22 testnet XLM in fees. OZ runs a rule's policies in contract-address order and the allowlist comes first, so the runner starts with the poisoner on the owner's allowlist, as if copied from a poisoned history; Doppel still refuses it.
 
 In plain terms:
 
@@ -438,7 +440,7 @@ Our own reproducible-build scripts and the release workflow are in [docs/RELEASE
 |---|---|
 | [`contracts/`](contracts/README.md) | `doppel-policy`, `doppel-registry`, `doppel-allowlist`, `doppel-match`, fuzz targets, lookalike grinder |
 | [`backend/`](backend/README.md) | Indexer, detector, vetting, attestor, keepalive, `/v1` API, relay |
-| [`web/`](web/README.md) | TanStack Start app: `/`, `/check`, `/radar`, `/protect` |
+| [`web/`](web/README.md) | TanStack Start app: `/`, `/check`, `/radar`, `/protect`, `/agents` |
 | [`packages/check/`](packages/check/README.md) | Matching rule and verdict table, shared vectors |
 | [`packages/swk/`](packages/swk/README.md) | Stellar Wallets Kit guard |
 | [`packages/agent/`](packages/agent/README.md) | The same guard for agents that pay (x402, MPP) |
@@ -502,10 +504,12 @@ bun run typecheck && bun run lint
 
 All captured on 2026-12-24 (root and web at 09:50 UTC, contracts earlier that day with no contract changes since). `bun run test` runs every suite through `scripts/test-all.ts` and prints `N/8 suites passed` (8 since `@doppel/mcp` joined on 2026-12-25; root re-run then), so one failure no longer hides the suites after it.
 
-The web app's dependencies are pinned to exact versions, and the root `bun.lock` is the only lockfile, so a fresh `bun install` gets the tested versions; per the team's run, a clean clone passed all 64 end-to-end tests. End to end against the real backend and testnet: [docs/E2E_REPORT.md](docs/E2E_REPORT.md) (64 of 64 Playwright tests passing on dev and production builds with 0 retries, 1 skipped (the opt-in passkey spec), every listed issue fixed, the wallet-guard testnet test at 2 of 2, latency before and after the backend fix, open issues). Opt-in and live, because they spend testnet funds or relay fair-use fees (the passkey test also needs `CHANNELS_API_KEY`, see [AGENTS.md](AGENTS.md#optional-the-passkey-smart-account-test)):
+The web app's dependencies are pinned to exact versions, and the root `bun.lock` is the only lockfile, so a fresh `bun install` gets the tested versions; per the team's run, a clean clone passed all 64 end-to-end tests (72 passed and 2 opt-in skips on 2026-12-27, after /agents was added). End to end against the real backend and testnet: [docs/E2E_REPORT.md](docs/E2E_REPORT.md) (64 of 64 Playwright tests passing on dev and production builds with 0 retries, 1 skipped (the opt-in passkey spec), every listed issue fixed, the wallet-guard testnet test at 2 of 2, latency before and after the backend fix, open issues). Opt-in and live, because they spend testnet funds or relay fair-use fees (the passkey test also needs `CHANNELS_API_KEY`, see [AGENTS.md](AGENTS.md#optional-the-passkey-smart-account-test)):
 
 ```sh
 cd web && bun run test:wallet    # classic wallet through withDoppel, signs a testnet payment
+cd web && bun run test:agents                       # /agents runner in Bun, live testnet (friendbot XLM)
+cd web && E2E_AGENTS=1 bun run test:agents:browser  # presses Run on /agents in Chrome, live testnet
 cd web && E2E_PASSKEY=1 bun run test:passkey   # passkey smart account through /wallet/relay, live testnet
 ```
 
