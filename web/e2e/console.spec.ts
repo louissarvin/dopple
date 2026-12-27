@@ -12,6 +12,7 @@ const ROUTES = [
   `/radar/poisoner/${fx.poisonerDetail}`,
   `/radar/campaign/${fx.campaignId}`,
   '/protect',
+  '/agents',
 ]
 
 for (const path of ROUTES) {

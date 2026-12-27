@@ -25,6 +25,7 @@ A TanStack Start app over the Doppel backend and the testnet contracts. Every ba
 | `/radar/poisoner/$address` | One poisoner: funder, merge target, every dust event, and its registry entry read from chain |
 | `/radar/campaign/$id` | One funder ring |
 | `/protect` | Connect a testnet wallet through Stellar Wallets Kit wrapped by `withDoppel`, and try to pay a listed poisoner or a safe account. A passkey smart account (Smart Account Kit, [threshold, Doppel]) can be created and paid from on the same page (see below) |
+| `/agents` | Runs an agent wallet in the browser on testnet: throwaway keys in the tab, one rule with the Doppel allowlist, threshold, Doppel policy and an OpenZeppelin spending limit. Refusals come from simulation and link to the recorded on-chain failures, which the server re-reads from testnet. Snippets for `@doppel/agent` and `@doppel/mcp` come from their READMEs |
 
 Screenshots are in [`../docs/screenshots`](../docs/screenshots) and the root [README](../README.md#screenshots).
 

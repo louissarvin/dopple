@@ -13,6 +13,7 @@ const ROUTES: Array<[string, string]> = [
   ['radar-poisoner', `/radar/poisoner/${fx.poisonerDetail}`],
   ['radar-campaign', `/radar/campaign/${fx.campaignId}`],
   ['protect', '/protect'],
+  ['agents', '/agents'],
 ]
 
 const overflow = (page: Page) =>

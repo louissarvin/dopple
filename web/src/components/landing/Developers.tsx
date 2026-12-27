@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { motion } from 'motion/react'
 import { useState } from 'react'
 import GradientBand from '@/components/fx/GradientBand'
@@ -124,6 +125,16 @@ export default function Developers() {
               <Code code={tab.code} file={tab.file} />
             </div>
             <p className="mt-4 px-1 text-[14px] text-fg-3">{tab.foot}</p>
+            {tab.id === 'agent' ? (
+              <p className="mt-2 px-1 text-[14px]">
+                <Link
+                  to="/agents"
+                  className="text-accent-text underline-offset-4 [@media(hover:hover)]:hover:underline"
+                >
+                  Watch an agent wallet run on testnet
+                </Link>
+              </p>
+            ) : null}
           </div>
         </Rise>
       </Container>

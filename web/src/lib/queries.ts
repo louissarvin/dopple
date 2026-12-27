@@ -16,6 +16,7 @@ import {
   getReportsFn,
   getThreatFn,
 } from './chain.functions'
+import { getAgentProofsFn } from './agentProofs.functions'
 import { run } from './result'
 import type { CampaignsInput, EventsInput, PoisonersInput } from './inputs'
 
@@ -145,4 +146,12 @@ export const policyStoryQuery = () =>
     queryKey: ['doppel', 'policy-story'],
     queryFn: async () => run(getPolicyStoryFn()),
     staleTime: 60 * SECOND,
+  })
+
+export const agentProofsQuery = () =>
+  queryOptions({
+    queryKey: ['doppel', 'agent-proofs'],
+    queryFn: async () => run(getAgentProofsFn()),
+    staleTime: 5 * 60 * SECOND,
+    retry: 1,
   })

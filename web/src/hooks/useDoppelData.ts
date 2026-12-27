@@ -2,6 +2,7 @@ import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
 import type { CheckInput } from '@/lib/inputs'
 import { postCheckFn } from '@/lib/api.functions'
 import {
+  agentProofsQuery,
   campaignQuery,
   campaignsQuery,
   eventsQuery,
@@ -57,3 +58,6 @@ export const useReports = () => useQuery(reportsQuery())
 
 /** Policy and registry settings read from testnet. */
 export const usePolicyStory = () => useQuery(policyStoryQuery())
+
+/** The 13 recorded agent wallet transactions, re-read from testnet on the server. */
+export const useAgentProofs = () => useQuery(agentProofsQuery())

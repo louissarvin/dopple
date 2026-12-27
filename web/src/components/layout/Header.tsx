@@ -74,8 +74,8 @@ const MENUS: Array<Menu> = [
       },
       {
         key: 'agent',
-        title: 'Agent guards',
-        desc: 'x402 and MPP stop before signing',
+        title: 'Agent wallet',
+        desc: 'Live testnet run, x402 and MCP',
         icon: 'agent',
       },
     ],
@@ -132,9 +132,10 @@ function ItemLink({
       return <Link to="/radar" search={{ tab: 'campaigns' }} {...common} />
     case 'check':
       return <Link to="/check" {...common} />
+    case 'agent':
+      return <Link to="/agents" {...common} />
     case 'devkit':
     case 'cli':
-    case 'agent':
       return <Link to="/" hash="developers" {...common} />
   }
 }

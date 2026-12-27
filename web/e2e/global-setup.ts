@@ -23,7 +23,7 @@ async function warmUp(baseURL: string) {
   if (process.env.E2E_NO_WARMUP) return
   const browser = await chromium.launch({ channel: 'chrome' })
   const page = await browser.newPage()
-  for (const path of ['/', '/check', '/radar', '/radar?tab=campaigns', '/protect']) {
+  for (const path of ['/', '/check', '/radar', '/radar?tab=campaigns', '/protect', '/agents']) {
     await page.goto(baseURL + path, { timeout: 120_000 }).catch(() => {})
     await page.waitForLoadState('networkidle', { timeout: 60_000 }).catch(() => {})
   }
