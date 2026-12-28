@@ -143,7 +143,14 @@ export const feedRoutes: FastifyPluginCallback = (app: FastifyInstance, _opts, d
         poisoner;
       // Reports to a superseded registry and suppressed addresses never count as listed.
       const current = reportRegistry === REGISTRY_CONTRACT_ID;
-      const listed = !suppressedAt && current && expiresLedger !== null && !!registryState && expiresLedger >= registryState.ledger;
+      const reported = !suppressedAt && current && expiresLedger !== null && !!registryState && expiresLedger >= registryState.ledger;
+      // A node without its own attestor still replays the canonical registry; same rule as the on-chain count.
+      const replayed = reported || suppressedAt ? null : await prismaQuery.registryListing.findUnique({
+        where: { contractId_address: { contractId: REGISTRY_CONTRACT_ID, address: p.address } },
+        select: { expires: true, replay: { select: { ledger: true, paused: true } } },
+      });
+      const onChain = !!replayed && !replayed.replay.paused && replayed.expires >= replayed.replay.ledger;
+      const listed = reported || onChain;
       const status = suppressedAt ? 'suppressed' : listed ? 'listed' : holdReason ? 'held' : vettedAt ? 'pending' : 'vetting';
       return ok(reply, {
         ...rest,
@@ -154,7 +161,7 @@ export const feedRoutes: FastifyPluginCallback = (app: FastifyInstance, _opts, d
           holdReason,
           suppressed: suppressedAt ? { at: suppressedAt, reason: suppressedReason } : null,
           txHash: current ? reportTxHash : null,
-          expiresLedger: current ? expiresLedger : null,
+          expiresLedger: current && reported ? expiresLedger : onChain ? replayed!.expires : current ? expiresLedger : null,
           variant: current ? reportVariant : null,
           reportedAt: current ? reportedAt : null,
           contract: REGISTRY_CONTRACT_ID,

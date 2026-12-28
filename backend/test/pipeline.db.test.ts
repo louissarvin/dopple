@@ -201,6 +201,42 @@ describe.skipIf(!TEST_DB)('pipeline against Postgres (recorded census loss #8 an
     expect(missing.statusCode).toBe(404);
   });
 
+  test('GET /v1/poisoners/:address: a node without its own attestor reads the replayed canonical registry', async () => {
+    const LEDGER = 6_500_000;
+    const get = async () => (await app.inject({ method: 'GET', url: `/v1/poisoners/${LOOKALIKE}` })).json().data.registry;
+    const before = await get();
+    expect(before.listed).toBe(false);
+    await prismaQuery.registryReplay.upsert({
+      where: { contractId: REGISTRY_CONTRACT_ID },
+      create: { contractId: REGISTRY_CONTRACT_ID, cursor: 'test', lastEventId: 'test', ledger: LEDGER, sawDeploy: true },
+      update: { ledger: LEDGER, paused: false },
+    });
+    const key = { contractId_address: { contractId: REGISTRY_CONTRACT_ID, address: LOOKALIKE } };
+    try {
+      await prismaQuery.registryListing.upsert({
+        where: key,
+        create: { contractId: REGISTRY_CONTRACT_ID, address: LOOKALIKE, expires: LEDGER + 100 },
+        update: { expires: LEDGER + 100 },
+      });
+      expect(await get()).toMatchObject({ status: 'listed', listed: true, expiresLedger: LEDGER + 100, txHash: null });
+      // Expired on chain: not listed.
+      await prismaQuery.registryListing.update({ where: key, data: { expires: LEDGER - 1 } });
+      expect((await get()).listed).toBe(false);
+      // Paused registry: nothing counts as listed.
+      await prismaQuery.registryListing.update({ where: key, data: { expires: LEDGER + 100 } });
+      await prismaQuery.registryReplay.update({ where: { contractId: REGISTRY_CONTRACT_ID }, data: { paused: true } });
+      expect((await get()).listed).toBe(false);
+      // Suppressed locally: never listed, whatever the chain says.
+      await prismaQuery.registryReplay.update({ where: { contractId: REGISTRY_CONTRACT_ID }, data: { paused: false } });
+      await prismaQuery.poisoner.update({ where: { address: LOOKALIKE }, data: { suppressedAt: new Date(), suppressedReason: 'test' } });
+      expect(await get()).toMatchObject({ status: 'suppressed', listed: false });
+    } finally {
+      await prismaQuery.poisoner.update({ where: { address: LOOKALIKE }, data: { suppressedAt: null, suppressedReason: null } });
+      await prismaQuery.registryListing.deleteMany({ where: { contractId: REGISTRY_CONTRACT_ID, address: LOOKALIKE } });
+      await prismaQuery.registryReplay.deleteMany({ where: { contractId: REGISTRY_CONTRACT_ID, cursor: 'test' } });
+    }
+  });
+
   describe('reporting gate (doppel/07 H1-H3)', () => {
     const D3_POISONER = 'GCHJOT7PXE3B2FMVTRDKP5Y2U2FQ4K3ZH22PK5K5XVYNG63TANE4MNUC';
     const GCWB3 = 'GCWB3T4MQEGXN6SYLRS35IRQSBA7P5GKYVGXNAJQXM6WIRVIIY6SXDJL';

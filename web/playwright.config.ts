@@ -25,7 +25,8 @@ export default defineConfig({
   },
   projects: [{ name: 'chrome', use: { ...devices['Desktop Chrome'], channel: 'chrome' } }],
   webServer: {
-    command: `bunx vite dev --port ${PORT} --strictPort`,
+    // --bypass-lock: Vite 8 refuses a second dev server for the same project, e.g. next to `bun run dev`.
+    command: `bunx vite dev --port ${PORT} --strictPort --bypass-lock`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: true,
     timeout: 180_000,
