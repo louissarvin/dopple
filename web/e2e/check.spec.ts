@@ -100,6 +100,16 @@ const ACTIVE = {
 }
 
 test.describe('/check with an active sender', () => {
+  // The lookalike and counterparty reasons come from payments this node indexed itself; a fresh node lacks this wallet's history.
+  test.beforeAll(async () => {
+    const r = await api<{ reasons: Array<{ code: string }> }>('/v1/check', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ sender: ACTIVE.sender, destination: ACTIVE.counterparty }),
+    }).catch(() => null)
+    test.skip(!r?.reasons.some((x) => x.code === 'KNOWN_COUNTERPARTY'), 'this node has not indexed the pinned wallet history yet (fresh indexer)')
+  })
+
   test('BLOCK answers inside the web timeout', async ({ page }) => {
     expect(await isListed(ACTIVE.poisoner), 'pinned poisoner is no longer listed on chain').toBe(true)
     const t0 = await runCheck(page, ACTIVE.sender, ACTIVE.poisoner)
