@@ -1,6 +1,6 @@
 # Address-poisoning losses, proven from raw ledgers
 
-Generated 2026-12-24T06:11:06.049Z by `scripts/verify-losses` (@stellar/stellar-sdk 17.5.0, bun 1.4.4).
+Generated 2026-12-28T10:08:54.816Z by `scripts/verify-losses` (@stellar/stellar-sdk 17.5.0, bun 1.4.4).
 
 Source: the public Stellar data lake at https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet (config https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.1/stellar/ledgers/pubnet/.config.json, sha256 `9d702724e906490c`). No Horizon, RPC or explorer data is used. Ledger numbers, addresses and amounts in the inputs are claims; each one is checked against the ledger file.
 

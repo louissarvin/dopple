@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T06:11:06.049Z",
+ "generatedAt": "2026-12-28T10:08:54.816Z",
  "tool": {
   "script": "scripts/verify-losses",
   "stellarSdk": "17.5.0",
@@ -93,7 +93,7 @@
     "key": "FC325DFF--63808000-63871999/FC31824C--63864243.xdr.zst",
     "sha256": "295ffab1578166a01c9dd841a2c34577bb2b95c9c726d3e8dcee60e32aa50209",
     "bytes": 353762,
-    "coreVersion": null
+    "coreVersion": "stellar-core 27.0.0 (7696c069d720fb450caeae940769b0a78a157363)"
    },
    "ledgerInfo": {
     "hash": "06c3bc074f7db82c069838ed1ee49fe5feb3aebc23bb3188b466e0cdfe198991",
@@ -170,7 +170,7 @@
     "key": "FC325DFF--63808000-63871999/FC318235--63864266.xdr.zst",
     "sha256": "8de0d1e0fdcc4d88e5193cdca0b2fe96b8a8eabb2591b16c1929914b4c4c811c",
     "bytes": 226361,
-    "coreVersion": null
+    "coreVersion": "stellar-core 27.0.0 (7696c069d720fb450caeae940769b0a78a157363)"
    },
    "ledgerInfo": {
     "hash": "dcaaec00c2a67d0fdd55b2d1ebccc5ee7199857378b0ed4e561b9a03215b6817",
@@ -247,7 +247,7 @@
     "key": "FC3163FF--63872000-63935999/FC30A0A6--63922009.xdr.zst",
     "sha256": "db09f04a1a756c7c4ca3e64ac5841ace81cedbaea47cc34b6eeaac3bc0d7b134",
     "bytes": 187021,
-    "coreVersion": null
+    "coreVersion": "stellar-core 27.0.0 (7696c069d720fb450caeae940769b0a78a157363)"
    },
    "ledgerInfo": {
     "hash": "e668a7345013096dc9981707438b83d0902be49a39dca13ca77a7049f57440f9",
@@ -324,7 +324,7 @@
     "key": "FC5A67FF--61184000-61247999/FC5973A7--61246552.xdr.zst",
     "sha256": "162c5a9a126694ed9eba9441ecae77237307a15a6c98b8af7d4ddc26ae97ffdd",
     "bytes": 134696,
-    "coreVersion": null
+    "coreVersion": "stellar-core 25.0.0 (e9748b05a70d613437a52c8388dc0d8e68149394)"
    },
    "ledgerInfo": {
     "hash": "b477402bad221bcbf81d3d1bb0488cfcb736eeb193defabb8eed74bd33cdbfb0",
@@ -401,7 +401,7 @@
     "key": "FC5A67FF--61184000-61247999/FC597366--61246617.xdr.zst",
     "sha256": "e1d301f28f295b7f45e4fbcf25c31d8596e078f87925615be50a263a16095286",
     "bytes": 184351,
-    "coreVersion": null
+    "coreVersion": "stellar-core 25.0.0 (e9748b05a70d613437a52c8388dc0d8e68149394)"
    },
    "ledgerInfo": {
     "hash": "ac67e5f99f7d82a8682516e85db476ad17c4a0a40d3bbd6b5a9a6e4c153d9337",
@@ -478,7 +478,7 @@
     "key": "FC3933FF--63360000-63423999/FC38A47B--63396740.xdr.zst",
     "sha256": "81bbcc5d4c39550f0c67b129992a6d063e6cb50f281e22ffaf1bf64527f617d8",
     "bytes": 160464,
-    "coreVersion": null
+    "coreVersion": "stellar-core 27.0.0 (7696c069d720fb450caeae940769b0a78a157363)"
    },
    "ledgerInfo": {
     "hash": "052849c9887a8521194109a04192278af5a7a05add8ce5e7acb84de94ce3a1d6",
@@ -555,7 +555,7 @@
     "key": "FC46DFFF--62464000-62527999/FC460A5F--62518688.xdr.zst",
     "sha256": "6d2fd8e53f28316cdfa2dbc75ae1e88a021726329c6248182bd8bb6206e33095",
     "bytes": 197499,
-    "coreVersion": null
+    "coreVersion": "stellar-core 26.0.0 (8e43a2d3b83ee48fd1a2507ea727a21ab9fc8c23)"
    },
    "ledgerInfo": {
     "hash": "dd1097b2946ce8b18b1836a488a813aa109651b54c05c73f1e2af8d16a401172",
@@ -632,7 +632,7 @@
     "key": "FC3645FF--63552000-63615999/FC360C32--63566797.xdr.zst",
     "sha256": "9aa30e67003a4cbc77ea2859ff956463aa6f72844f223d5bafa62843caa9ca74",
     "bytes": 193049,
-    "coreVersion": null
+    "coreVersion": "stellar-core 27.0.0 (7696c069d720fb450caeae940769b0a78a157363)"
    },
    "ledgerInfo": {
     "hash": "8bd1eeab0fcc8a5892e24f6342207ac3adc21db35e34fcbd3bcd4d1b49505eb0",
@@ -709,7 +709,7 @@
     "key": "FC2E75FF--64064000-64127999/FC2E5DA9--64070230.xdr.zst",
     "sha256": "c4142d449fe24724f1ce6fa7186c89fe0cdb3567adcaffd68112e88b3ea17d9e",
     "bytes": 213499,
-    "coreVersion": null
+    "coreVersion": "stellar-core 28.0.0 (a9b8613218e141ddb89d621e5f04d4c75a149d36)"
    },
    "ledgerInfo": {
     "hash": "dc857c4ea3ebb79b7772da6dd682757a7098702470e752d3ffcfa462e11034b1",
@@ -786,7 +786,7 @@
     "key": "FC2E75FF--64064000-64127999/FC2E5694--64072043.xdr.zst",
     "sha256": "c82cbd2c49fbec883bcb6b6074615650f5b70a0142536d8d9d0d891cadf9715c",
     "bytes": 200053,
-    "coreVersion": null
+    "coreVersion": "stellar-core 28.0.0 (a9b8613218e141ddb89d621e5f04d4c75a149d36)"
    },
    "ledgerInfo": {
     "hash": "83b376a996b969fee77ef24833620b5fd60db34be97afe6a3a617cdca0818a85",
@@ -863,7 +863,7 @@
     "key": "FC2D7BFF--64128000-64191999/FC2CAB8C--64181363.xdr.zst",
     "sha256": "581ec46f55c8e449bba002ee76d81bec4c9630eeb6258a83ee23752059263a5b",
     "bytes": 162223,
-    "coreVersion": null
+    "coreVersion": "stellar-core 28.0.0 (a9b8613218e141ddb89d621e5f04d4c75a149d36)"
    },
    "ledgerInfo": {
     "hash": "68ad8cf76e2fd238dbbd84f71371edb2473f830902d0dc5b042ddc1daf96ce03",
@@ -940,7 +940,7 @@
     "key": "FC3163FF--63872000-63935999/FC314958--63878823.xdr.zst",
     "sha256": "27c8c4460640cc71ef40453130273143a7eafab7726ec4f97bda5bb0bd0928e0",
     "bytes": 223806,
-    "coreVersion": null
+    "coreVersion": "stellar-core 27.0.0 (7696c069d720fb450caeae940769b0a78a157363)"
    },
    "ledgerInfo": {
     "hash": "5360333ff6ffd9aeabab5a46d9da731f415b8da9e533ea869bc6d4f91b04b2be",
@@ -1171,7 +1171,7 @@
     "key": "FC5A67FF--61184000-61247999/FC5973A7--61246552.xdr.zst",
     "sha256": "162c5a9a126694ed9eba9441ecae77237307a15a6c98b8af7d4ddc26ae97ffdd",
     "bytes": 134696,
-    "coreVersion": null
+    "coreVersion": "stellar-core 25.0.0 (e9748b05a70d613437a52c8388dc0d8e68149394)"
    },
    "ledgerInfo": {
     "hash": "b477402bad221bcbf81d3d1bb0488cfcb736eeb193defabb8eed74bd33cdbfb0",
@@ -1248,7 +1248,7 @@
     "key": "FC5A67FF--61184000-61247999/FC597366--61246617.xdr.zst",
     "sha256": "e1d301f28f295b7f45e4fbcf25c31d8596e078f87925615be50a263a16095286",
     "bytes": 184351,
-    "coreVersion": null
+    "coreVersion": "stellar-core 25.0.0 (e9748b05a70d613437a52c8388dc0d8e68149394)"
    },
    "ledgerInfo": {
     "hash": "ac67e5f99f7d82a8682516e85db476ad17c4a0a40d3bbd6b5a9a6e4c153d9337",
@@ -1479,7 +1479,7 @@
     "key": "FC46DFFF--62464000-62527999/FC460A5F--62518688.xdr.zst",
     "sha256": "6d2fd8e53f28316cdfa2dbc75ae1e88a021726329c6248182bd8bb6206e33095",
     "bytes": 197499,
-    "coreVersion": null
+    "coreVersion": "stellar-core 26.0.0 (8e43a2d3b83ee48fd1a2507ea727a21ab9fc8c23)"
    },
    "ledgerInfo": {
     "hash": "dd1097b2946ce8b18b1836a488a813aa109651b54c05c73f1e2af8d16a401172",
@@ -1710,7 +1710,7 @@
     "key": "FC3933FF--63360000-63423999/FC38A47B--63396740.xdr.zst",
     "sha256": "81bbcc5d4c39550f0c67b129992a6d063e6cb50f281e22ffaf1bf64527f617d8",
     "bytes": 160464,
-    "coreVersion": null
+    "coreVersion": "stellar-core 27.0.0 (7696c069d720fb450caeae940769b0a78a157363)"
    },
    "ledgerInfo": {
     "hash": "052849c9887a8521194109a04192278af5a7a05add8ce5e7acb84de94ce3a1d6",
@@ -1787,7 +1787,7 @@
     "key": "FC3645FF--63552000-63615999/FC360C32--63566797.xdr.zst",
     "sha256": "9aa30e67003a4cbc77ea2859ff956463aa6f72844f223d5bafa62843caa9ca74",
     "bytes": 193049,
-    "coreVersion": null
+    "coreVersion": "stellar-core 27.0.0 (7696c069d720fb450caeae940769b0a78a157363)"
    },
    "ledgerInfo": {
     "hash": "8bd1eeab0fcc8a5892e24f6342207ac3adc21db35e34fcbd3bcd4d1b49505eb0",
@@ -2018,7 +2018,7 @@
     "key": "FC325DFF--63808000-63871999/FC31824C--63864243.xdr.zst",
     "sha256": "295ffab1578166a01c9dd841a2c34577bb2b95c9c726d3e8dcee60e32aa50209",
     "bytes": 353762,
-    "coreVersion": null
+    "coreVersion": "stellar-core 27.0.0 (7696c069d720fb450caeae940769b0a78a157363)"
    },
    "ledgerInfo": {
     "hash": "06c3bc074f7db82c069838ed1ee49fe5feb3aebc23bb3188b466e0cdfe198991",
@@ -2095,7 +2095,7 @@
     "key": "FC325DFF--63808000-63871999/FC318235--63864266.xdr.zst",
     "sha256": "8de0d1e0fdcc4d88e5193cdca0b2fe96b8a8eabb2591b16c1929914b4c4c811c",
     "bytes": 226361,
-    "coreVersion": null
+    "coreVersion": "stellar-core 27.0.0 (7696c069d720fb450caeae940769b0a78a157363)"
    },
    "ledgerInfo": {
     "hash": "dcaaec00c2a67d0fdd55b2d1ebccc5ee7199857378b0ed4e561b9a03215b6817",
@@ -2172,7 +2172,7 @@
     "key": "FC3163FF--63872000-63935999/FC314958--63878823.xdr.zst",
     "sha256": "27c8c4460640cc71ef40453130273143a7eafab7726ec4f97bda5bb0bd0928e0",
     "bytes": 223806,
-    "coreVersion": null
+    "coreVersion": "stellar-core 27.0.0 (7696c069d720fb450caeae940769b0a78a157363)"
    },
    "ledgerInfo": {
     "hash": "5360333ff6ffd9aeabab5a46d9da731f415b8da9e533ea869bc6d4f91b04b2be",
@@ -2403,7 +2403,7 @@
     "key": "FC3163FF--63872000-63935999/FC30A0A6--63922009.xdr.zst",
     "sha256": "db09f04a1a756c7c4ca3e64ac5841ace81cedbaea47cc34b6eeaac3bc0d7b134",
     "bytes": 187021,
-    "coreVersion": null
+    "coreVersion": "stellar-core 27.0.0 (7696c069d720fb450caeae940769b0a78a157363)"
    },
    "ledgerInfo": {
     "hash": "e668a7345013096dc9981707438b83d0902be49a39dca13ca77a7049f57440f9",
@@ -2480,7 +2480,7 @@
     "key": "FC2E75FF--64064000-64127999/FC2E5DA9--64070230.xdr.zst",
     "sha256": "c4142d449fe24724f1ce6fa7186c89fe0cdb3567adcaffd68112e88b3ea17d9e",
     "bytes": 213499,
-    "coreVersion": null
+    "coreVersion": "stellar-core 28.0.0 (a9b8613218e141ddb89d621e5f04d4c75a149d36)"
    },
    "ledgerInfo": {
     "hash": "dc857c4ea3ebb79b7772da6dd682757a7098702470e752d3ffcfa462e11034b1",
@@ -2557,7 +2557,7 @@
     "key": "FC2E75FF--64064000-64127999/FC2E5694--64072043.xdr.zst",
     "sha256": "c82cbd2c49fbec883bcb6b6074615650f5b70a0142536d8d9d0d891cadf9715c",
     "bytes": 200053,
-    "coreVersion": null
+    "coreVersion": "stellar-core 28.0.0 (a9b8613218e141ddb89d621e5f04d4c75a149d36)"
    },
    "ledgerInfo": {
     "hash": "83b376a996b969fee77ef24833620b5fd60db34be97afe6a3a617cdca0818a85",
@@ -2634,7 +2634,7 @@
     "key": "FC2D7BFF--64128000-64191999/FC2CAB8C--64181363.xdr.zst",
     "sha256": "581ec46f55c8e449bba002ee76d81bec4c9630eeb6258a83ee23752059263a5b",
     "bytes": 162223,
-    "coreVersion": null
+    "coreVersion": "stellar-core 28.0.0 (a9b8613218e141ddb89d621e5f04d4c75a149d36)"
    },
    "ledgerInfo": {
     "hash": "68ad8cf76e2fd238dbbd84f71371edb2473f830902d0dc5b042ddc1daf96ce03",

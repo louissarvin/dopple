@@ -4,7 +4,7 @@ A runbook for an AI agent or a judge working from a fresh clone of Doppel. Every
 
 ## Hosted demo (nothing to install)
 
-[doppel-stellar.vercel.app](https://doppel-stellar.vercel.app) runs the web app, and [doppel-stellar-api.vercel.app](https://doppel-stellar-api.vercel.app/healthz) the same API as below (try the curl examples against it). Free tiers: Vercel Hobby, Neon Free, and the indexer as `.github/workflows/worker.yml` (`bun run worker:once`, scheduled every 15 minutes, 12 hours of payment history). GitHub starts scheduled runs every few hours in practice, so the radar trails mainnet by a few hours and `healthz` reports `degraded` with a lag of hundreds to thousands of ledgers; that is expected. It holds no signing key.
+[doppel-stellar.vercel.app](https://doppel-stellar.vercel.app) runs the web app, and [doppel-stellar-api.vercel.app](https://doppel-stellar-api.vercel.app/healthz) the same API as below (try the curl examples against it). Free tiers: Vercel Hobby, Neon Free, and the indexer as `.github/workflows/worker.yml` (`bun run worker:once`, scheduled every 15 minutes, 12 hours of payment history). GitHub starts scheduled runs every few hours in practice, so the radar trails mainnet by a few hours and `healthz` reports `degraded` with `secondsSinceUpdate` of a few hours (`lagLedgers` can read 0, because each batch saves the tip it reached); that is expected. It holds no signing key.
 
 The `/agents` page runs an agent wallet live from your browser, with no wallet extension: press **Run on testnet** and it makes throwaway keys in the tab, funds them from friendbot, deploys an OZ smart account with Doppel, adds an agent rule (allowlist, threshold, Doppel, spending limit) and walks through 12 steps. 7 transactions land; a payment to a listed poisoner (`#3903` from Doppel), one over the 5 XLM budget (`#3221`) and one to an unapproved account (`#3930`) are refused in simulation, each linked to its recorded failed transaction. Measured on 2026-12-27: about 48 seconds and 0.22 testnet XLM in fees per run. The policies run in contract-address order and the allowlist comes first, so the runner puts the poisoner on the owner's starting allowlist; the page says so next to that step. The same page re-checks the 13 recorded agent-wallet, allowlist and x402 transactions live.
 
@@ -135,7 +135,7 @@ curl -s -X POST http://127.0.0.1:3702/v1/check -H 'content-type: application/jso
 
 Expect `BLOCK` with `LOOKALIKE`, plus `KNOWN_POISONER` when the poisoner is listed.
 
-Read the canonical testnet registry directly, with no backend. Run it from a directory without a project `.env`; any funded testnet account works as the source, and nothing is signed:
+Read the canonical testnet registry directly, with no backend. It works from any directory (Stellar CLI 30 may print a warning about reading `.env` files from parent directories; it is harmless here); any funded testnet account works as the source, and nothing is signed:
 
 ```bash
 stellar contract invoke --send=no --network testnet \
@@ -172,8 +172,8 @@ Exit 0 is GO, 10 WARN, 20 BLOCK. To call it as `stellar doppel check`, run `cd p
 | `cargo test` | `contracts/` | 144 passed, 0 failed | Stellar CLI 30.x on `PATH`, `wasm32v1-none` target |
 | `bun run test` | `web/` | 85 passed (2026-12-27) | `bun install` |
 | `bun run verify` | repo root | `verify.done` with `"txs":37,"mismatches":[]`, then `agentWallet.verify.done` with `"txs":5`, `agentAllowlist.verify.done` with `"txs":7` and `x402Paid.verify.done` with `"txs":1`, each `"mismatches":[]`, exit 0 | network access to testnet RPC; no keys |
-| `bun run census:verify --census evidence/census/full/results.json` | repo root | `"claims":55,"verified":55,"failed":0` | network access to the AWS public data lake |
-| `bun run test:e2e` | `web/` | 72 passed, 2 skipped, 0 failed (2026-12-27, dev server, `E2E_PORT=3211`; the skips are the opt-in passkey and agents specs). Earlier: 64 of 64 (team run 2026-12-24, dev and production build, 0 retries, 0 flaky, 1 skipped: the opt-in passkey spec; see [docs/E2E_REPORT.md](docs/E2E_REPORT.md)) | backend up, system Chrome; `E2E_PORT` (default 3201) picks the dev-server port, `E2E_OUT` (default `test-results`) the output dir |
+| `bun run census:verify --census evidence/census/full/results.json` | repo root | `"claims":55,"verified":55,"failed":0`; it rewrites `evidence/datalake/VERIFIED.md` and `verified.json` with a fresh `generatedAt` | network access to the AWS public data lake |
+| `bun run test:e2e` | `web/` | 72 passed, 2 skipped, 0 failed (2026-12-27, dev server, `E2E_PORT=3211`; the skips are the opt-in passkey and agents specs). Earlier: 64 of 64 (team run 2026-12-24, dev and production build, 0 retries, 0 flaky, 1 skipped: the opt-in passkey spec; see [docs/E2E_REPORT.md](docs/E2E_REPORT.md)) | backend up, system Chrome; `E2E_PORT` (default 3201) picks the dev-server port, `E2E_OUT` (default `test-results`) the output dir. Playwright starts its own dev server (it may run next to `bun run dev`); for a second stack also pass `DOPPEL_API_URL` (for example `http://127.0.0.1:3712`), otherwise it reads the API on 3702 |
 | `bun run test:wallet` | `web/` | 2 of 2 (team run 2026-12-24); signs a 1 XLM testnet payment from a friendbot-funded key | backend up |
 | `bun run test:agents` | `web/` | 1 of 1 (2026-12-27); opt-in, runs the `/agents` runner module in Bun against testnet and spends friendbot testnet XLM | network access |
 | `E2E_AGENTS=1 bun run test:agents:browser` | `web/` | 1 of 1 (2026-12-27); opt-in, presses Run on `/agents` in a real browser and checks all 7 transactions on chain; spends friendbot testnet XLM | system Chrome |

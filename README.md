@@ -168,7 +168,7 @@ The hosted demo at [doppel-stellar.vercel.app](https://doppel-stellar.vercel.app
 
 ### A. No backend at all
 
-Run these from a directory without a project `.env`. Reads need a source account but sign nothing; any funded testnet account works.
+Run these from any directory (Stellar CLI 30 may warn that it reads `.env` files from parent directories; that is harmless here). Reads need a source account but sign nothing; any funded testnet account works.
 
 ```sh
 R=CDT4WYV32DXYSCIJGKHWXX6LCHFCCJEXWMTFPQU2W4VRNUWHTE7UCOGE
