@@ -12,7 +12,7 @@ Poisoners grind an address that shares the first or last characters of someone y
 ![soroban](https://img.shields.io/badge/soroban--sdk-30.0.0-111111)
 ![OZ](https://img.shields.io/badge/OZ%20smart%20accounts-v0.8.0-111111)
 ![cli](https://img.shields.io/badge/Stellar%20CLI-30.1.0-111111)
-![tests](https://img.shields.io/badge/tests-694%20passing-111111)
+![tests](https://img.shields.io/badge/tests-733%20passing-111111)
 [![CI](https://github.com/louissarvin/dopple/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/louissarvin/dopple/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-111111)](LICENSE)
 
@@ -578,7 +578,7 @@ Detection runs on mainnet data; enforcement runs on testnet contracts. The worke
 | 8 | The API blocks it and passes the real address | `POST /v1/check` (Try it, part B) | `BLOCK` / `GO` |
 | 9 | A guarded transfer fits mainnet limits | `cd contracts && cargo test -p doppel-policy --test policy mainnet_limits -- --nocapture` | worst case 4,602,476 CPU instructions, 3,924,892 bytes |
 | 10 | A passkey wallet's refusal is enforced on chain | Horizon testnet `/transactions/d3851c25...` and RPC `getTransaction` | `successful: false`, ledger 6,416,295; diagnostic events decode to `#3903` KnownPoisoner from `CCK74XVR...A5YF` |
-| 11 | Tests pass | `bun run test`; `cargo test`; `cd web && bun run test` | 504 + 144 + 46 = 694 passing (2026-12-26) |
+| 11 | Tests pass | `bun run test`; `cargo test`; `cd web && bun run test` | 504 + 144 + 85 = 733 passing (2026-12-28, fresh clone) |
 | 12 | A counterfeit USDC from the live mainnet spam is refused | `POST /v1/check` with `"asset":"USDC:GDGEWBPMPQTRAKMD4V4SOK3XZNIUGC5BYKFDKF73QSDAPPEMF72NCIP5"` ([Counterfeit assets](#counterfeit-assets)) | `BLOCK` with `COUNTERFEIT_ASSET`, `imitates` Circle's USDC, `issuerFlagged: true` (2026-12-25) |
 | 13 | A paid check settles on testnet | Horizon testnet `/transactions/00f19a1e...` | `successful: true`, ledger 6,431,398 |
 
@@ -674,7 +674,7 @@ AI-driven reviews only; no professional audit.
 
 | Criterion | How Doppel meets it |
 |---|---|
-| Working product (30) | One command starts the indexer and API; every number here comes from a command you can run; 694 tests pass; 50 on-chain proof transactions re-verify without keys; all three deployed contracts are source-verified by the Soroban Verifier. |
+| Working product (30) | One command starts the indexer and API; every number here comes from a command you can run; 733 tests pass; 50 on-chain proof transactions re-verify without keys; all three deployed contracts are source-verified by the Soroban Verifier. |
 | Innovation (25) | The first address-poisoning check enforced by a Stellar smart account rather than a dismissable warning; a registry that lists mainnet poisoners for free on-chain reads; the suffix-only finding from a verified census; one timelocked upgrade that patches every installed wallet. |
 | Market fit (25) | 41 verified losses and about 650 poisoning dust payments an hour on mainnet; an open issue on the Varial (formerly Freighter) backend asking for exactly this; Dfns shipped lookalike screening that covers Stellar in 2026, so institutions already pay for the warning, and Doppel adds the enforcement; drop-in guards for Smart Account Kit, Stellar Wallets Kit and the CLI. |
 | Code quality (20) | Contracts tested on the real OZ wasm with real signatures and mainnet limits; Rust and TypeScript share one vector set; three AI audit rounds with the proofs of concept kept as tests; strict validation and fail-closed defaults in the backend. |
